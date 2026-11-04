@@ -17,8 +17,6 @@ class DatabaseSeeder extends Seeder
             UserRoleSeeder::class,
         ]);
 
-        // User::factory(10)->create();
-
         User::factory()->create([
             'name' => 'Admin User',
             'email' => 'admin@gmail.com',
