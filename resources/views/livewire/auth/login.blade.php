@@ -1,3 +1,53 @@
 <div>
-    {{-- The best way to take care of the future is to take care of the present moment. - Thich Nhat Hanh --}}
+    <div>
+        <div>
+            <h1>Welcome back</h1>
+            <p>Sign in to your account to continue.</p>
+        </div>
+
+        @if ($errors->has('email'))
+            <div role="alert">
+                {{ $errors->first('email') }}
+            </div>
+        @endif
+
+        <form wire:submit.prevent="login" novalidate>
+            <div>
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="username" wire:model.blur="email"
+                    aria-invalid="@error('email') true @enderror" />
+                @error('email')
+                    <p>{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password"
+                    wire:model.blur="password" aria-invalid="@error('password') true @enderror" />
+                @error('password')
+                    <p>{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label>
+                    <input type="checkbox" wire:model="remember" />
+                    Remember me
+                </label>
+
+                <a href="#">Forgot password?</a>
+            </div>
+
+            <button type="submit" wire:loading.attr="disabled" wire:target="login">
+                <span wire:loading.remove wire:target="login">Sign in</span>
+                <span wire:loading wire:target="login">Signing in...</span>
+            </button>
+
+            <p>
+                Don't have an account?
+                <a href="#">Get started</a>
+            </p>
+        </form>
+    </div>
 </div>
