@@ -20,11 +20,11 @@ class RandomUserSeeder extends Seeder
     public function run(): void
     {
         User::factory(2)->create([
-            'role' => 2, // Staff
+            'role_id' => 2, // Staff
         ]);
 
         User::factory(8)->create([
-            'role' => 3, // Client
+            'role_id' => 3, // Client
         ]);
     }
 }

@@ -33,6 +33,6 @@ class UserRole extends Model
      */
     public function users(): HasMany
     {
-        return $this->hasMany(User::class, 'role', 'id');
+        return $this->hasMany(User::class, 'role_id', 'id');
     }
 }

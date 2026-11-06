@@ -22,7 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
+        'role_id',
     ];
 
     /**
@@ -45,19 +45,17 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'role' => 'integer',
+            'role_id' => 'integer',
         ];
     }
 
     /**
      * Get the role belonging to the user.
      *
-     * Note: the method is named `userRole` (not `role`) because the
-     * `role` column already holds the integer ID. Access via
-     * `$user->role` for the ID and `$user->userRole->role` for the name.
+     * Access via `$user->role_id` for the ID and `$user->userRole->role` for the name.
      */
     public function userRole(): BelongsTo
     {
-        return $this->belongsTo(UserRole::class, 'role');
+        return $this->belongsTo(UserRole::class, 'role_id');
     }
 }

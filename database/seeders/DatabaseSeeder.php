@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin User',
             'email' => 'admin@gmail.com',
             'password' => Hash::make('password#123'),
-            'role' => 1
+            'role_id' => 1
         ]);
     }
 }
