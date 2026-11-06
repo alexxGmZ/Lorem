@@ -63,6 +63,14 @@ class Login extends Component
 
         session()->regenerate();
 
+        $user = Auth::user();
+
+        if ($user->userRole?->role === 'Client') {
+            $this->redirect(route('client.profile'), navigate: true);
+
+            return;
+        }
+
         $this->redirect(route('home'), navigate: true);
     }
 

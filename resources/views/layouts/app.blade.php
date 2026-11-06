@@ -9,6 +9,31 @@
         @livewireStyles
     </head>
     <body>
+        @unless(request()->routeIs('login'))
+            @auth
+                <header>
+                    <span>{{ auth()->user()->name }}</span>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit">Logout</button>
+                    </form>
+                </header>
+            @endauth
+
+            @guest
+                <header>
+                    <a href="{{ route('login') }}">
+                        <button type="button">Login</button>
+                    </a>
+
+                    <a href="#">
+                        <button type="button">Register</button>
+                    </a>
+                </header>
+            @endguest
+        @endunless
+
         {{ $slot }}
 
         @livewireScripts
