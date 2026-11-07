@@ -32,6 +32,13 @@ class Login extends Component
         $this->email = old('email', '');
     }
 
+    public function render()
+    {
+        return view('livewire.auth.login')
+            ->title(__('Login'))
+            ->layout('layouts.app');
+    }
+
     /**
      * Validate credentials, authenticate the user, and redirect based on role.
      *
@@ -81,12 +88,5 @@ class Login extends Component
         }
 
         $this->redirect(route('home'), navigate: true);
-    }
-
-    public function render()
-    {
-        return view('livewire.auth.login')
-            ->title(__('Login'))
-            ->layout('layouts.app');
     }
 }
