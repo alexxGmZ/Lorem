@@ -32,6 +32,15 @@ class Login extends Component
         $this->email = old('email', '');
     }
 
+    /**
+     * Validate credentials, authenticate the user, and redirect based on role.
+     *
+     * Rate-limits login attempts per email + IP (5 attempts).
+     * Clients are redirected to the client profile, others to home.
+     * Regenerates the session to prevent fixation.
+     *
+     * @throws \Illuminate\Validation\ValidationException
+     */
     public function login(): void
     {
         $this->validate();
