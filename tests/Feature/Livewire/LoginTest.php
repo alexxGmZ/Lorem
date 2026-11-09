@@ -5,13 +5,19 @@ use App\Models\User;
 use App\Models\UserRole;
 use Livewire\Livewire;
 
-beforeEach(function () {
-    $this->roles = [
+/**
+ * Create the three seeded roles and return them keyed by name.
+ *
+ * @return array{Admin: UserRole, Staff: UserRole, Client: UserRole}
+ */
+function createRoles(): array
+{
+    return [
         'Admin' => UserRole::create(['role' => 'Admin']),
         'Staff' => UserRole::create(['role' => 'Staff']),
         'Client' => UserRole::create(['role' => 'Client']),
     ];
-});
+}
 
 test('guest can view login page', function () {
     $response = $this->get('/login');
@@ -21,9 +27,10 @@ test('guest can view login page', function () {
 });
 
 test('user can log in with valid credentials', function () {
+    $roles = createRoles();
     $user = User::factory()->create([
         'password' => 'password',
-        'role_id' => $this->roles['Admin']->id,
+        'role_id' => $roles['Admin']->id,
     ]);
 
     Livewire::test(Login::class)
@@ -36,9 +43,10 @@ test('user can log in with valid credentials', function () {
 });
 
 test('client is redirected to client profile after login', function () {
+    $roles = createRoles();
     $user = User::factory()->create([
         'password' => 'password',
-        'role_id' => $this->roles['Client']->id,
+        'role_id' => $roles['Client']->id,
     ]);
 
     Livewire::test(Login::class)
@@ -51,9 +59,10 @@ test('client is redirected to client profile after login', function () {
 });
 
 test('login fails with invalid credentials', function () {
+    $roles = createRoles();
     $user = User::factory()->create([
         'password' => 'password',
-        'role_id' => $this->roles['Admin']->id,
+        'role_id' => $roles['Admin']->id,
     ]);
 
     Livewire::test(Login::class)
@@ -76,9 +85,10 @@ test('login validates email and password', function () {
 });
 
 test('login is throttled after 5 failed attempts', function () {
+    $roles = createRoles();
     $user = User::factory()->create([
         'password' => 'password',
-        'role_id' => $this->roles['Admin']->id,
+        'role_id' => $roles['Admin']->id,
     ]);
 
     for ($i = 0; $i < 5; $i++) {
