@@ -41,11 +41,22 @@ test('staff can access the admin dashboard', function () {
         ->assertSee('Dashboard');
 });
 
-test('client cannot access the admin dashboard', function () {
+test('client is redirected back instead of seeing the admin dashboard', function () {
+    $roles = createDashboardRoles();
+    $user = User::factory()->create(['role_id' => $roles['Client']->id]);
+
+    $this->actingAs($user)
+        ->from(route('client.profile'))
+        ->get(route('admin.dashboard'))
+        ->assertRedirect(route('client.profile'))
+        ->assertStatus(302);
+});
+
+test('client falls back to home when there is no previous page', function () {
     $roles = createDashboardRoles();
     $user = User::factory()->create(['role_id' => $roles['Client']->id]);
 
     $this->actingAs($user)
         ->get(route('admin.dashboard'))
-        ->assertForbidden();
+        ->assertRedirect(route('home'));
 });

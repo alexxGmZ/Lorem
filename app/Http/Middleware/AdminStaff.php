@@ -11,8 +11,9 @@ class AdminStaff
     /**
      * Restrict the request to Admin and Staff users.
      *
-     * Guests are left to the `auth` middleware; anyone else without an
-     * Admin or Staff role receives a 403.
+     * Guests are left to the `auth` middleware. Authenticated users without
+     * an Admin or Staff role are silently sent back to the page they came
+     * from (falling back to home) instead of seeing a 403 page.
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -21,7 +22,7 @@ class AdminStaff
         $role = $request->user()?->userRole?->role;
 
         if (! in_array($role, ['Admin', 'Staff'], true)) {
-            abort(403);
+            return redirect()->back(fallback: route('home'));
         }
 
         return $next($request);
