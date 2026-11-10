@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use App\Livewire\Admin\Dashboard;
 use App\Livewire\Auth\Login;
 use App\Livewire\Client\ProfileView;
 use App\Livewire\Home;
@@ -17,6 +18,9 @@ Route::post('/logout', function () {
     return redirect()->route('login');
 })->middleware('auth')->name('logout');
 Route::get('/client/profile', ProfileView::class)->middleware('auth')->name('client.profile');
+Route::get('/admin/dashboard', Dashboard::class)
+    ->middleware(['auth', 'admin_staff'])
+    ->name('admin.dashboard');
 
 Route::get('/hello', function () {
     return view('hello');

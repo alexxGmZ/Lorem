@@ -14,6 +14,12 @@
                 <header>
                     <span>{{ auth()->user()->name }}</span>
 
+                    <br>
+
+                    <a href="{{ route('admin.dashboard') }}">
+                        <button type="button">Dashboard</button>
+                    </a>
+
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit">Logout</button>
