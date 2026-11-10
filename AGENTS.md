@@ -22,7 +22,7 @@ php artisan tinker
 
 - `user_roles` table (Admin/Staff/Client) + `users.role_id` FK; access via `User::userRole()`.
 - Login redirects: Client → `client.profile`, Admin/Staff → `admin.dashboard`, else `home`.
-- `admin.dashboard` uses `['auth', 'admin_staff']`; `AdminStaff` middleware checks role **names**, not IDs (Postgres sequences drift after `RefreshDatabase`).
+- `admin.dashboard` uses `['auth', 'admin_staff']`; `AdminStaff` middleware checks role **names**, not IDs (Postgres sequences drift after `RefreshDatabase`) and redirects unauthorized users back (fallback `home`) instead of a 403.
 - Tests must create roles via helpers instead of hardcoding role IDs.
 
 > Always add PHPDoc to new functions, except for typical Livewire component functions like `render()` where it's unnecessary.
