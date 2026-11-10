@@ -43,7 +43,8 @@ class Login extends Component
      * Validate credentials, authenticate the user, and redirect based on role.
      *
      * Rate-limits login attempts per email + IP (5 attempts).
-     * Clients are redirected to the client profile, others to home.
+     * Clients are redirected to the client profile, Admin/Staff to the
+     * admin dashboard, everyone else to home.
      * Regenerates the session to prevent fixation.
      *
      * @throws \Illuminate\Validation\ValidationException
@@ -80,9 +81,16 @@ class Login extends Component
         session()->regenerate();
 
         $user = Auth::user();
+        $role = $user->userRole?->role;
 
-        if ($user->userRole?->role === 'Client') {
+        if ($role === 'Client') {
             $this->redirect(route('client.profile'), navigate: true);
+
+            return;
+        }
+
+        if (in_array($role, ['Admin', 'Staff'], true)) {
+            $this->redirect(route('admin.dashboard'), navigate: true);
 
             return;
         }
