@@ -26,21 +26,21 @@ test('guest can view login page', function () {
     $response->assertSee('Welcome back');
 });
 
-test('user can log in with valid credentials', function () {
+test('admin and staff can log in with valid credentials', function (string $roleName) {
     $roles = createRoles();
     $user = User::factory()->create([
         'password' => 'password',
-        'role_id' => $roles['Admin']->id,
+        'role_id' => $roles[$roleName]->id,
     ]);
 
     Livewire::test(Login::class)
         ->set('email', $user->email)
         ->set('password', 'password')
         ->call('login')
-        ->assertRedirect(route('home'));
+        ->assertRedirect(route('admin.dashboard'));
 
     $this->assertAuthenticatedAs($user);
-});
+})->with(['Admin', 'Staff']);
 
 test('client is redirected to client profile after login', function () {
     $roles = createRoles();
