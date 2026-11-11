@@ -30,6 +30,11 @@ Check local clone before web search:
 - `admin.dashboard` uses `['auth', 'admin_staff']`; `AdminStaff` middleware checks role **names**, not IDs (Postgres sequences drift after `RefreshDatabase`) and redirects unauthorized users back (fallback `home`) instead of a 403.
 - Tests must create roles via helpers instead of hardcoding role IDs.
 
+## Frontend styling
+
+- No custom theme/design in mind — keep the UI as **stock Bootstrap 5** as possible: default look, stock components/utilities, minimal custom CSS.
+- Livewire + Bootstrap gotcha: never put `d-*` display utilities (`d-none`, `d-flex`, …) on elements with `wire:loading`/`wire:offline`/`wire:dirty` — Bootstrap's `!important` beats Livewire's display toggling. Use Livewire's display modifiers (e.g. `wire:loading.inline-flex`) instead.
+
 > Always add PHPDoc to new functions, except for typical Livewire component functions like `render()` where it's unnecessary.
 > Always ask for permission before executing Artisan Tinker code or any direct database operation (queries, direct writes, via CLI or script).
 
