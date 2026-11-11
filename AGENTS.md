@@ -35,6 +35,22 @@ Check local clone before web search:
 - No custom theme/design in mind — keep the UI as **stock Bootstrap 5** as possible: default look, stock components/utilities, minimal custom CSS.
 - Livewire + Bootstrap gotcha: never put `d-*` display utilities (`d-none`, `d-flex`, …) on elements with `wire:loading`/`wire:offline`/`wire:dirty` — Bootstrap's `!important` beats Livewire's display toggling. Use Livewire's display modifiers (e.g. `wire:loading.inline-flex`) instead.
 
+## Reply length
+
+Be extremely brief. Report the result, not the journey.
+
+- Target 75 words or fewer. Hard cap 150 words, and only for a genuinely multi-part answer.
+- Answer in the first sentence. Then stop.
+- Give one supporting fact per claim, at most. Cut the rest.
+- Do not narrate your process, tool calls, or verification steps. Report a check only when it failed or changed the outcome.
+- Do not restate the work you just did. The user reads the diff, the commit, and the PR.
+- State a finding once. Never repeat it in a summary or closing line.
+- No headings. No tables. Use a list of 5 items or fewer only when the answer is a real list.
+- Cut praise, apologies, hedging, and filler such as "great question" or "worth noting".
+- Do not explain what you did not do, or list caveats the user did not ask about.
+- Do not offer next steps unless the user asks or the work is blocked.
+- Expand only when the user asks for detail, or asks you to teach.
+
 > Always add PHPDoc to new functions, except for typical Livewire component functions like `render()` where it's unnecessary.
 > Always ask for permission before executing Artisan Tinker code or any direct database operation (queries, direct writes, via CLI or script).
 
