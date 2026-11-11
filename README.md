@@ -14,3 +14,11 @@ The goal of this project/system is still unclear.
 3. Run the migration for the testing database `php artisan migrate --env=testing`.
 4. `composer run tests` to run all the tests.
 
+# Framework documentations
+
+Clone Laravel and Tailwind CSS documentations
+
+```bash
+git clone --depth 1 https://github.com/laravel/docs docs/laravel-docs
+git clone --depth 1 https://github.com/tailwindlabs/tailwindcss.com docs/tailwind-docs
+```
