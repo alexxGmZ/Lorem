@@ -1,47 +1,50 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>{{ $title ?? config('app.name') }}</title>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        @livewireStyles
-    </head>
-    <body>
-        @unless(request()->routeIs('login'))
-            @auth
-                <header>
-                    <span>{{ auth()->user()->name }}</span>
+    <title>{{ $title ?? config('app.name') }}</title>
 
-                    <br>
+    @livewireStyles
+</head>
 
-                    <a href="{{ route('admin.dashboard') }}">
-                        <button type="button">Dashboard</button>
-                    </a>
+<body>
+    @unless (request()->routeIs('login'))
+        @auth
+            <header>
+                <span>{{ auth()->user()->name }}</span>
 
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit">Logout</button>
-                    </form>
-                </header>
-            @endauth
+                <br>
 
-            @guest
-                <header>
-                    <a href="{{ route('login') }}">
-                        <button type="button">Login</button>
-                    </a>
+                <a href="{{ route('admin.dashboard') }}">
+                    <button type="button">Dashboard</button>
+                </a>
 
-                    <a href="#">
-                        <button type="button">Register</button>
-                    </a>
-                </header>
-            @endguest
-        @endunless
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Logout</button>
+                </form>
+            </header>
+        @endauth
 
-        {{ $slot }}
+        @guest
+            <header>
+                <a href="{{ route('login') }}">
+                    <button type="button">Login</button>
+                </a>
 
-        @livewireScripts
-    </body>
+                <a href="#">
+                    <button type="button">Register</button>
+                </a>
+            </header>
+        @endguest
+    @endunless
+
+    {{ $slot }}
+
+    @livewireScripts
+</body>
+
 </html>
