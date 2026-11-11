@@ -18,6 +18,12 @@ php artisan tinker
 
 `composer dev` is the non-obvious all-in-one dev command — prefer it over running `serve`/`vite` one-by-one.
 
+## Documentation
+
+Check local clones before web search:
+- `docs/laravel-docs/*.md` — Laravel docs; branch `13.x` (app is v12 — verify version-sensitive behavior in `vendor/laravel/framework`).
+- `docs/tailwind-docs/src/docs/*.mdx` — Tailwind v4 docs; filename = URL slug.
+
 ## Auth & roles
 
 - `user_roles` table (Admin/Staff/Client) + `users.role_id` FK; access via `User::userRole()`.
