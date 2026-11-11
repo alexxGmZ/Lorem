@@ -1,6 +1,6 @@
-<div>
-    <div>
-        <div>
+<div class="d-flex min-vh-100 align-items-center justify-content-center p-3 bg-light">
+    <div class="card w-100 border border-0 rounded-4 p-5 bg-body shadow" style="max-width: 42rem;">
+        <div class="card-body p-4">
             <h1>Welcome back</h1>
             <p>Sign in to your account to continue.</p>
         </div>
@@ -49,5 +49,6 @@
                 <a href="#">Get started</a>
             </p>
         </form>
+        </div>
     </div>
 </div>
