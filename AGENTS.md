@@ -1,6 +1,6 @@
 # AGENTS.md — laravel-practice
 
-Laravel 12 skeleton (`laravel/laravel`), PHP ^8.2, Livewire 4.4, Vite + Tailwind 4, Pest. No CI, no `opencode.json`. Single app, no packages/monorepo.
+Laravel 12 skeleton (`laravel/laravel`), PHP ^8.2, Livewire 4.4, Vite + Bootstrap 5, Pest. No CI, no `opencode.json`. Single app, no packages/monorepo.
 
 ## Commands
 
@@ -20,9 +20,8 @@ php artisan tinker
 
 ## Documentation
 
-Check local clones before web search:
+Check local clone before web search:
 - `docs/laravel-docs/*.md` — Laravel docs; branch `13.x` (app is v12 — verify version-sensitive behavior in `vendor/laravel/framework`).
-- `docs/tailwind-docs/src/docs/*.mdx` — Tailwind v4 docs; filename = URL slug.
 
 ## Auth & roles
 
