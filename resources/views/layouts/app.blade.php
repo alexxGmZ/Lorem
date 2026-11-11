@@ -12,34 +12,40 @@
 
 <body>
     @unless (request()->routeIs('login'))
-        @auth
-            <header>
-                <span>{{ auth()->user()->name }}</span>
-
-                <br>
-
-                <a href="{{ route('admin.dashboard') }}">
-                    <button type="button">Dashboard</button>
+        <header>
+            <div class="">
+                <a href="{{ route('home') }}">
+                    Lorem
                 </a>
 
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit">Logout</button>
-                </form>
-            </header>
-        @endauth
+                @auth
+                    <span>{{ auth()->user()->name }}</span>
 
-        @guest
-            <header>
-                <a href="{{ route('login') }}">
-                    <button type="button">Login</button>
-                </a>
+                    <br>
 
-                <a href="#">
-                    <button type="button">Register</button>
-                </a>
-            </header>
-        @endguest
+                    <a href="{{ route('admin.dashboard') }}">
+                        <button type="button">Dashboard</button>
+                    </a>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit">Logout</button>
+                    </form>
+                @endauth
+
+                @guest
+                    <header>
+                        <a href="{{ route('login') }}">
+                            <button type="button">Login</button>
+                        </a>
+
+                        <a href="#">
+                            <button type="button">Register</button>
+                        </a>
+                    </header>
+                @endguest
+            </div>
+        </header>
     @endunless
 
     {{ $slot }}
