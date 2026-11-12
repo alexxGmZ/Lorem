@@ -20,5 +20,4 @@ Clone Laravel and Tailwind CSS documentations
 
 ```bash
 git clone --depth 1 https://github.com/laravel/docs docs/laravel-docs
-git clone --depth 1 https://github.com/tailwindlabs/tailwindcss.com docs/tailwind-docs
 ```
