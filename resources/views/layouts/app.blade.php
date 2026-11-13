@@ -14,40 +14,40 @@
 
 <body>
     @unless (request()->routeIs('login'))
-        <header>
-            <div class="">
-                <a href="{{ route('home') }}">
-                    Lorem
-                </a>
+        <nav class="navbar navbar-expand-lg bg-light">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" href="{{ route('home') }}">Lorem</a>
 
-                @auth
-                    <span>{{ auth()->user()->name }}</span>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                    <br>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        @auth
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a>
+                            </li>
+                        @endauth
+                    </ul>
 
-                    <a href="{{ route('admin.dashboard') }}">
-                        <button type="button">Dashboard</button>
-                    </a>
+                    <div class="d-flex align-items-center gap-2">
+                        @auth
+                            <span class="navbar-text">{{ auth()->user()->name }}</span>
 
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit">Logout</button>
-                    </form>
-                @endauth
-
-                @guest
-                    <header>
-                        <a href="{{ route('login') }}">
-                            <button type="button">Login</button>
-                        </a>
-
-                        <a href="#">
-                            <button type="button">Register</button>
-                        </a>
-                    </header>
-                @endguest
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}" class="btn btn-success btn-sm">Login</a>
+                            <a href="#" class="btn btn-outline-success btn-sm">Register</a>
+                        @endauth
+                    </div>
+                </div>
             </div>
-        </header>
+        </nav>
     @endunless
 
     {{ $slot }}
