@@ -14,8 +14,9 @@
                 <div class="mb-3">
                     <label for="email" class="form-label">Email address</label>
 
-                    <input id="email" name="email" type="email" class="form-control @error('email') is-invalid @enderror"
-                        autocomplete="username" wire:model.blur="email"
+                    <input id="email" name="email" type="email"
+                        class="form-control @error('email') is-invalid @enderror" autocomplete="username"
+                        wire:model.blur="email"
                         @error('email') aria-invalid="true" aria-describedby="email-error" @enderror />
 
                     @error('email')
@@ -27,8 +28,8 @@
                     <label for="password" class="form-label">Password</label>
 
                     <input id="password" name="password" type="password"
-                        class="form-control @error('password') is-invalid @enderror"
-                        autocomplete="current-password" wire:model.blur="password"
+                        class="form-control @error('password') is-invalid @enderror" autocomplete="current-password"
+                        wire:model.blur="password"
                         @error('password') aria-invalid="true" aria-describedby="password-error" @enderror />
 
                     @error('password')
