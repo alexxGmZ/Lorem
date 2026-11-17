@@ -2,9 +2,8 @@
     <main class="card w-100 border-0 rounded-4 shadow bg-body" style="max-width: 26rem;">
         <div class="card-body p-4 p-sm-5">
             <div class="text-center mb-4">
-                <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary-emphasis fw-bold fs-4 mb-3"
-                    style="width: 3.5rem; height: 3.5rem;">
-                    {{ mb_substr(config('app.name'), 0, 1) }}
+                <div class="mb-3">
+                    <a class="navbar-brand fs-1 fw-semibold" href="{{ route('home') }}">Lorem</a>
                 </div>
 
                 <h1 class="h3 mb-1">Welcome back</h1>
