@@ -10,7 +10,7 @@
             <button class="btn btn-primary btn-lg">Get Started</button>
         </a>
     </div>
-    <div class="row g-4 px-5">
+    <div class="row g-4 px-2 px-md-5">
         <div class="col-12 col-md-4">
             <div class="card bg-white h-100 p-4 rounded rounded-4 border border-0 shadow">
                 <h2 class="card-title fw-bold">$0</h2>
