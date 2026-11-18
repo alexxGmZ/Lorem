@@ -13,7 +13,7 @@
     <div class="row g-4 px-2 px-md-5">
         <div class="col-12 col-md-4">
             <div class="card bg-white h-100 p-4 rounded rounded-4 border border-0 shadow">
-                <h2 class="card-title fw-bold">$0</h2>
+                <h2 class="card-title fw-bold text-center">$0</h2>
                 <div class="card-body">
                     <p>
                         Turpis tincidunt lacus eleifend aliquam, nunc neque eu, sapien rhoncus dignissim tempor. Ut
@@ -27,7 +27,7 @@
         </div>
         <div class="col-12 col-md-4">
             <div class="card bg-white h-100 p-4 rounded rounded-4 border border-0 shadow">
-                <h2 class="card-title fw-bold">$9.99</h2>
+                <h2 class="card-title fw-bold text-center">$9.99</h2>
                 <div class="card-body">
                     <p>
                         Et varius, aliquam ante, vestibulum id eu velit in imperdiet nullam nunc. Laoreet facilisis,
@@ -41,7 +41,7 @@
         </div>
         <div class="col-12 col-md-4">
             <div class="card bg-white h-100 p-4 rounded rounded-4 border border-0 shadow">
-                <h2 class="card-title fw-bold">$19.99</h2>
+                <h2 class="card-title fw-bold text-center">$19.99</h2>
                 <div class="card-body">
                     <p>
                         Vitae, platea volutpat, erat vitae purus suspendisse eu lectus ipsum dui ut. Vulputate diam id
