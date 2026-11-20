@@ -1,5 +1,6 @@
 <div class="bg-light pb-5">
-    <div class="px-5 text-center" style="padding-top: 10rem; padding-bottom: 10rem;">
+    <div class="px-5 text-center text-white"
+        style="padding-top: 10rem; padding-bottom: 10rem; background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ asset('assets/working-people.jpg') }}'); background-size: cover; background-position: center;">
         <h1 class="display-1 fw-bold">Lorem Ipsum</h1>
 
         <p class="my-5 fs-3">
@@ -10,7 +11,7 @@
             <button class="btn btn-primary btn-lg">Get Started</button>
         </a>
     </div>
-    <div class="row g-4 px-2 px-md-5">
+    <div class="row g-4 p-2 p-md-5">
         <div class="col-12 col-md-4">
             <div class="card bg-white h-100 p-4 rounded rounded-4 border border-0 shadow">
                 <h2 class="card-title fw-bold text-center">$0</h2>
