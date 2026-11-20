@@ -6,7 +6,7 @@
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et.
         </p>
 
-        <a href="">
+        <a href="{{ route('login') }}">
             <button class="btn btn-primary btn-lg">Get Started</button>
         </a>
     </div>
