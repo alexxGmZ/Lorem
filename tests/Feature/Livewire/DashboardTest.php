@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use App\Models\UserRole;
+use Illuminate\Support\Facades\Route;
 
 /**
  * Create the three seeded roles and return them keyed by name.
@@ -60,3 +61,17 @@ test('client falls back to home when there is no previous page', function () {
         ->get(route('admin.dashboard'))
         ->assertRedirect(route('home'));
 });
+
+test('middleware honors the allowed roles parameter', function (string $roleName, bool $allowed) {
+    $roles = createDashboardRoles();
+    $user = User::factory()->create(['role_id' => $roles[$roleName]->id]);
+
+    Route::middleware(['auth', 'role:Admin'])->get('/_test/admin-only', fn () => 'ok');
+
+    $response = $this->actingAs($user)->get('/_test/admin-only');
+
+    $allowed ? $response->assertOk() : $response->assertRedirect(route('home'));
+})->with([
+    ['Admin', true],
+    ['Staff', false],
+]);
