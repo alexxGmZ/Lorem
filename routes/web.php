@@ -19,7 +19,7 @@ Route::post('/logout', function () {
 })->middleware('auth')->name('logout');
 Route::get('/client/profile', ProfileView::class)->middleware('auth')->name('client.profile');
 Route::get('/admin/dashboard', Dashboard::class)
-    ->middleware(['auth', 'admin_staff'])
+    ->middleware(['auth', 'role:Admin|Staff'])
     ->name('admin.dashboard');
 
 Route::get('/hello', function () {
