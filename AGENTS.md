@@ -27,7 +27,7 @@ Check local clone before web search:
 
 - `user_roles` table (Admin/Staff/Client) + `users.role_id` FK; access via `User::userRole()`.
 - Login redirects: Client → `client.profile`, Admin/Staff → `admin.dashboard`, else `home`.
-- `admin.dashboard` uses `['auth', 'admin_staff']`; `AdminStaff` middleware checks role **names**, not IDs (Postgres sequences drift after `RefreshDatabase`) and redirects unauthorized users back (fallback `home`) instead of a 403.
+- `admin.dashboard` uses `['auth', 'role:Admin|Staff']`; the `role` alias (`AdminStaff`) takes a pipe-separated list, checks role **names** (Postgres sequences drift), and redirects unauthorized users back (fallback `home`) instead of a 403.
 - Tests must create roles via helpers instead of hardcoding role IDs.
 
 ## Frontend styling
