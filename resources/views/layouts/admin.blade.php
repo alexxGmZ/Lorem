@@ -15,12 +15,13 @@
 <body class="bg-light">
     <div class="container-fluid">
         <div class="d-flex flex-nowrap min-vh-100">
-            <div class="admin-sidebar my-3 bg-white shadow rounded rounded-4" id="adminSidebar">
+            <div class="admin-sidebar my-3 bg-white shadow rounded rounded-4" id="adminSidebar" x-data="{ open: true }"
+                :class="{ collapsed: !open }">
                 <div style="width: 16rem;">
                     <ul class="nav flex-column p-3 fs-5">
                         <li class="nav-item">
-                            <button class="nav-link link-dark" type="button" id="sidebarToggle" aria-expanded="true"
-                                aria-controls="adminSidebar" aria-label="Toggle sidebar">
+                            <button class="nav-link link-dark" type="button" @click="open = !open"
+                                :aria-expanded="open" aria-controls="adminSidebar" aria-label="Toggle sidebar">
                                 <i class="bi bi-list"></i>
                             </button>
                         </li>
@@ -56,14 +57,6 @@
             </main>
         </div>
     </div>
-
-    <script>
-        document.getElementById('sidebarToggle').addEventListener('click', (event) => {
-            const sidebar = document.getElementById('adminSidebar');
-            sidebar.classList.toggle('collapsed');
-            event.currentTarget.setAttribute('aria-expanded', !sidebar.classList.contains('collapsed'));
-        });
-    </script>
 
     @livewireScripts
 </body>
