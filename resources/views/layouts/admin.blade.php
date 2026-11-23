@@ -15,24 +15,24 @@
 <body class="bg-light">
     <div class="container-fluid">
         <div class="d-flex flex-nowrap min-vh-100">
-            <div class="admin-sidebar my-3 bg-white shadow rounded rounded-4" id="adminSidebar" x-data="{ open: true }"
-                :class="{ collapsed: !open }">
+            <div id="adminSidebar" x-data="{ open: true }" :class="{ collapsed: !open }"
+                class="admin-sidebar my-3 bg-white shadow rounded rounded-4">
                 <div style="width: 16rem;">
                     <ul class="nav flex-column p-3 fs-5">
                         <li class="nav-item">
-                            <button class="nav-link link-dark" type="button" @click="open = !open"
-                                :aria-expanded="open" aria-controls="adminSidebar" aria-label="Toggle sidebar">
+                            <button @click="open = !open" :aria-expanded="open" type="button" aria-controls="adminSidebar"
+                                aria-label="Toggle sidebar" class="nav-link link-dark">
                                 <i class="bi bi-list"></i>
                             </button>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link link-dark" aria-current="page" href="{{ route('home') }}">
+                            <a aria-current="page" href="{{ route('home') }}" class="nav-link link-dark">
                                 <i class="bi bi-house-dash-fill me-2"></i>
                                 <span class="sidebar-label">Homepage</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link link-dark" aria-current="page" href="{{ route('admin.dashboard') }}">
+                            <a aria-current="page" href="{{ route('admin.dashboard') }}" class="nav-link link-dark">
                                 <i class="bi bi-speedometer2 me-2"></i>
                                 <span class="sidebar-label">Dashboard</span>
                             </a>
@@ -41,7 +41,7 @@
                 </div>
             </div>
 
-            <main class="flex-grow-1 p-4" style="min-width: 0;">
+            <main style="min-width: 0;" class="flex-grow-1 p-4">
                 <div class="d-flex align-items-center justify-content-end gap-3 mb-4">
                     @auth
                         <span>{{ auth()->user()->name }}</span>
