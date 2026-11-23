@@ -34,6 +34,7 @@ Check local clone before web search:
 
 - No custom theme/design in mind — keep the UI as **stock Bootstrap 5** as possible: default look, stock components/utilities, minimal custom CSS.
 - Livewire + Bootstrap gotcha: never put `d-*` display utilities (`d-none`, `d-flex`, …) on elements with `wire:loading`/`wire:offline`/`wire:dirty` — Bootstrap's `!important` beats Livewire's display toggling. Use Livewire's display modifiers (e.g. `wire:loading.inline-flex`) instead.
+- HTML attribute order: `id`, `name`, Alpine/Livewire directives, then other attributes, with `class` last (Bootstrap classes are long).
 
 ## Reply length
 
