@@ -36,3 +36,18 @@
 :root {
     --bs-body-font-family: 'Liberation Sans', Arial, sans-serif;
 }
+
+.admin-sidebar {
+    width: 16rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: width 0.35s ease;
+}
+
+.admin-sidebar.collapsed {
+    width: 5.3rem;
+}
+
+.admin-sidebar.collapsed .sidebar-label {
+    visibility: hidden;
+}

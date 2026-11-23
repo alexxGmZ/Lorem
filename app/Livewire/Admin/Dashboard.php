@@ -19,6 +19,7 @@ class Dashboard extends Component
     public function render()
     {
         return view('livewire.admin.dashboard')
-            ->title(__('Dashboard'));
+            ->title(__('Dashboard'))
+            ->layout('layouts.admin');
     }
 }
