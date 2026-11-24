@@ -18,7 +18,7 @@
             <div id="adminSidebar" x-data="{ open: $persist(true).as('adminSidebarOpen') }" x-cloak
                 :class="{ collapsed: !open }" class="admin-sidebar my-3 bg-white shadow rounded rounded-4">
                 <div style="width: 16rem;">
-                    <ul class="nav flex-column p-3 fs-5">
+                    <ul class="nav flex-column p-3">
                         <li class="nav-item">
                             <button @click="open = !open" :aria-expanded="open" type="button" aria-controls="adminSidebar"
                                 aria-label="Toggle sidebar" class="nav-link link-dark">

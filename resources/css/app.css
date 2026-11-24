@@ -38,14 +38,14 @@
 }
 
 .admin-sidebar {
-    width: 16rem;
+    width: 13rem;
     flex-shrink: 0;
     overflow: hidden;
     transition: width 0.35s ease;
 }
 
 .admin-sidebar.collapsed {
-    width: 5.3rem;
+    width: 5rem;
 }
 
 .admin-sidebar.collapsed .sidebar-label {
