@@ -22,34 +22,34 @@
                         <li class="nav-item">
                             <button @click="open = !open" :aria-expanded="open" type="button"
                                 aria-controls="adminSidebar" aria-label="Toggle sidebar" class="nav-link link-dark">
-                                <i class="bi bi-list"></i>
+                                <i class="bi bi-list fs-4"></i>
                             </button>
                         </li>
                         <li class="nav-item">
                             <a aria-current="page" href="{{ route('home') }}"
                                 class="nav-link link-dark link-opacity-50-hover">
-                                <i class="bi bi-house-dash-fill me-2"></i>
+                                <i class="bi bi-house-dash-fill me-2 fs-4"></i>
                                 <span class="sidebar-label">Home</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a aria-current="page" href="{{ route('admin.dashboard') }}"
                                 class="nav-link link-dark link-opacity-50-hover">
-                                <i class="bi bi-speedometer2 me-2"></i>
+                                <i class="bi bi-bar-chart-line-fill me-2 text-warning fs-4"></i>
                                 <span class="sidebar-label">Dashboard</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a aria-current="page" href="#"
                                 class="nav-link link-dark link-opacity-50-hover">
-                                <i class="bi bi-person-fill-check me-2 text-primary"></i>
+                                <i class="bi bi-person-fill-check me-2 text-primary fs-4"></i>
                                 <span class="sidebar-label">Users</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a aria-current="page" href="#"
                                 class="nav-link link-dark link-opacity-50-hover">
-                                <i class="bi bi-person-fill-gear me-2 text-success"></i>
+                                <i class="bi bi-person-fill-gear me-2 text-success fs-4"></i>
                                 <span class="sidebar-label">Staff</span>
                             </a>
                         </li>
