@@ -39,6 +39,20 @@
                                 <span class="sidebar-label">Dashboard</span>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a aria-current="page" href="#"
+                                class="nav-link link-dark link-opacity-50-hover">
+                                <i class="bi bi-person-fill-check me-2 text-primary"></i>
+                                <span class="sidebar-label">Users</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a aria-current="page" href="#"
+                                class="nav-link link-dark link-opacity-50-hover">
+                                <i class="bi bi-person-fill-gear me-2 text-success"></i>
+                                <span class="sidebar-label">Staff</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
