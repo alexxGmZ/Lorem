@@ -15,8 +15,8 @@
 <body class="bg-light">
     <div class="container-fluid">
         <div class="d-flex flex-nowrap min-vh-100">
-            <div id="adminSidebar" x-data="{ open: true }" :class="{ collapsed: !open }"
-                class="admin-sidebar my-3 bg-white shadow rounded rounded-4">
+            <div id="adminSidebar" x-data="{ open: $persist(true).as('adminSidebarOpen') }" x-cloak
+                :class="{ collapsed: !open }" class="admin-sidebar my-3 bg-white shadow rounded rounded-4">
                 <div style="width: 16rem;">
                     <ul class="nav flex-column p-3 fs-5">
                         <li class="nav-item">
