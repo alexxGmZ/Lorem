@@ -26,13 +26,13 @@
                             </button>
                         </li>
                         <li class="nav-item">
-                            <a aria-current="page" href="{{ route('home') }}" class="nav-link link-dark">
+                            <a aria-current="page" href="{{ route('home') }}" class="nav-link link-dark link-opacity-50-hover">
                                 <i class="bi bi-house-dash-fill me-2"></i>
                                 <span class="sidebar-label">Homepage</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a aria-current="page" href="{{ route('admin.dashboard') }}" class="nav-link link-dark">
+                            <a aria-current="page" href="{{ route('admin.dashboard') }}" class="nav-link link-dark link-opacity-50-hover">
                                 <i class="bi bi-speedometer2 me-2"></i>
                                 <span class="sidebar-label">Dashboard</span>
                             </a>
