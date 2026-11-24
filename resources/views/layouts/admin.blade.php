@@ -28,7 +28,7 @@
                         <li class="nav-item">
                             <a aria-current="page" href="{{ route('home') }}" class="nav-link link-dark link-opacity-50-hover">
                                 <i class="bi bi-house-dash-fill me-2"></i>
-                                <span class="sidebar-label">Homepage</span>
+                                <span class="sidebar-label">Home</span>
                             </a>
                         </li>
                         <li class="nav-item">
