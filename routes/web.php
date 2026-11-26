@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Livewire\Admin\Dashboard;
+use App\Livewire\Admin\StaffAccounts;
 use App\Livewire\Auth\Login;
 use App\Livewire\Client\ProfileView;
 use App\Livewire\Home;
@@ -21,6 +22,9 @@ Route::get('/client/profile', ProfileView::class)->middleware('auth')->name('cli
 Route::get('/admin/dashboard', Dashboard::class)
     ->middleware(['auth', 'role:Admin|Staff'])
     ->name('admin.dashboard');
+Route::get('/admin/staff-accounts', StaffAccounts::class)
+    ->middleware(['auth', 'role:Admin'])
+    ->name('admin.staff-accounts');
 
 Route::get('/hello', function () {
     return view('hello');
