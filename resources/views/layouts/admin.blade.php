@@ -53,13 +53,15 @@
                                 <span class="sidebar-label">Users</span>
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a aria-current="page" href="#"
-                                class="nav-link link-dark link-opacity-50-hover">
-                                <i class="bi bi-person-fill-gear me-2 text-success fs-4"></i>
-                                <span class="sidebar-label">Staff</span>
-                            </a>
-                        </li>
+                        @if (auth()->user()?->userRole?->role === 'Admin')
+                            <li class="nav-item">
+                                <a aria-current="page" href="{{ route('admin.staff-accounts')}}"
+                                    class="nav-link link-dark link-opacity-50-hover">
+                                    <i class="bi bi-person-fill-gear me-2 text-success fs-4"></i>
+                                    <span class="sidebar-label">Staff</span>
+                                </a>
+                            </li>
+                        @endif
                     </ul>
                 </div>
             </div>
