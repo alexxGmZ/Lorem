@@ -42,6 +42,13 @@
                         <li class="nav-item">
                             <a aria-current="page" href="#"
                                 class="nav-link link-dark link-opacity-50-hover">
+                                <i class="bi bi-calendar3 me-2 text-secondary fs-4"></i>
+                                <span class="sidebar-label">Reservations</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a aria-current="page" href="#"
+                                class="nav-link link-dark link-opacity-50-hover">
                                 <i class="bi bi-person-fill-check me-2 text-primary fs-4"></i>
                                 <span class="sidebar-label">Users</span>
                             </a>
