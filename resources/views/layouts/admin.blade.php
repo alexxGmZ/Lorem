@@ -47,10 +47,10 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a aria-current="page" href="#"
+                            <a aria-current="page" href="{{ route('admin.client-accounts')}}"
                                 class="nav-link link-dark link-opacity-50-hover">
                                 <i class="bi bi-person-fill-check me-2 text-primary fs-4"></i>
-                                <span class="sidebar-label">Users</span>
+                                <span class="sidebar-label">Clients</span>
                             </a>
                         </li>
                         @if (auth()->user()?->userRole?->role === 'Admin')
