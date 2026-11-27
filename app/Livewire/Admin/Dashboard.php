@@ -7,12 +7,12 @@ use Livewire\Component;
 
 class Dashboard extends Component
 {
-    public int $userCount = 0;
+    public int $clientCount = 0;
     public int $staffCount = 0;
 
     public function mount()
     {
-        $this->userCount = User::where('role_id', 3)->count();
+        $this->clientCount = User::where('role_id', 3)->count();
         $this->staffCount = User::where('role_id', 2)->count();
     }
 
