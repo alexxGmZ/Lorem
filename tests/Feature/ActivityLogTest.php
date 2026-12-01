@@ -78,6 +78,17 @@ test('a logout is logged', function () {
         ->toBeTrue();
 });
 
+test('the latest login relationship returns the most recent successful login', function () {
+    $roles = activityLogRoles();
+    $user = User::factory()->create(['role_id' => $roles['Staff']->id]);
+
+    activity('auth')->causedBy($user)->event('login')->log('Logged in');
+    activity('auth')->causedBy($user)->event('failed_login')->log('Failed login attempt');
+    $latest = activity('auth')->causedBy($user)->event('login')->log('Logged in');
+
+    expect($user->fresh()->latestLogin->is($latest))->toBeTrue();
+});
+
 test('user account changes are logged without the password', function () {
     $roles = activityLogRoles();
     $user = User::factory()->create([
