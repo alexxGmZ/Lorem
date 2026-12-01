@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Admin;
 
-use Livewire\Component;
 use App\Models\User;
+use Livewire\Component;
 
 class StaffAccounts extends Component
 {
@@ -11,8 +11,8 @@ class StaffAccounts extends Component
 
     public function render()
     {
-        $this->staffList = User::with('userRole')
-            ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+        $this->staffList = User::with(['userRole', 'latestLogin'])
+            ->whereHas('userRole', fn ($query) => $query->whereIn('role', ['Admin', 'Staff']))
             ->orderBy('name')
             ->get();
 

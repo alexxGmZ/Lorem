@@ -22,7 +22,7 @@
                                 <td> {{ $staff->email }} </td>
                                 <td> {{ $staff->userRole->role }} </td>
                                 <td> {{ $staff->created_at }} </td>
-                                <td></td>
+                                <td> {{ $staff->latestLogin?->created_at?->diffForHumans() ?? 'Never' }} </td>
                                 <td></td>
                             </tr>
                         @endforeach

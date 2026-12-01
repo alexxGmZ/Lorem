@@ -6,9 +6,11 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 class User extends Authenticatable
@@ -76,5 +78,17 @@ class User extends Authenticatable
     public function userRole(): BelongsTo
     {
         return $this->belongsTo(UserRole::class, 'role_id');
+    }
+
+    /**
+     * Get the most recent successful login recorded for the user.
+     */
+    public function latestLogin(): HasOne
+    {
+        return $this->hasOne(Activity::class, 'causer_id')
+            ->where('causer_type', $this->getMorphClass())
+            ->where('log_name', 'auth')
+            ->where('event', 'login')
+            ->latestOfMany();
     }
 }
