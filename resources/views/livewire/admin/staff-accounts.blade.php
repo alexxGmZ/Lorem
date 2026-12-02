@@ -3,6 +3,13 @@
 
     <div class="card border border-0 shadow mt-4 p-3">
         <div class="card-body">
+            <div class="mb-3 d-flex justify-content-end">
+                <button type="button" data-bs-toggle="modal" data-bs-target="#addStaffModal"
+                    class="btn btn-success btn-sm rounded rounded-pill">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Staff
+                </button>
+            </div>
             <div class="table-responsive">
                 <table class="table table-hover">
                     <thead>
@@ -28,6 +35,63 @@
                         @endforeach
                     </tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="addStaffModal" wire:ignore.self class="modal fade">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Staff</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="staffName">Name</label>
+                        <input id="staffName" wire:model="staffName" type="text"
+                            class="form-control @error('staffName') is-invalid @enderror">
+                        @error('staffName')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="staffEmail">Email</label>
+                        <input id="staffEmail" wire:model="staffEmail" type="text"
+                            class="form-control @error('staffEmail') is-invalid @enderror">
+                        @error('staffEmail')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="staffTemporaryPassword">Temporary Password</label>
+                        <input id="staffTemporaryPassword" wire:model="staffTemporaryPassword" type="text"
+                            class="form-control @error('staffTemporaryPassword') is-invalid @enderror">
+                        @error('staffTemporaryPassword')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="staffRole">Role</label>
+                        <select id="staffRole" wire:model="staffRole"
+                            class="form-select @error('staffRole') is-invalid @enderror">
+                            <option value="">Select a role</option>
+                            @foreach ($roleList as $role)
+                                <option value="{{ $role->id }}">{{ $role->role }}</option>
+                            @endforeach
+                        </select>
+                        @error('staffRole')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" wire:click="addStaff()" class="btn btn-primary">Add</button>
+                </div>
             </div>
         </div>
     </div>
