@@ -1,7 +1,9 @@
 <?php
 
+use App\Livewire\Admin\StaffAccounts;
 use App\Models\User;
 use App\Models\UserRole;
+use Livewire\Livewire;
 
 /**
  * Create the three seeded roles and return them keyed by name.
@@ -47,4 +49,47 @@ test('client cannot access the staff accounts page', function () {
     $this->actingAs($user)
         ->get(route('admin.staff-accounts'))
         ->assertRedirect(route('home'));
+});
+
+test('the add staff form requires every field', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('addStaff')
+        ->assertHasErrors([
+            'staffName',
+            'staffEmail',
+            'staffTemporaryPassword',
+            'staffRole',
+        ]);
+});
+
+test('the add staff form rejects an invalid email and role', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->set('staffName', 'Jane Staff')
+        ->set('staffEmail', 'not-an-email')
+        ->set('staffTemporaryPassword', 'password')
+        ->set('staffRole', 0)
+        ->call('addStaff')
+        ->assertHasErrors(['staffEmail', 'staffRole']);
+});
+
+test('the add staff form rejects the client role', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->set('staffName', 'Jane Staff')
+        ->set('staffEmail', 'jane@example.com')
+        ->set('staffTemporaryPassword', 'password')
+        ->set('staffRole', $roles['Client']->id)
+        ->call('addStaff')
+        ->assertHasErrors(['staffRole']);
 });
