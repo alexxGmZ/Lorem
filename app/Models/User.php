@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Activitylog\LogOptions;
@@ -82,13 +83,24 @@ class User extends Authenticatable
 
     /**
      * Get the most recent successful login recorded for the user.
+     *
+     * `latestOfMany()` cannot be combined with these constraints: its aggregate
+     * subquery ignores the relation's where clauses and would pick the user's
+     * latest activity of any type instead of the latest login.
      */
     public function latestLogin(): HasOne
     {
         return $this->hasOne(Activity::class, 'causer_id')
-            ->where('causer_type', $this->getMorphClass())
-            ->where('log_name', 'auth')
-            ->where('event', 'login')
-            ->latestOfMany();
+            ->where('activity_log.causer_type', $this->getMorphClass())
+            ->where('activity_log.log_name', 'auth')
+            ->where('activity_log.event', 'login')
+            ->where('activity_log.id', function (Builder $query): void {
+                $query->selectRaw('max(latest_activity.id)')
+                    ->from('activity_log as latest_activity')
+                    ->whereColumn('latest_activity.causer_id', 'activity_log.causer_id')
+                    ->whereColumn('latest_activity.causer_type', 'activity_log.causer_type')
+                    ->where('latest_activity.log_name', 'auth')
+                    ->where('latest_activity.event', 'login');
+            });
     }
 }
