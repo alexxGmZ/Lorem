@@ -51,6 +51,26 @@ test('client cannot access the staff accounts page', function () {
         ->assertRedirect(route('home'));
 });
 
+test('an admin can add a staff account', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->set('staffName', 'Jane Staff')
+        ->set('staffEmail', 'jane.staff@gmail.com')
+        ->set('staffTemporaryPassword', 'password')
+        ->set('staffRole', $roles['Staff']->id)
+        ->call('addStaff')
+        ->assertHasNoErrors()
+        ->assertDispatched('staff-created');
+
+    $this->assertDatabaseHas('users', [
+        'email' => 'jane.staff@gmail.com',
+        'role_id' => $roles['Staff']->id,
+    ]);
+});
+
 test('the add staff form requires every field', function () {
     $roles = createStaffAccountRoles();
     $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
