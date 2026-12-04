@@ -61,10 +61,10 @@ class StaffAccounts extends Component
         ]);
 
         User::create([
-            'name'     => $this->staffName,
-            'email'    => $this->staffEmail,
+            'name' => $this->staffName,
+            'email' => $this->staffEmail,
             'password' => $this->staffTemporaryPassword,
-            'role_id'  => $this->staffRole,
+            'role_id' => $this->staffRole,
         ]);
 
         $this->reset([
@@ -73,5 +73,11 @@ class StaffAccounts extends Component
             'staffTemporaryPassword',
             'staffRole',
         ]);
+
+        $this->resetValidation();
+
+        $this->dispatch('staff-created');
+
+        flash()->success('Staff account created.');
     }
 }
