@@ -46,6 +46,9 @@ class StaffAccounts extends Component
      */
     public function addStaff()
     {
+        $this->staffName = trim($this->staffName);
+        $this->staffEmail = trim($this->staffEmail);
+
         $this->validate([
             'staffName' => ['required', 'string', 'max:255'],
             'staffEmail' => ['required', 'string', 'email:rfc,dns', 'max:255', 'unique:users,email'],
@@ -57,9 +60,18 @@ class StaffAccounts extends Component
             ],
         ]);
 
-        logger($this->staffName);
-        logger($this->staffEmail);
-        logger($this->staffTemporaryPassword);
-        logger($this->staffRole);
+        User::create([
+            'name'     => $this->staffName,
+            'email'    => $this->staffEmail,
+            'password' => $this->staffTemporaryPassword,
+            'role_id'  => $this->staffRole,
+        ]);
+
+        $this->reset([
+            'staffName',
+            'staffEmail',
+            'staffTemporaryPassword',
+            'staffRole',
+        ]);
     }
 }
