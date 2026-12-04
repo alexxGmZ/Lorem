@@ -1,7 +1,7 @@
 <div>
     <h1>Manage Staff Accounts</h1>
 
-    <div class="card border border-0 shadow mt-4 p-3">
+    <div class="card border border-0 shadow rounded rounded-4 mt-4 p-3">
         <div class="card-body">
             <div class="mb-3 d-flex justify-content-end">
                 <button type="button" data-bs-toggle="modal" data-bs-target="#addStaffModal"
