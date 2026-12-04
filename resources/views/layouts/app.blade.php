@@ -81,6 +81,7 @@
     </footer>
 
     @livewireScripts
+    @flasher_render
 </body>
 
 </html>
