@@ -7,7 +7,7 @@
                 <button type="button" data-bs-toggle="modal" data-bs-target="#addStaffModal"
                     class="btn btn-success btn-sm rounded rounded-pill">
                     <i class="bi bi-plus-lg"></i>
-                    Add Staff
+                    <b>Add Staff</b>
                 </button>
             </div>
             <div class="table-responsive">
