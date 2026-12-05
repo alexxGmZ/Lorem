@@ -3,7 +3,12 @@
 
     <div class="card border border-0 shadow rounded rounded-4 mt-4 p-3">
         <div class="card-body">
-            <div class="mb-3 d-flex justify-content-end">
+            <div class="mb-3 d-flex justify-content-between">
+                <div class="position-relative">
+                    <i class="bi bi-search text-primary position-absolute top-50 end-0 translate-middle-y me-2"></i>
+                    <input type="search" class="border border-primary ps-2 pe-4 rounded rounded-pill">
+                </div>
+
                 <button type="button" wire:click="resetStaffForm" data-bs-toggle="modal"
                     data-bs-target="#addEditStaffModal" class="btn btn-outline-success btn-sm rounded rounded-pill">
                     <i class="bi bi-plus-lg"></i>
