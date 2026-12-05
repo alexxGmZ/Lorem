@@ -114,6 +114,37 @@ test('the add staff form rejects the client role', function () {
         ->assertHasErrors(['staffRole']);
 });
 
+test('the staff list can be searched by name or email', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    User::factory()->create([
+        'name' => 'Searchable Staff',
+        'role_id' => $roles['Staff']->id,
+    ]);
+    User::factory()->create([
+        'name' => 'Other Person',
+        'role_id' => $roles['Staff']->id,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->set('staffSearch', 'searchable')
+        ->assertSee('Searchable Staff')
+        ->assertDontSee('Other Person')
+        ->set('staffSearch', '')
+        ->assertSee('Other Person');
+});
+
+test('the staff list shows a message when no account matches the search', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->set('staffSearch', 'nobody-matches-this')
+        ->assertSee('No staff accounts found.');
+});
+
 test('editing a staff account loads it into the form and opens the modal', function () {
     $roles = createStaffAccountRoles();
     $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
