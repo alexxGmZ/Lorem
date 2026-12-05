@@ -4,8 +4,8 @@
     <div class="card border border-0 shadow rounded rounded-4 mt-4 p-3">
         <div class="card-body">
             <div class="mb-3 d-flex justify-content-end">
-                <button type="button" data-bs-toggle="modal" data-bs-target="#addStaffModal"
-                    class="btn btn-outline-success btn-sm rounded rounded-pill">
+                <button type="button" wire:click="resetStaffForm" data-bs-toggle="modal"
+                    data-bs-target="#addEditStaffModal" class="btn btn-outline-success btn-sm rounded rounded-pill">
                     <i class="bi bi-plus-lg"></i>
                     <b>Add Staff</b>
                 </button>
@@ -32,8 +32,8 @@
                                 <td> {{ $staff->latestLogin?->created_at?->diffForHumans() ?? 'Never' }} </td>
                                 <td>
                                     <div class="btn-group">
-                                        <button type="button" wire:click="" title="Edit profile"
-                                            class="btn btn-sm btn-outline-success">
+                                        <button type="button" wire:click="loadEditStaff({{ $staff->id }})"
+                                            title="Edit profile" class="btn btn-sm btn-outline-success">
                                             <i class="bi bi-pencil-fill"></i>
                                         </button>
                                         <button type="button" title="Reset password"
@@ -54,12 +54,13 @@
         </div>
     </div>
 
-    <div id="addStaffModal" wire:ignore.self x-on:staff-created.window="bootstrap.Modal.getOrCreateInstance($el).hide()"
-        class="modal fade">
+    <div id="addEditStaffModal" wire:ignore.self
+        x-on:open-staff-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()"
+        x-on:staff-saved.window="bootstrap.Modal.getOrCreateInstance($el).hide()" class="modal fade">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3>Add Staff</h3>
+                    <h3>{{ $editingStaffId ? 'Edit Staff' : 'Add Staff' }}</h3>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
@@ -81,14 +82,16 @@
 
                     </div>
 
-                    <div class="mb-3">
-                        <label for="staffTemporaryPassword">Temporary Password</label>
-                        <input id="staffTemporaryPassword" wire:model="staffTemporaryPassword" type="text"
-                            class="form-control @error('staffTemporaryPassword') is-invalid @enderror">
-                        @error('staffTemporaryPassword')
-                            <div class="invalid-feedback d-block">{{ $message }}</div>
-                        @enderror
-                    </div>
+                    @if (!$editingStaffId)
+                        <div class="mb-3">
+                            <label for="staffTemporaryPassword">Temporary Password</label>
+                            <input id="staffTemporaryPassword" wire:model="staffTemporaryPassword" type="text"
+                                class="form-control @error('staffTemporaryPassword') is-invalid @enderror">
+                            @error('staffTemporaryPassword')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    @endif
 
                     <div class="mb-3">
                         <label for="staffRole">Role</label>
@@ -106,7 +109,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" wire:click="addStaff()" class="btn btn-primary">Add</button>
+                    <button type="button" wire:click="{{ $editingStaffId ? 'updateStaff' : 'addStaff' }}"
+                        class="btn btn-primary">{{ $editingStaffId ? 'Save' : 'Add' }}</button>
                 </div>
             </div>
         </div>

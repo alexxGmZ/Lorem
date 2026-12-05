@@ -19,6 +19,9 @@ class StaffAccounts extends Component
     public string $staffTemporaryPassword = '';
     public ?int $staffRole = null;
 
+    // ID of the staff account being edited; null while adding.
+    public ?int $editingStaffId = null;
+
     public function mount()
     {
         $this->roleList = UserRole::where('role', '!=', 'Client')
@@ -67,6 +70,79 @@ class StaffAccounts extends Component
             'role_id' => $this->staffRole,
         ]);
 
+        $this->resetStaffForm();
+
+        $this->dispatch('staff-saved');
+
+        flash()->success('Staff account created.');
+    }
+
+    /**
+     * Load a staff account into the modal for editing and open it.
+     */
+    public function loadEditStaff(int $staffId): void
+    {
+        $staff = User::query()
+            ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->findOrFail($staffId);
+
+        $this->editingStaffId = $staff->id;
+        $this->staffName = $staff->name;
+        $this->staffEmail = $staff->email;
+        $this->staffRole = $staff->role_id;
+
+        $this->resetValidation();
+
+        $this->dispatch('open-staff-modal');
+    }
+
+    /**
+     * Validate and save the staff account currently being edited.
+     *
+     * The password is left untouched; the email uniqueness check ignores
+     * the account being edited.
+     */
+    public function updateStaff(): void
+    {
+        $this->staffName = trim($this->staffName);
+        $this->staffEmail = trim($this->staffEmail);
+
+        $this->validate([
+            'staffName' => ['required', 'string', 'max:255'],
+            'staffEmail' => [
+                'required',
+                'string',
+                'email:rfc,dns',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($this->editingStaffId),
+            ],
+            'staffRole' => [
+                'required',
+                'integer',
+                Rule::exists('user_roles', 'id')->whereIn('role', ['Admin', 'Staff']),
+            ],
+        ]);
+
+        User::findOrFail($this->editingStaffId)->update([
+            'name' => $this->staffName,
+            'email' => $this->staffEmail,
+            'role_id' => $this->staffRole,
+        ]);
+
+        $this->resetStaffForm();
+
+        $this->dispatch('staff-saved');
+
+        flash()->success('Staff account updated.');
+    }
+
+    /**
+     * Clear the form and switch the modal back to add mode.
+     */
+    public function resetStaffForm(): void
+    {
+        $this->editingStaffId = null;
+
         $this->reset([
             'staffName',
             'staffEmail',
@@ -75,9 +151,5 @@ class StaffAccounts extends Component
         ]);
 
         $this->resetValidation();
-
-        $this->dispatch('staff-created');
-
-        flash()->success('Staff account created.');
     }
 }
