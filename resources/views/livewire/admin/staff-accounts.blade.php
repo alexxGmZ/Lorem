@@ -5,7 +5,7 @@
         <div class="card-body">
             <div class="mb-3 d-flex justify-content-end">
                 <button type="button" data-bs-toggle="modal" data-bs-target="#addStaffModal"
-                    class="btn btn-success btn-sm rounded rounded-pill">
+                    class="btn btn-outline-success btn-sm rounded rounded-pill">
                     <i class="bi bi-plus-lg"></i>
                     <b>Add Staff</b>
                 </button>
