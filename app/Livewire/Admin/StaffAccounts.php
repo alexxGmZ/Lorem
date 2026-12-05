@@ -6,12 +6,14 @@ use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class StaffAccounts extends Component
 {
+    use WithPagination;
+
     // Staff table rows and role options for the add staff form.
     public object $roleList;
-    public object $staffList;
 
     // Add staff form fields, validated in addStaff().
     public string $staffName = '';
@@ -36,7 +38,7 @@ class StaffAccounts extends Component
     {
         $search = trim($this->staffSearch);
 
-        $this->staffList = User::with(['userRole', 'latestLogin'])
+        $staffList = User::with(['userRole', 'latestLogin'])
             ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
             ->when($search !== '', fn($query) => $query->where(
                 fn($query) => $query
@@ -44,11 +46,19 @@ class StaffAccounts extends Component
                     ->orWhere('email', 'ilike', "%{$search}%")
             ))
             ->orderBy('name')
-            ->get();
+            ->paginate(5);
 
-        return view('livewire.admin.staff-accounts')
+        return view('livewire.admin.staff-accounts', ['staffList' => $staffList])
             ->title(__('Staff Accounts'))
             ->layout('layouts.admin');
+    }
+
+    /**
+     * Return to the first page when the search term changes.
+     */
+    public function updatedStaffSearch(): void
+    {
+        $this->resetPage();
     }
 
     /**
