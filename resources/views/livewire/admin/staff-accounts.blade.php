@@ -6,7 +6,9 @@
             <div class="mb-3 d-flex justify-content-between">
                 <div class="position-relative">
                     <i class="bi bi-search text-primary position-absolute top-50 end-0 translate-middle-y me-2"></i>
-                    <input type="search" class="border border-primary ps-2 pe-4 rounded rounded-pill">
+                    <input type="search" wire:model.live.debounce.300ms="staffSearch" placeholder="Search..."
+                        aria-label="Search staff"
+                        class="border border-primary ps-2 pe-4 rounded rounded-pill">
                 </div>
 
                 <button type="button" wire:click="resetStaffForm" data-bs-toggle="modal"
@@ -28,7 +30,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($staffList as $staff)
+                        @forelse ($staffList as $staff)
                             <tr>
                                 <td> {{ $staff->name }} </td>
                                 <td> {{ $staff->email }} </td>
@@ -52,7 +54,11 @@
                                     </div>
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No staff accounts found.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>

@@ -22,6 +22,9 @@ class StaffAccounts extends Component
     // ID of the staff account being edited; null while adding.
     public ?int $editingStaffId = null;
 
+    // Staff table search bar
+    public string $staffSearch = '';
+
     public function mount()
     {
         $this->roleList = UserRole::where('role', '!=', 'Client')
@@ -31,8 +34,15 @@ class StaffAccounts extends Component
 
     public function render()
     {
+        $search = trim($this->staffSearch);
+
         $this->staffList = User::with(['userRole', 'latestLogin'])
             ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->when($search !== '', fn($query) => $query->where(
+                fn($query) => $query
+                    ->where('name', 'ilike', "%{$search}%")
+                    ->orWhere('email', 'ilike', "%{$search}%")
+            ))
             ->orderBy('name')
             ->get();
 
