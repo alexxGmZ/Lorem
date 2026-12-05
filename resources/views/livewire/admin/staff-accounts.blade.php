@@ -30,7 +30,22 @@
                                 <td> {{ $staff->userRole->role }} </td>
                                 <td> {{ $staff->created_at }} </td>
                                 <td> {{ $staff->latestLogin?->created_at?->diffForHumans() ?? 'Never' }} </td>
-                                <td></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" wire:click="" title="Edit profile"
+                                            class="btn btn-sm btn-outline-success">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </button>
+                                        <button type="button" title="Reset password"
+                                            class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-unlock-fill"></i>
+                                        </button>
+                                        <button type="button" title="Block account"
+                                            class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-ban"></i>
+                                        </button>
+                                    </div>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
