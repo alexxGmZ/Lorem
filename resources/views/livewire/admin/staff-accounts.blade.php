@@ -26,7 +26,7 @@
                             <th>Role</th>
                             <th>Created</th>
                             <th>Last Login</th>
-                            <th>Action</th>
+                            <th class="text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -37,7 +37,7 @@
                                 <td> {{ $staff->userRole->role }} </td>
                                 <td> {{ $staff->created_at }} </td>
                                 <td> {{ $staff->latestLogin?->created_at?->diffForHumans() ?? 'Never' }} </td>
-                                <td>
+                                <td class="text-center">
                                     <div class="btn-group">
                                         <button type="button" wire:click="loadEditStaff({{ $staff->id }})"
                                             title="Edit profile" class="btn btn-sm btn-outline-success">
