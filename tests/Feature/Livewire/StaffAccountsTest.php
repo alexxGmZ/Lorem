@@ -145,6 +145,20 @@ test('the staff list shows a message when no account matches the search', functi
         ->assertSee('No staff accounts found.');
 });
 
+test('changing the search term resets the pagination page', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    User::factory()->count(6)->create(['role_id' => $roles['Staff']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->assertSee('pagination pagination-sm')
+        ->call('gotoPage', 2)
+        ->assertSet('paginators.page', 2)
+        ->set('staffSearch', 'a')
+        ->assertSet('paginators.page', 1);
+});
+
 test('editing a staff account loads it into the form and opens the modal', function () {
     $roles = createStaffAccountRoles();
     $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
