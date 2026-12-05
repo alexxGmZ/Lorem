@@ -63,7 +63,7 @@ test('an admin can add a staff account', function () {
         ->set('staffRole', $roles['Staff']->id)
         ->call('addStaff')
         ->assertHasNoErrors()
-        ->assertDispatched('staff-created');
+        ->assertDispatched('staff-saved');
 
     $this->assertDatabaseHas('users', [
         'email' => 'jane.staff@gmail.com',
@@ -112,4 +112,51 @@ test('the add staff form rejects the client role', function () {
         ->set('staffRole', $roles['Client']->id)
         ->call('addStaff')
         ->assertHasErrors(['staffRole']);
+});
+
+test('editing a staff account loads it into the form and opens the modal', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create([
+        'name' => 'Edit Target',
+        'role_id' => $roles['Staff']->id,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadEditStaff', $staff->id)
+        ->assertSet('editingStaffId', $staff->id)
+        ->assertSet('staffName', 'Edit Target')
+        ->assertSet('staffEmail', $staff->email)
+        ->assertSet('staffRole', $roles['Staff']->id)
+        ->assertDispatched('open-staff-modal');
+});
+
+test('an admin can update a staff account without changing its password', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create([
+        'name' => 'Old Name',
+        'password' => 'original-password',
+        'role_id' => $roles['Staff']->id,
+    ]);
+    $originalPassword = $staff->password;
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadEditStaff', $staff->id)
+        ->set('staffName', 'New Name')
+        ->set('staffEmail', 'new.name@gmail.com')
+        ->set('staffRole', $roles['Admin']->id)
+        ->call('updateStaff')
+        ->assertHasNoErrors()
+        ->assertDispatched('staff-saved')
+        ->assertSet('editingStaffId', null);
+
+    $staff->refresh();
+
+    expect($staff->name)->toBe('New Name')
+        ->and($staff->email)->toBe('new.name@gmail.com')
+        ->and($staff->role_id)->toBe($roles['Admin']->id)
+        ->and($staff->password)->toBe($originalPassword);
 });
