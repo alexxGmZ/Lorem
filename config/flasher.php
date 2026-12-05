@@ -31,10 +31,18 @@ return Configuration::from([
     ],
 
     // Global notification options
-    // 'options' => [
-    //     'timeout' => 5000,
-    //     'position' => 'top-right',
-    // ],
+    'options' => [
+        'position' => 'bottom-right',
+    ],
+
+    // Options for the active theme; theme adapters ignore the global options
+    'themes' => [
+        'ios' => [
+            'options' => [
+                'position' => 'bottom-right',
+            ],
+        ],
+    ],
 
     // Auto-inject assets into responses
     'inject_assets' => true,
