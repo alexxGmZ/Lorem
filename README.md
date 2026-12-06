@@ -16,7 +16,7 @@ The goal of this project/system is still unclear.
 
 # Framework documentations
 
-Clone Laravel and Tailwind CSS documentations
+Clone Laravel documentation.
 
 ```bash
 git clone --depth 1 https://github.com/laravel/docs docs/laravel-docs
