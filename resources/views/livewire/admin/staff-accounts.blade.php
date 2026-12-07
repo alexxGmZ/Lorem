@@ -73,24 +73,24 @@
         x-on:open-staff-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()"
         x-on:staff-saved.window="bootstrap.Modal.getOrCreateInstance($el).hide()" class="modal fade">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+            <div class="modal-content rounded rounded-4">
                 <div class="modal-header">
-                    <h3>{{ $editingStaffId ? 'Edit Staff' : 'Add Staff' }}</h3>
+                    <h3 class="fw-bold">{{ $editingStaffId ? 'Edit Staff' : 'Add Staff' }}</h3>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="staffName">Name</label>
+                        <label for="staffName" class="fw-bold">Name</label>
                         <input id="staffName" wire:model="staffName" type="text"
-                            class="form-control @error('staffName') is-invalid @enderror">
+                            class="form-control border border-2 @error('staffName') is-invalid @enderror">
                         @error('staffName')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
                     </div>
 
                     <div class="mb-3">
-                        <label for="staffEmail">Email</label>
+                        <label for="staffEmail" class="fw-bold">Email</label>
                         <input id="staffEmail" wire:model="staffEmail" type="text"
-                            class="form-control @error('staffEmail') is-invalid @enderror">
+                            class="form-control border border-2 @error('staffEmail') is-invalid @enderror">
                         @error('staffEmail')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
@@ -99,9 +99,9 @@
 
                     @if (!$editingStaffId)
                         <div class="mb-3">
-                            <label for="staffTemporaryPassword">Temporary Password</label>
+                            <label for="staffTemporaryPassword" class="fw-bold">Temporary Password</label>
                             <input id="staffTemporaryPassword" wire:model="staffTemporaryPassword" type="text"
-                                class="form-control @error('staffTemporaryPassword') is-invalid @enderror">
+                                class="form-control border border-2 @error('staffTemporaryPassword') is-invalid @enderror">
                             @error('staffTemporaryPassword')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
@@ -109,9 +109,9 @@
                     @endif
 
                     <div class="mb-3">
-                        <label for="staffRole">Role</label>
+                        <label for="staffRole" class="fw-bold">Role</label>
                         <select id="staffRole" wire:model="staffRole"
-                            class="form-select @error('staffRole') is-invalid @enderror">
+                            class="form-select border border-2 @error('staffRole') is-invalid @enderror">
                             <option value="">Select a role</option>
                             @foreach ($roleList as $role)
                                 <option value="{{ $role->id }}">{{ $role->role }}</option>
