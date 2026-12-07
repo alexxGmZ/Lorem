@@ -51,6 +51,12 @@
                                             class="btn btn-sm btn-outline-danger">
                                             <i class="bi bi-ban"></i>
                                         </button>
+                                        @if ($staff->blocked)
+                                            <button type="button" wire:click="" title="Delete account"
+                                                class="btn btn-sm btn-danger">
+                                                <i class="bi bi-trash3-fill"></i>
+                                            </button>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
