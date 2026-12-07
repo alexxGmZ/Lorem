@@ -20,7 +20,7 @@ class Login extends Component
     protected function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email', 'max:255'],
+            'email'    => ['required', 'string', 'email', 'max:255'],
             'password' => ['required', 'string'],
             'remember' => ['nullable', 'boolean'],
         ];
@@ -65,9 +65,9 @@ class Login extends Component
         }
 
         if (! Auth::attempt([
-            'email' => $this->email,
+            'email'    => $this->email,
             'password' => $this->password,
-            'blocked' => false,
+            'blocked'  => false,
         ], $this->remember)) {
             RateLimiter::hit($throttleKey, 10 * 60);
 

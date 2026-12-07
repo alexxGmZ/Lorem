@@ -21,9 +21,9 @@ class DatabaseSeeder extends Seeder
         User::firstOrCreate(
             ['email' => 'admin@gmail.com'],
             [
-                'name' => 'Admin User',
+                'name'     => 'Admin User',
                 'password' => Hash::make('password#123'),
-                'role_id' => UserRole::where('role', 'Admin')->value('id'),
+                'role_id'  => UserRole::where('role', 'Admin')->value('id'),
             ]
         );
     }

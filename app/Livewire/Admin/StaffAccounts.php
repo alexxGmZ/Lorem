@@ -73,10 +73,10 @@ class StaffAccounts extends Component
         $this->staffEmail = trim($this->staffEmail);
 
         $this->validate([
-            'staffName' => ['required', 'string', 'max:255'],
-            'staffEmail' => ['required', 'string', 'email:rfc,dns', 'max:255', 'unique:users,email'],
+            'staffName'              => ['required', 'string', 'max:255'],
+            'staffEmail'             => ['required', 'string', 'email:rfc,dns', 'max:255', 'unique:users,email'],
             'staffTemporaryPassword' => ['required', 'string', 'max:255'],
-            'staffRole' => [
+            'staffRole'              => [
                 'required',
                 'integer',
                 Rule::exists('user_roles', 'id')->whereIn('role', ['Admin', 'Staff']),
@@ -84,10 +84,10 @@ class StaffAccounts extends Component
         ]);
 
         User::create([
-            'name' => $this->staffName,
-            'email' => $this->staffEmail,
+            'name'     => $this->staffName,
+            'email'    => $this->staffEmail,
             'password' => $this->staffTemporaryPassword,
-            'role_id' => $this->staffRole,
+            'role_id'  => $this->staffRole,
         ]);
 
         $this->resetStaffForm();
@@ -128,7 +128,7 @@ class StaffAccounts extends Component
         $this->staffEmail = trim($this->staffEmail);
 
         $this->validate([
-            'staffName' => ['required', 'string', 'max:255'],
+            'staffName'  => ['required', 'string', 'max:255'],
             'staffEmail' => [
                 'required',
                 'string',
@@ -136,7 +136,7 @@ class StaffAccounts extends Component
                 'max:255',
                 Rule::unique('users', 'email')->ignore($this->editingStaffId),
             ],
-            'staffRole' => [
+            'staffRole'  => [
                 'required',
                 'integer',
                 Rule::exists('user_roles', 'id')->whereIn('role', ['Admin', 'Staff']),
@@ -144,8 +144,8 @@ class StaffAccounts extends Component
         ]);
 
         User::findOrFail($this->editingStaffId)->update([
-            'name' => $this->staffName,
-            'email' => $this->staffEmail,
+            'name'    => $this->staffName,
+            'email'   => $this->staffEmail,
             'role_id' => $this->staffRole,
         ]);
 
