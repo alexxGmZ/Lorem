@@ -1,5 +1,5 @@
 <div class="bg-light">
-    <h1>Dashboard</h1>
+    <h1 class="fw-bold">Dashboard</h1>
 
     <div class="row g-3 p-3">
         <div class="col-12 col-md-6 col-xl-3">

@@ -1,5 +1,5 @@
 <div>
-    <h1>Manage Staff Accounts</h1>
+    <h1 class="fw-bold">Manage Staff Accounts</h1>
 
     <div class="card border border-0 shadow rounded rounded-4 mt-4 p-3">
         <div class="card-body">

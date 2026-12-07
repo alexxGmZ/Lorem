@@ -1,5 +1,5 @@
 <div>
-    <h1>Client Accounts</h1>
+    <h1 class="fw-bold">Client Accounts</h1>
 
     <div class="card border border-0 shadow mt-4 p-3">
         <div class="card-body">
