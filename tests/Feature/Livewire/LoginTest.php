@@ -104,3 +104,20 @@ test('login is throttled after 5 failed attempts', function () {
         ->call('login')
         ->assertHasErrors('email');
 });
+
+test('a blocked account cannot log in', function (string $roleName) {
+    $roles = createRoles();
+    $user = User::factory()->create([
+        'password' => 'password',
+        'role_id' => $roles[$roleName]->id,
+        'blocked' => true,
+    ]);
+
+    Livewire::test(Login::class)
+        ->set('email', $user->email)
+        ->set('password', 'password')
+        ->call('login')
+        ->assertHasErrors('email');
+
+    $this->assertGuest();
+})->with(['Admin', 'Staff', 'Client']);
