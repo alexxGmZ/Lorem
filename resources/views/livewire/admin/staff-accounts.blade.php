@@ -7,8 +7,7 @@
                 <div class="position-relative">
                     <i class="bi bi-search text-primary position-absolute top-50 end-0 translate-middle-y me-2"></i>
                     <input type="search" wire:model.live.debounce.300ms="staffSearch" placeholder="Search..."
-                        aria-label="Search staff"
-                        class="border border-primary ps-2 pe-4 rounded rounded-pill">
+                        aria-label="Search staff" class="border border-primary ps-2 pe-4 rounded rounded-pill">
                 </div>
 
                 <button type="button" wire:click="resetStaffForm" data-bs-toggle="modal"
@@ -31,7 +30,7 @@
                     </thead>
                     <tbody>
                         @forelse ($staffList as $staff)
-                            <tr>
+                            <tr class="@if ($staff->blocked) table-danger @endif">
                                 <td> {{ $staff->name }} </td>
                                 <td> {{ $staff->email }} </td>
                                 <td> {{ $staff->userRole->role }} </td>
@@ -47,7 +46,8 @@
                                             class="btn btn-sm btn-outline-primary">
                                             <i class="bi bi-unlock-fill"></i>
                                         </button>
-                                        <button type="button" title="Block account"
+                                        <button type="button" wire:click="blockUnblockStaff({{ $staff->id }})"
+                                            title="{{ $staff->blocked ? 'Unblock account' : 'Block account' }}"
                                             class="btn btn-sm btn-outline-danger">
                                             <i class="bi bi-ban"></i>
                                         </button>

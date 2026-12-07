@@ -157,6 +157,33 @@ class StaffAccounts extends Component
     }
 
     /**
+     * Toggle the blocked flag on a staff account.
+     *
+     * Only Admin and Staff accounts shown in the table can be toggled, and
+     * the signed-in user cannot block their own account.
+     */
+    public function blockUnblockStaff(int $staffId): void
+    {
+        $staff = User::query()
+            ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->findOrFail($staffId);
+
+        if ($staff->is(auth()->user())) {
+            flash()->error('You cannot block your own account.');
+
+            return;
+        }
+
+        $staff->update(['blocked' => ! $staff->blocked]);
+
+        if ($staff->blocked) {
+            flash()->warning("{$staff->name} has been blocked.");
+        } else {
+            flash()->success("{$staff->name} has been unblocked.");
+        }
+    }
+
+    /**
      * Clear the form and switch the modal back to add mode.
      */
     public function resetStaffForm(): void
