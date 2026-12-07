@@ -18,7 +18,7 @@ php artisan tinker
 
 `composer dev` is the non-obvious all-in-one dev command — prefer it over running `serve`/`vite` one-by-one.
 
-Do not run Pint after edits — the user formats with the Intelephense formatter.
+Do not run Pint after edits — the user formats with the Intelephense formatter. In multi-line arrays, align the `=>` arrows.
 
 ## Documentation
 
