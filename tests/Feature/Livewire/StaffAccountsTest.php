@@ -205,3 +205,45 @@ test('an admin can update a staff account without changing its password', functi
         ->and($staff->role_id)->toBe($roles['Admin']->id)
         ->and($staff->password)->toBe($originalPassword);
 });
+
+test('an admin can block and unblock a staff account', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('blockUnblockStaff', $staff->id);
+
+    expect($staff->refresh()->blocked)->toBeTrue();
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('blockUnblockStaff', $staff->id);
+
+    expect($staff->refresh()->blocked)->toBeFalse();
+});
+
+test('an admin cannot block their own account', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('blockUnblockStaff', $admin->id);
+
+    expect($admin->refresh()->blocked)->toBeFalse();
+});
+
+test('a client account cannot be blocked from the staff list', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('blockUnblockStaff', $client->id)
+        ->assertStatus(404);
+
+    expect($client->refresh()->blocked)->toBeFalse();
+});
