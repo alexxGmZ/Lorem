@@ -42,11 +42,13 @@ class Login extends Component
      * Validate credentials, authenticate the user, and redirect based on role.
      *
      * Rate-limits login attempts per email + IP (5 attempts, 10-minute lockout).
+     * Blocked accounts cannot authenticate and receive the generic
+     * credentials error.
      * Clients are redirected to the client profile, Admin/Staff to the
      * admin dashboard, everyone else to home.
      * Regenerates the session to prevent fixation.
      *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     public function login(): void
     {
@@ -65,6 +67,7 @@ class Login extends Component
         if (! Auth::attempt([
             'email' => $this->email,
             'password' => $this->password,
+            'blocked' => false,
         ], $this->remember)) {
             RateLimiter::hit($throttleKey, 10 * 60);
 
