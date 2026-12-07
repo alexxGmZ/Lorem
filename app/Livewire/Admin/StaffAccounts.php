@@ -46,7 +46,7 @@ class StaffAccounts extends Component
                     ->orWhere('email', 'ilike', "%{$search}%")
             ))
             ->orderBy('name')
-            ->paginate(5);
+            ->paginate(10);
 
         return view('livewire.admin.staff-accounts', ['staffList' => $staffList])
             ->title(__('Staff Accounts'))
