@@ -18,6 +18,8 @@ php artisan tinker
 
 `composer dev` is the non-obvious all-in-one dev command — prefer it over running `serve`/`vite` one-by-one.
 
+Do not run Pint after edits — the user formats with the Intelephense formatter.
+
 ## Documentation
 
 Check local clone before web search:
