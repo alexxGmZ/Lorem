@@ -21,6 +21,12 @@ class StaffAccounts extends Component
     public string $staffTemporaryPassword = '';
     public ?int $staffRole = null;
 
+    // Staff account shown in the delete confirmation modal.
+    public ?int $deletingStaffId = null;
+    public string $deletingStaffName = '';
+    public string $deletingStaffEmail = '';
+    public string $deletingStaffRole = '';
+
     // ID of the staff account being edited; null while adding.
     public ?int $editingStaffId = null;
 
@@ -181,6 +187,58 @@ class StaffAccounts extends Component
         } else {
             flash()->success("{$staff->name} has been unblocked.");
         }
+    }
+
+    /**
+     * Load a staff account into the delete confirmation modal.
+     *
+     * Only Admin and Staff accounts can be loaded, and the role name is
+     * eager-loaded so the view does not trigger an extra query.
+     *
+     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     */
+    public function loadDeleteStaff(int $staffId): void
+    {
+        $staff = User::with('userRole')
+            ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->findOrFail($staffId);
+
+        $this->deletingStaffId    = $staff->id;
+        $this->deletingStaffName  = $staff->name;
+        $this->deletingStaffEmail = $staff->email;
+        $this->deletingStaffRole  = $staff->userRole->role;
+
+        $this->dispatch('open-delete-staff-modal');
+    }
+
+    /**
+     * Permanently delete the staff account confirmed in the delete modal.
+     *
+     * Only Admin and Staff accounts can be deleted, and the signed-in user
+     * cannot delete their own account.
+     */
+    public function deleteStaff(): void
+    {
+        $staff = User::query()
+            ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->findOrFail($this->deletingStaffId);
+
+        if ($staff->is(auth()->user())) {
+            flash()->error('You cannot delete your own account.');
+
+            return;
+        }
+
+        $staff->delete();
+
+        $this->dispatch('staff-deleted');
+
+        flash()->warning("{$this->deletingStaffName} has been deleted.");
+
+        $this->deletingStaffId    = null;
+        $this->deletingStaffName  = '';
+        $this->deletingStaffEmail = '';
+        $this->deletingStaffRole  = '';
     }
 
     /**

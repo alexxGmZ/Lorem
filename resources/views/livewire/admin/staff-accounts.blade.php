@@ -52,8 +52,8 @@
                                             <i class="bi bi-ban"></i>
                                         </button>
                                         @if ($staff->blocked)
-                                            <button type="button" wire:click="" title="Delete account"
-                                                class="btn btn-sm btn-danger">
+                                            <button type="button" wire:click="loadDeleteStaff({{ $staff->id }})"
+                                                title="Delete account" class="btn btn-sm btn-danger">
                                                 <i class="bi bi-trash3-fill"></i>
                                             </button>
                                         @endif
@@ -132,6 +132,37 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="button" wire:click="{{ $editingStaffId ? 'updateStaff' : 'addStaff' }}"
                         class="btn btn-primary">{{ $editingStaffId ? 'Save' : 'Add' }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deleteStaffModal" wire:ignore.self
+        x-on:open-delete-staff-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()"
+        x-on:staff-deleted.window="bootstrap.Modal.getOrCreateInstance($el).hide()" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded rounded-4">
+                <div class="modal-header">
+                    <h3 class="fw-bold text-danger">
+                        <i class="bi bi-exclamation-circle-fill"></i>
+                        Delete Staff Account?
+                    </h3>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-5">
+                        <p> Name: <b>{{ $deletingStaffName }}</b> </p>
+                        <p> Email: <b>{{ $deletingStaffEmail }}</b> </p>
+                        <p> Role: <b>{{ $deletingStaffRole }}</b> </p>
+                    </div>
+
+                    <p>
+                        <b class="text-danger">WARNING!!!</b>
+                        This action cannot be undone.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" wire:click="deleteStaff" class="btn btn-danger">Delete</button>
                 </div>
             </div>
         </div>
