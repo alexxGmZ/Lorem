@@ -113,9 +113,9 @@ class StaffAccounts extends Component
             ->findOrFail($staffId);
 
         $this->editingStaffId = $staff->id;
-        $this->staffName = $staff->name;
-        $this->staffEmail = $staff->email;
-        $this->staffRole = $staff->role_id;
+        $this->staffName      = $staff->name;
+        $this->staffEmail     = $staff->email;
+        $this->staffRole      = $staff->role_id;
 
         $this->resetValidation();
 
@@ -130,7 +130,7 @@ class StaffAccounts extends Component
      */
     public function updateStaff(): void
     {
-        $this->staffName = trim($this->staffName);
+        $this->staffName  = trim($this->staffName);
         $this->staffEmail = trim($this->staffEmail);
 
         $this->validate([
