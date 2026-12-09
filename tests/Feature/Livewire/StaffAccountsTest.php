@@ -148,7 +148,7 @@ test('the staff list shows a message when no account matches the search', functi
 test('changing the search term resets the pagination page', function () {
     $roles = createStaffAccountRoles();
     $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
-    User::factory()->count(6)->create(['role_id' => $roles['Staff']->id]);
+    User::factory()->count(11)->create(['role_id' => $roles['Staff']->id]);
 
     Livewire::actingAs($admin)
         ->test(StaffAccounts::class)
@@ -246,4 +246,63 @@ test('a client account cannot be blocked from the staff list', function () {
         ->assertStatus(404);
 
     expect($client->refresh()->blocked)->toBeFalse();
+});
+
+test('loading a staff account for deletion fills the modal and opens it', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create([
+        'name'    => 'Delete Me',
+        'email'   => 'delete.me@gmail.com',
+        'role_id' => $roles['Staff']->id,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadDeleteStaff', $staff->id)
+        ->assertSet('deletingStaffId', $staff->id)
+        ->assertSet('deletingStaffName', 'Delete Me')
+        ->assertSet('deletingStaffEmail', 'delete.me@gmail.com')
+        ->assertSet('deletingStaffRole', 'Staff')
+        ->assertDispatched('open-delete-staff-modal');
+});
+
+test('an admin can delete a staff account', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadDeleteStaff', $staff->id)
+        ->call('deleteStaff')
+        ->assertSet('deletingStaffId', null)
+        ->assertDispatched('staff-deleted');
+
+    expect(User::find($staff->id))->toBeNull();
+});
+
+test('an admin cannot delete their own account', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadDeleteStaff', $admin->id)
+        ->call('deleteStaff');
+
+    expect(User::find($admin->id))->not->toBeNull();
+});
+
+test('a client account cannot be deleted from the staff list', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadDeleteStaff', $client->id)
+        ->assertStatus(404);
+
+    expect(User::find($client->id))->not->toBeNull();
 });
