@@ -21,7 +21,8 @@
                     <ul class="nav flex-column p-3">
                         <li class="nav-item">
                             <button @click="open = !open" :aria-expanded="open" type="button"
-                                aria-controls="adminSidebar" aria-label="Toggle sidebar" class="nav-link link-body-emphasis">
+                                aria-controls="adminSidebar" aria-label="Toggle sidebar"
+                                class="nav-link link-body-emphasis">
                                 <i class="bi bi-list fs-4"></i>
                             </button>
                         </li>
@@ -47,7 +48,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a aria-current="page" href="{{ route('admin.client-accounts')}}"
+                            <a aria-current="page" href="{{ route('admin.client-accounts') }}"
                                 class="nav-link link-body-emphasis link-opacity-50-hover">
                                 <i class="bi bi-person-fill-check me-2 text-primary fs-4"></i>
                                 <span class="sidebar-label">Clients</span>
@@ -55,7 +56,7 @@
                         </li>
                         @if (auth()->user()?->userRole?->role === 'Admin')
                             <li class="nav-item">
-                                <a aria-current="page" href="{{ route('admin.staff-accounts')}}"
+                                <a aria-current="page" href="{{ route('admin.staff-accounts') }}"
                                     class="nav-link link-body-emphasis link-opacity-50-hover">
                                     <i class="bi bi-person-fill-gear me-2 text-success fs-4"></i>
                                     <span class="sidebar-label">Staff</span>
