@@ -38,6 +38,10 @@ return Configuration::from([
     // Options for the active theme; theme adapters ignore the global options
     'themes' => [
         'flasher' => [
+            'styles'  => [
+                '/vendor/flasher/flasher.min.css',
+                '/vendor/flasher/themes/flasher/flasher.min.css',
+            ],
             'options' => [
                 'position' => 'bottom-right',
             ],
