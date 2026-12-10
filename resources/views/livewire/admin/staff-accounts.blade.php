@@ -37,23 +37,23 @@
                                 <td> {{ $staff->created_at }} </td>
                                 <td> {{ $staff->latestLogin?->created_at?->diffForHumans() ?? 'Never' }} </td>
                                 <td class="text-center">
-                                    <div class="btn-group">
+                                    <div class="btn-group btn-group-sm">
                                         <button type="button" wire:click="loadEditStaff({{ $staff->id }})"
-                                            title="Edit profile" class="btn btn-sm btn-outline-success">
+                                            title="Edit profile" class="btn btn-outline-success">
                                             <i class="bi bi-pencil-fill"></i>
                                         </button>
                                         <button type="button" title="Reset password"
-                                            class="btn btn-sm btn-outline-primary">
+                                            class="btn btn-outline-primary">
                                             <i class="bi bi-unlock-fill"></i>
                                         </button>
                                         <button type="button" wire:click="blockUnblockStaff({{ $staff->id }})"
                                             title="{{ $staff->blocked ? 'Unblock account' : 'Block account' }}"
-                                            class="btn btn-sm btn-outline-danger">
+                                            class="btn btn-outline-danger">
                                             <i class="bi bi-ban"></i>
                                         </button>
                                         @if ($staff->blocked)
                                             <button type="button" wire:click="loadDeleteStaff({{ $staff->id }})"
-                                                title="Delete account" class="btn btn-sm btn-danger">
+                                                title="Delete account" class="btn btn-danger">
                                                 <i class="bi bi-trash3-fill"></i>
                                             </button>
                                         @endif
