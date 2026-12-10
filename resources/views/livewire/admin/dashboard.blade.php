@@ -1,4 +1,4 @@
-<div class="bg-light">
+<div>
     <h1 class="fw-bold">Dashboard</h1>
 
     <div class="row g-3 p-3">
