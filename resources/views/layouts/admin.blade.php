@@ -62,6 +62,13 @@
                                     <span class="sidebar-label">Staff</span>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a aria-current="page" href=""
+                                    class="nav-link link-body-emphasis d-flex align-items-center link-opacity-50-hover">
+                                    <i class="bi bi-list-ul me-2 fs-4"></i>
+                                    <span class="sidebar-label">Logs</span>
+                                </a>
+                            </li>
                         @endif
                     </ul>
                 </div>
