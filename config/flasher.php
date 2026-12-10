@@ -15,7 +15,7 @@ use Flasher\Prime\Configuration;
  */
 return Configuration::from([
     // Default notification adapter
-    'default' => 'theme.ios',
+    'default' => 'theme.flasher',
 
     // Main script path
     'main_script' => '/vendor/flasher/flasher.min.js',
@@ -37,7 +37,7 @@ return Configuration::from([
 
     // Options for the active theme; theme adapters ignore the global options
     'themes' => [
-        'ios' => [
+        'flasher' => [
             'options' => [
                 'position' => 'bottom-right',
             ],
