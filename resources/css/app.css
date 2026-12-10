@@ -34,7 +34,12 @@
 }
 
 :root {
+    --bs-font-sans-serif: 'Liberation Sans', Arial, sans-serif;
     --bs-body-font-family: 'Liberation Sans', Arial, sans-serif;
+}
+
+body {
+    font-family: 'Liberation Sans', Arial, sans-serif;
 }
 
 .admin-sidebar {
