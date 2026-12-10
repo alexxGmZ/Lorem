@@ -28,44 +28,44 @@
                         </li>
                         <li class="nav-item">
                             <a aria-current="page" href="{{ route('home') }}"
-                                class="nav-link link-body-emphasis link-opacity-50-hover">
-                                <i class="bi bi-house-dash-fill me-2 fs-4"></i>
+                                class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                                <i class="bi bi-house-dash-fill fs-4"></i>
                                 <span class="sidebar-label">Home</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a aria-current="page" href="{{ route('admin.dashboard') }}"
-                                class="nav-link link-body-emphasis link-opacity-50-hover">
-                                <i class="bi bi-bar-chart-line-fill me-2 text-warning fs-4"></i>
+                                class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                                <i class="bi bi-bar-chart-line-fill text-warning fs-4"></i>
                                 <span class="sidebar-label">Dashboard</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a aria-current="page" href="#"
-                                class="nav-link link-body-emphasis link-opacity-50-hover">
-                                <i class="bi bi-calendar3 me-2 text-secondary fs-4"></i>
+                                class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                                <i class="bi bi-calendar3 text-secondary fs-4"></i>
                                 <span class="sidebar-label">Reservations</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a aria-current="page" href="{{ route('admin.client-accounts') }}"
-                                class="nav-link link-body-emphasis link-opacity-50-hover">
-                                <i class="bi bi-person-fill-check me-2 text-primary fs-4"></i>
+                                class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                                <i class="bi bi-person-fill-check text-primary fs-4"></i>
                                 <span class="sidebar-label">Clients</span>
                             </a>
                         </li>
                         @if (auth()->user()?->userRole?->role === 'Admin')
                             <li class="nav-item">
                                 <a aria-current="page" href="{{ route('admin.staff-accounts') }}"
-                                    class="nav-link link-body-emphasis link-opacity-50-hover">
-                                    <i class="bi bi-person-fill-gear me-2 text-success fs-4"></i>
+                                    class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                                    <i class="bi bi-person-fill-gear text-success fs-4"></i>
                                     <span class="sidebar-label">Staff</span>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a aria-current="page" href=""
-                                    class="nav-link link-body-emphasis d-flex align-items-center link-opacity-50-hover">
-                                    <i class="bi bi-list-ul me-2 fs-4"></i>
+                                    class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                                    <i class="bi bi-list-ul fs-4"></i>
                                     <span class="sidebar-label">Logs</span>
                                 </a>
                             </li>
