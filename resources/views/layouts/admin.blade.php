@@ -17,61 +17,59 @@
         <div class="d-flex flex-nowrap min-vh-100">
             <div id="adminSidebar" x-data="{ open: $persist(true).as('adminSidebarOpen') }" x-cloak :class="{ collapsed: !open }"
                 class="admin-sidebar my-3 bg-body shadow rounded rounded-4">
-                <div style="width: 16rem;">
-                    <ul class="nav flex-column p-3">
+                <ul class="nav flex-column flex-nowrap p-3">
+                    <li class="nav-item">
+                        <button @click="open = !open" :aria-expanded="open" type="button" aria-controls="adminSidebar"
+                            aria-label="Toggle sidebar" class="nav-link link-body-emphasis">
+                            <i class="bi bi-list fs-4"></i>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <a aria-current="page" href="{{ route('home') }}"
+                            class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                            <i class="bi bi-house-dash-fill fs-4"></i>
+                            <span class="sidebar-label">Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a aria-current="page" href="{{ route('admin.dashboard') }}"
+                            class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                            <i class="bi bi-bar-chart-line-fill text-warning fs-4"></i>
+                            <span class="sidebar-label">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a aria-current="page" href="#"
+                            class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                            <i class="bi bi-calendar3 text-secondary fs-4"></i>
+                            <span class="sidebar-label">Reservations</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a aria-current="page" href="{{ route('admin.client-accounts') }}"
+                            class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
+                            <i class="bi bi-person-fill-check text-primary fs-4"></i>
+                            <span class="sidebar-label">Clients</span>
+                        </a>
+                    </li>
+                    @if (auth()->user()?->userRole?->role === 'Admin')
+                        <hr>
                         <li class="nav-item">
-                            <button @click="open = !open" :aria-expanded="open" type="button"
-                                aria-controls="adminSidebar" aria-label="Toggle sidebar"
-                                class="nav-link link-body-emphasis">
-                                <i class="bi bi-list fs-4"></i>
-                            </button>
-                        </li>
-                        <li class="nav-item">
-                            <a aria-current="page" href="{{ route('home') }}"
+                            <a aria-current="page" href="{{ route('admin.staff-accounts') }}"
                                 class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                                <i class="bi bi-house-dash-fill fs-4"></i>
-                                <span class="sidebar-label">Home</span>
+                                <i class="bi bi-person-fill-gear text-success fs-4"></i>
+                                <span class="sidebar-label">Staff</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a aria-current="page" href="{{ route('admin.dashboard') }}"
+                            <a aria-current="page" href=""
                                 class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                                <i class="bi bi-bar-chart-line-fill text-warning fs-4"></i>
-                                <span class="sidebar-label">Dashboard</span>
+                                <i class="bi bi-list-ul fs-4"></i>
+                                <span class="sidebar-label">Logs</span>
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a aria-current="page" href="#"
-                                class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                                <i class="bi bi-calendar3 text-secondary fs-4"></i>
-                                <span class="sidebar-label">Reservations</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a aria-current="page" href="{{ route('admin.client-accounts') }}"
-                                class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                                <i class="bi bi-person-fill-check text-primary fs-4"></i>
-                                <span class="sidebar-label">Clients</span>
-                            </a>
-                        </li>
-                        @if (auth()->user()?->userRole?->role === 'Admin')
-                            <li class="nav-item">
-                                <a aria-current="page" href="{{ route('admin.staff-accounts') }}"
-                                    class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                                    <i class="bi bi-person-fill-gear text-success fs-4"></i>
-                                    <span class="sidebar-label">Staff</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a aria-current="page" href=""
-                                    class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                                    <i class="bi bi-list-ul fs-4"></i>
-                                    <span class="sidebar-label">Logs</span>
-                                </a>
-                            </li>
-                        @endif
-                    </ul>
-                </div>
+                    @endif
+                </ul>
             </div>
 
             <main style="min-width: 0;" class="flex-grow-1 p-4">
