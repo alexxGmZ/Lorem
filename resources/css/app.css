@@ -56,3 +56,62 @@ body {
 .admin-sidebar.collapsed .sidebar-label {
     visibility: hidden;
 }
+
+/* PHPFlasher notifications restyled as Bootstrap alerts */
+body .fl-flasher.fl-success,
+body .fl-flasher.fl-info,
+body .fl-flasher.fl-warning,
+body .fl-flasher.fl-error {
+    padding: 1rem;
+    border-radius: var(--bs-border-radius);
+    box-shadow: none;
+    font-family: var(--bs-body-font-family);
+}
+
+body .fl-flasher .fl-icon {
+    font-size: 1.5em;
+}
+
+body .fl-flasher.fl-success {
+    background-color: var(--bs-success-bg-subtle);
+    border: var(--bs-border-width) solid var(--bs-success-border-subtle);
+    color: var(--bs-success-text-emphasis);
+}
+
+body .fl-flasher.fl-info {
+    background-color: var(--bs-info-bg-subtle);
+    border: var(--bs-border-width) solid var(--bs-info-border-subtle);
+    color: var(--bs-info-text-emphasis);
+}
+
+body .fl-flasher.fl-warning {
+    background-color: var(--bs-warning-bg-subtle);
+    border: var(--bs-border-width) solid var(--bs-warning-border-subtle);
+    color: var(--bs-warning-text-emphasis);
+}
+
+body .fl-flasher.fl-error {
+    background-color: var(--bs-danger-bg-subtle);
+    border: var(--bs-border-width) solid var(--bs-danger-border-subtle);
+    color: var(--bs-danger-text-emphasis);
+}
+
+body .fl-flasher.fl-success .fl-close,
+body .fl-flasher.fl-success .fl-title {
+    color: var(--bs-success-text-emphasis);
+}
+
+body .fl-flasher.fl-info .fl-close,
+body .fl-flasher.fl-info .fl-title {
+    color: var(--bs-info-text-emphasis);
+}
+
+body .fl-flasher.fl-warning .fl-close,
+body .fl-flasher.fl-warning .fl-title {
+    color: var(--bs-warning-text-emphasis);
+}
+
+body .fl-flasher.fl-error .fl-close,
+body .fl-flasher.fl-error .fl-title {
+    color: var(--bs-danger-text-emphasis);
+}
