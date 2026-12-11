@@ -62,7 +62,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a aria-current="page" href=""
+                            <a aria-current="page" href="{{ route('admin.logs') }}"
                                 class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
                                 <i class="bi bi-list-ul fs-4"></i>
                                 <span class="sidebar-label">Logs</span>
