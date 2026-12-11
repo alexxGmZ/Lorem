@@ -111,3 +111,22 @@ test('user account changes are logged without the password', function () {
         ->and($activity->properties->get('attributes'))->not->toHaveKey('password')
         ->and($activity->properties->get('old'))->toHaveKey('name');
 });
+
+test('a password change is logged without the password hash', function () {
+    $roles = activityLogRoles();
+    $user = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $originalHash = $user->password;
+
+    $user->update(['password' => 'new-password']);
+
+    $activity = Activity::query()
+        ->where('log_name', 'user')
+        ->where('event', 'updated')
+        ->latest('id')
+        ->first();
+
+    expect($activity)->not->toBeNull()
+        ->and($activity->properties->get('attributes'))->not->toHaveKey('password')
+        ->and($activity->properties->toJson())->not->toContain($originalHash)
+        ->and($activity->properties->toJson())->not->toContain('$2y$');
+});
