@@ -60,15 +60,50 @@ class User extends Authenticatable
     /**
      * Configure the activity log entries recorded for user account changes.
      *
-     * The password is never logged.
+     * Password changes are recorded, but the hash itself is stripped from the
+     * properties in redactPasswordFromActivity().
      */
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
             ->useLogName('user')
-            ->logOnly(['name', 'email', 'role_id', 'blocked'])
+            ->logOnly(['name', 'email', 'role_id', 'blocked', 'password'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
+    }
+
+    /**
+     * Package hook invoked before an activity is saved.
+     *
+     * The method name is fixed by spatie/laravel-activitylog; the actual
+     * redaction lives in redactPasswordFromActivity().
+     */
+    public function tapActivity(Activity $activity, string $eventName): void
+    {
+        $this->redactPasswordFromActivity($activity);
+    }
+
+    /**
+     * Remove password hashes from the activity properties before saving.
+     *
+     * The password stays in the logged changes so a password-only update still
+     * produces an entry, then its values are dropped so no hash is persisted.
+     */
+    protected function redactPasswordFromActivity(Activity $activity): void
+    {
+        $properties = $activity->properties->toArray();
+
+        if (! array_key_exists('password', $properties['attributes'] ?? [])) {
+            return;
+        }
+
+        unset($properties['attributes']['password']);
+
+        if (isset($properties['old'])) {
+            unset($properties['old']['password']);
+        }
+
+        $activity->properties = collect($properties);
     }
 
     /**
