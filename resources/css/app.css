@@ -44,8 +44,12 @@ body {
 
 .admin-sidebar {
     width: 13rem;
+    height: calc(100vh - 2rem);
+    position: sticky;
+    top: 1rem;
     flex-shrink: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     transition: width 0.35s ease;
 }
 
