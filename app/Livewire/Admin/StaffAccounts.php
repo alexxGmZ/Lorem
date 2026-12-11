@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\User;
 use App\Models\UserRole;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -26,6 +27,12 @@ class StaffAccounts extends Component
     public string $deletingStaffName = '';
     public string $deletingStaffEmail = '';
     public string $deletingStaffRole = '';
+
+    // Staff account and new password shown in the reset password modal.
+    public ?int $resetPasswordStaffId = null;
+    public string $resetPasswordStaffName = '';
+    public string $resetPasswordStaffEmail = '';
+    public string $staffNewPassword = '';
 
     // ID of the staff account being edited; null while adding.
     public ?int $editingStaffId = null;
@@ -160,6 +167,68 @@ class StaffAccounts extends Component
         $this->dispatch('staff-saved');
 
         flash()->success('Staff account updated.');
+    }
+
+    /**
+     * Load a staff account into the reset password modal and open it.
+     *
+     * Only Admin and Staff accounts can be loaded, and the name and email are
+     * shown in the modal before a new password is saved.
+     *
+     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     */
+    public function loadResetPasswordStaff(int $staffId): void
+    {
+        $staff = User::with('userRole')
+            ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->findOrFail($staffId);
+
+        $this->resetPasswordStaffId    = $staff->id;
+        $this->resetPasswordStaffName  = $staff->name;
+        $this->resetPasswordStaffEmail = $staff->email;
+        $this->staffNewPassword        = '';
+
+        $this->dispatch('reset-password-modal');
+    }
+
+    /**
+     * Fill the reset password field with a random 10-character alphanumeric password.
+     */
+    public function randomizeNewPassword(): void
+    {
+        $this->staffNewPassword = Str::random(10);
+    }
+
+    /**
+     * Save the new password for the staff account in the reset password modal.
+     *
+     * The password must be at least 10 characters; the User model's
+     * password cast hashes it before saving.
+     */
+    public function resetStaffPassword(): void
+    {
+        $this->staffNewPassword = trim($this->staffNewPassword);
+
+        $this->validate([
+            'staffNewPassword' => ['required', 'string', 'min:10'],
+        ]);
+
+        $staff = User::query()
+            ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->findOrFail($this->resetPasswordStaffId);
+
+        $staff->update(['password' => $this->staffNewPassword]);
+
+        $this->dispatch('staff-password-reset');
+
+        flash()->success("Password for {$this->resetPasswordStaffName} reset to {$this->staffNewPassword}.");
+
+        $this->resetPasswordStaffId    = null;
+        $this->resetPasswordStaffName  = '';
+        $this->resetPasswordStaffEmail = '';
+        $this->staffNewPassword        = '';
+
+        $this->resetValidation();
     }
 
     /**

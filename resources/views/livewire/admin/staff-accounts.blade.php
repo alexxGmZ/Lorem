@@ -167,4 +167,40 @@
             </div>
         </div>
     </div>
+
+    <div id="resetPasswordModal" wire:ignore.self
+        x-on:reset-password-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()"
+        x-on:staff-password-reset.window="bootstrap.Modal.getOrCreateInstance($el).hide()" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded rounded-4">
+                <div class="modal-header">
+                    <h3 class="fw-bold">
+                        Reset Staff Password
+                    </h3>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-5">
+                        <p> Name: <b>{{ $resetPasswordStaffName }}</b> </p>
+                        <p> Email: <b>{{ $resetPasswordStaffEmail }}</b> </p>
+                    </div>
+
+                    <label for="newPassword" class="fw-bold">New Password</label>
+                    <div class="input-group">
+                        <input id="newPassword" wire:model="staffNewPassword" type="text"
+                            class="form-control border border-2 text-center @error('staffNewPassword') is-invalid @enderror">
+                        <button type="button" wire:click="randomizeNewPassword" class="btn btn-outline-secondary">
+                            <i class="bi bi-dice-5"></i>
+                        </button>
+                        @error('staffNewPassword')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" wire:click="resetStaffPassword" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
