@@ -3,6 +3,7 @@
 use App\Livewire\Admin\StaffAccounts;
 use App\Models\User;
 use App\Models\UserRole;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 
 /**
@@ -306,3 +307,66 @@ test('a client account cannot be deleted from the staff list', function () {
 
     expect(User::find($client->id))->not->toBeNull();
 });
+
+test('loading a staff account for a password reset fills the modal and opens it', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create([
+        'name'    => 'Reset Me',
+        'email'   => 'reset.me@gmail.com',
+        'role_id' => $roles['Staff']->id,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadResetPasswordStaff', $staff->id)
+        ->assertSet('resetPasswordStaffId', $staff->id)
+        ->assertSet('resetPasswordStaffName', 'Reset Me')
+        ->assertSet('resetPasswordStaffEmail', 'reset.me@gmail.com')
+        ->assertDispatched('reset-password-modal');
+});
+
+test('randomizing a new password generates ten alphanumeric characters', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    $component = Livewire::actingAs($admin)->test(StaffAccounts::class);
+
+    $component->call('randomizeNewPassword');
+
+    expect($component->get('staffNewPassword'))
+        ->toMatch('/^[A-Za-z0-9]{10}$/');
+});
+
+test('an admin can reset a staff account password', function () {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadResetPasswordStaff', $staff->id)
+        ->set('staffNewPassword', 'New Pass!23')
+        ->call('resetStaffPassword')
+        ->assertHasNoErrors()
+        ->assertDispatched('staff-password-reset')
+        ->assertSet('resetPasswordStaffId', null)
+        ->assertSet('staffNewPassword', '');
+
+    expect(Hash::check('New Pass!23', $staff->fresh()->password))->toBeTrue();
+});
+
+test('the reset password form requires at least ten characters', function (string $password) {
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadResetPasswordStaff', $staff->id)
+        ->set('staffNewPassword', $password)
+        ->call('resetStaffPassword')
+        ->assertHasErrors('staffNewPassword');
+
+    expect($staff->fresh()->password)->not->toBe($password);
+})->with(['short', 'ninechars', '123456789']);
