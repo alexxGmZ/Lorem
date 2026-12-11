@@ -42,8 +42,8 @@
                                             title="Edit profile" class="btn btn-outline-success">
                                             <i class="bi bi-pencil-fill"></i>
                                         </button>
-                                        <button type="button" title="Reset password"
-                                            class="btn btn-outline-primary">
+                                        <button type="button" wire:click="loadResetPasswordStaff({{ $staff->id }})"
+                                            title="Reset password" class="btn btn-outline-primary">
                                             <i class="bi bi-unlock-fill"></i>
                                         </button>
                                         <button type="button" wire:click="blockUnblockStaff({{ $staff->id }})"
