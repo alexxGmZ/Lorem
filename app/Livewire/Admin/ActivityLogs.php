@@ -10,9 +10,13 @@ class ActivityLogs extends Component
 {
     use WithPagination;
 
+    public int $paginationCount = 20;
+
     public function render()
     {
-        $activityLogs = Activity::with('causer', 'subject')->latest()->paginate(20);
+        $activityLogs = Activity::with('causer', 'subject')
+            ->latest()
+            ->paginate($this->paginationCount);
 
         return view('livewire.admin.activity-logs', ['activityLogs' => $activityLogs])
             ->title(__('Activity Logs'))

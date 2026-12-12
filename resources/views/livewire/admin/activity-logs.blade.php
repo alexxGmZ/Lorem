@@ -3,6 +3,15 @@
 
     <div class="card border border-0 shadow rounded rounded-4 mt-4 p-3">
         <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <label for="paginationCount">Rows:</label>
+                <select id="paginationCount" wire:model.live="paginationCount"
+                    class="form-select rounded-4 border-2 w-auto">
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
             <div class="mb-3">
                 {{ $activityLogs->links() }}
             </div>
