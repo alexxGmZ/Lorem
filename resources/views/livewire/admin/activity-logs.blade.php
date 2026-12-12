@@ -30,7 +30,8 @@
                                 </td>
                                 <td class="text-center"> {{ $log->created_at }} </td>
                                 <td class="text-center">
-                                    <button type="button" class="btn btn-sm rounded-pill btn-secondary">
+                                    <button type="button" wire:click="loadLogDetails({{ $log->id }})"
+                                        class="btn btn-sm rounded-pill btn-secondary">
                                         <i class="bi bi-eye-fill"></i>
                                     </button>
                                 </td>
@@ -45,6 +46,22 @@
             </div>
             <div class="mt-3">
                 {{ $activityLogs->links() }}
+            </div>
+        </div>
+    </div>
+
+    <div id="logDetailsModal" wire:ignore.self
+        x-on:open-log-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded rounded-4">
+                <div class="modal-header">
+                    <h3 class="fw-bold">Log Details</h3>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
     </div>

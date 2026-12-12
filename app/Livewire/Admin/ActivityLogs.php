@@ -18,4 +18,9 @@ class ActivityLogs extends Component
             ->title(__('Activity Logs'))
             ->layout('layouts.admin');
     }
+
+    public function loadLogDetails(int $logId)
+    {
+        $this->dispatch('open-log-modal');
+    }
 }
