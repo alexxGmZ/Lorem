@@ -64,6 +64,15 @@ test('guests are redirected to login from the activity logs page', function () {
     $this->get(route('admin.logs'))->assertRedirect(route('login'));
 });
 
+test('staff cannot access the activity logs page', function () {
+    $roles = createActivityLogsRoles();
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+
+    $this->actingAs($staff)
+        ->get(route('admin.logs'))
+        ->assertRedirect(route('home'));
+});
+
 test('the pagination count defaults to 20', function () {
     $admin = createActivityLogsAdmin();
     createLogEntries(25);
