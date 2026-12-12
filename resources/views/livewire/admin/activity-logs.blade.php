@@ -21,8 +21,13 @@
                         @forelse ($activityLogs as $log)
                             <tr>
                                 <td> {{ $log->description }} </td>
-                                <td class="text-center"> {{ $log->causer_id }} </td>
-                                <td class="text-center"> {{ $log->subject_id }} </td>
+                                <td class="text-center"> {{ $log->causer?->name }} </td>
+                                <td class="text-center">
+                                    @if ($log->subject_id)
+                                        <b>({{ $log->subject_id }})</b>
+                                        {{ $log->subject?->name ?? ($log->getExtraProperty('old.name') ?? $log->getExtraProperty('attributes.name')) }}
+                                    @endif
+                                </td>
                                 <td class="text-center"> {{ $log->created_at }} </td>
                                 <td class="text-center">
                                     <button type="button" class="btn btn-sm rounded-pill btn-secondary">

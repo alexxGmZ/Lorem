@@ -12,7 +12,7 @@ class ActivityLogs extends Component
 
     public function render()
     {
-        $activityLogs = Activity::latest()->paginate(20);
+        $activityLogs = Activity::with('causer', 'subject')->latest()->paginate(20);
 
         return view('livewire.admin.activity-logs', ['activityLogs' => $activityLogs])
             ->title(__('Activity Logs'))
