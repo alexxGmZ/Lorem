@@ -52,18 +52,35 @@
                     <option value="365">365</option>
                 </select>
             </div>
-            <div class="position-relative" style="height: 320px" wire:ignore x-data="{
+            <div wire:ignore x-data="dashboardChart(@js($loginAttemptsChart))" class="position-relative" style="height: 320px">
+                <canvas x-ref="canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('dashboardChart', (initial) => ({
                 init() {
                     const chart = new window.Chart(this.$refs.canvas, {
                         type: 'line',
-                        data: { ...@js($loginAttemptsChart) },
+                        data: initial,
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
                             scales: {
-                                y: { beginAtZero: true, ticks: { precision: 0 } },
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        precision: 0
+                                    }
+                                },
                             },
-                            plugins: { legend: { position: 'bottom' } },
+                            plugins: {
+                                legend: {
+                                    position: 'bottom'
+                                }
+                            },
                         },
                     });
 
@@ -80,9 +97,7 @@
                 destroy() {
                     this.$el._chart?.destroy();
                 },
-            }">
-                <canvas x-ref="canvas"></canvas>
-            </div>
-        </div>
-    </div>
+            }));
+        });
+    </script>
 </div>
