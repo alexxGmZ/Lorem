@@ -41,16 +41,18 @@ class ActivityLogs extends Component
             ->where('log_name', 'auth')
             ->whereIn('event', ['login', 'failed_login'])
             ->where('created_at', '>=', $start)
-            ->get(['event', 'created_at'])
+            ->get(['event', 'causer_id', 'created_at'])
             ->groupBy(fn (Activity $activity) => $activity->created_at->toDateString())
             ->map(fn ($day) => [
                 'successful' => $day->where('event', 'login')->count(),
                 'failed'     => $day->where('event', 'failed_login')->count(),
+                'unique'     => $day->where('event', 'login')->pluck('causer_id')->filter()->unique()->count(),
             ]);
 
         $labels = [];
         $successful = [];
         $failed = [];
+        $unique = [];
 
         foreach (range($this->loginAttemptsDays - 1, 0) as $daysAgo) {
             /** @var CarbonInterface $date */
@@ -59,6 +61,7 @@ class ActivityLogs extends Component
             $labels[] = $date->format('M j');
             $successful[] = $counts->get($date->toDateString())['successful'] ?? 0;
             $failed[] = $counts->get($date->toDateString())['failed'] ?? 0;
+            $unique[] = $counts->get($date->toDateString())['unique'] ?? 0;
         }
 
         return [
@@ -78,6 +81,15 @@ class ActivityLogs extends Component
                     'data'            => $failed,
                     'borderColor'     => '#dc3545',
                     'backgroundColor' => '#dc3545',
+                    'tension'         => 0,
+                    'borderWidth'     => 2,
+                    'pointRadius'     => 3,
+                ],
+                [
+                    'label'           => 'Unique Users',
+                    'data'            => $unique,
+                    'borderColor'     => '#0d6efd',
+                    'backgroundColor' => '#0d6efd',
                     'tension'         => 0,
                     'borderWidth'     => 2,
                     'pointRadius'     => 3,
