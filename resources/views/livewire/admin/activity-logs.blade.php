@@ -1,6 +1,34 @@
 <div>
     <h1 class="fw-bold">Activity Logs</h1>
 
+    <div class="card border border-0 shadow rounded rounded-4">
+        <div class="card-body">
+            <h2 class="h6 fw-bold mb-3">Login Attempts</h2>
+            <div class="position-relative" style="height: 320px" wire:ignore x-data="{
+                chart: null,
+                init() {
+                    this.chart = new window.Chart(this.$refs.canvas, {
+                        type: 'line',
+                        data: { ...@js($loginAttemptsChart) },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { beginAtZero: true, ticks: { precision: 0 } },
+                            },
+                            plugins: { legend: { position: 'bottom' } },
+                        },
+                    });
+                },
+                destroy() {
+                    this.chart?.destroy();
+                },
+            }">
+                <canvas x-ref="canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
     <div class="card border border-0 shadow rounded rounded-4 mt-4 p-3">
         <div class="card-body">
             <div class="d-flex align-items-center gap-2 mb-2">

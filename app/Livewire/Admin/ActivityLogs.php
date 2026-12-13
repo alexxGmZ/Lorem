@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use Carbon\CarbonInterface;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Spatie\Activitylog\Models\Activity;
@@ -18,11 +19,78 @@ class ActivityLogs extends Component
             ->latest()
             ->paginate($this->paginationCount);
 
-        return view('livewire.admin.activity-logs', ['activityLogs' => $activityLogs])
+        return view('livewire.admin.activity-logs', [
+            'activityLogs'      => $activityLogs,
+            'loginAttemptsChart' => $this->loginAttemptsChart(),
+        ])
             ->title(__('Activity Logs'))
             ->layout('layouts.admin');
     }
 
+    /**
+     * Build the daily login attempt chart data for the last seven days.
+     *
+     * @return array{labels: array<int, string>, datasets: array<int, array<string, mixed>>}
+     */
+    public function loginAttemptsChart(): array
+    {
+        $start = now()->subDays(6)->startOfDay();
+
+        $counts = Activity::query()
+            ->where('log_name', 'auth')
+            ->whereIn('event', ['login', 'failed_login'])
+            ->where('created_at', '>=', $start)
+            ->get(['event', 'created_at'])
+            ->groupBy(fn (Activity $activity) => $activity->created_at->toDateString())
+            ->map(fn ($day) => [
+                'successful' => $day->where('event', 'login')->count(),
+                'failed'     => $day->where('event', 'failed_login')->count(),
+            ]);
+
+        $labels = [];
+        $successful = [];
+        $failed = [];
+
+        foreach (range(6, 0) as $daysAgo) {
+            /** @var CarbonInterface $date */
+            $date = now()->subDays($daysAgo);
+
+            $labels[] = $date->format('M j');
+            $successful[] = $counts->get($date->toDateString())['successful'] ?? 0;
+            $failed[] = $counts->get($date->toDateString())['failed'] ?? 0;
+        }
+
+        return [
+            'labels'   => $labels,
+            'datasets' => [
+                [
+                    'label'           => 'Successful',
+                    'data'            => $successful,
+                    'borderColor'     => '#198754',
+                    'backgroundColor' => '#198754',
+                    'tension'         => 0,
+                    'borderWidth'     => 2,
+                    'pointRadius'     => 3,
+                ],
+                [
+                    'label'           => 'Failed',
+                    'data'            => $failed,
+                    'borderColor'     => '#dc3545',
+                    'backgroundColor' => '#dc3545',
+                    'tension'         => 0,
+                    'borderWidth'     => 2,
+                    'pointRadius'     => 3,
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Open the log details modal.
+     *
+     * @param  int  $logId
+     * @return void
+     */
     public function loadLogDetails(int $logId)
     {
         $this->dispatch('open-log-modal');
