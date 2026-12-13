@@ -72,7 +72,7 @@
                 </ul>
             </div>
 
-            <main style="min-width: 0;" class="flex-grow-1 p-4">
+            <main style="min-width: 0;" class="flex-grow-1 p-3">
                 <div class="d-flex align-items-center justify-content-end gap-3 mb-4">
                     <div class="form-check form-switch mb-0">
                         <input x-model="dark" type="checkbox" role="switch" id="themeSwitch"
