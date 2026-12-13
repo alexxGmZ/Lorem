@@ -73,33 +73,40 @@ test('staff cannot access the activity logs page', function () {
         ->assertRedirect(route('home'));
 });
 
-test('the login attempts chart counts daily logins and failures for the last seven days', function () {
+test('the login attempts chart counts daily logins, failures and unique users', function () {
     $admin = createActivityLogsAdmin();
     Activity::query()->delete();
 
+    $colleague = User::factory()->create(['role_id' => $admin->role_id]);
+
     $this->travelTo(now()->subDays(2)->setTime(10, 0));
-    activity('auth')->event('login')->log('Logged in');
-    activity('auth')->event('login')->log('Logged in');
+    activity('auth')->causedBy($admin)->event('login')->log('Logged in');
+    activity('auth')->causedBy($admin)->event('login')->log('Logged in');
+    activity('auth')->causedBy($colleague)->event('login')->log('Logged in');
     activity('auth')->event('failed_login')->log('Failed login');
 
     $this->travelTo(now()->subDays(9)->setTime(10, 0));
-    activity('auth')->event('login')->log('Outside the window');
+    activity('auth')->causedBy($admin)->event('login')->log('Outside the window');
     activity('auth')->event('failed_login')->log('Outside the window');
 
     $this->travelBack();
 
     $chart = Livewire::actingAs($admin)
         ->test(ActivityLogs::class)
+        ->set('loginAttemptsDays', 7)
         ->viewData('loginAttemptsChart');
 
     expect($chart['labels'])->toHaveCount(7)
         ->and($chart['datasets'][0]['label'])->toBe('Successful')
         ->and($chart['datasets'][1]['label'])->toBe('Failed')
+        ->and($chart['datasets'][2]['label'])->toBe('Unique Users')
         ->and($chart['datasets'][0]['data'])->each->toBeInt()
-        ->and($chart['datasets'][0]['data'][4])->toBe(2)
+        ->and($chart['datasets'][0]['data'][4])->toBe(3)
         ->and($chart['datasets'][1]['data'][4])->toBe(1)
-        ->and(array_sum($chart['datasets'][0]['data']))->toBe(2)
-        ->and(array_sum($chart['datasets'][1]['data']))->toBe(1);
+        ->and($chart['datasets'][2]['data'][4])->toBe(2)
+        ->and(array_sum($chart['datasets'][0]['data']))->toBe(3)
+        ->and(array_sum($chart['datasets'][1]['data']))->toBe(1)
+        ->and(array_sum($chart['datasets'][2]['data']))->toBe(2);
 });
 
 test('the pagination count defaults to 20', function () {
