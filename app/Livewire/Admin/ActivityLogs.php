@@ -12,6 +12,7 @@ class ActivityLogs extends Component
     use WithPagination;
 
     public int $paginationCount = 20;
+    public int $loginAttemptsDays = 7;
 
     public function render()
     {
@@ -34,7 +35,7 @@ class ActivityLogs extends Component
      */
     public function loginAttemptsChart(): array
     {
-        $start = now()->subDays(6)->startOfDay();
+        $start = now()->subDays($this->loginAttemptsDays - 1)->startOfDay();
 
         $counts = Activity::query()
             ->where('log_name', 'auth')
@@ -51,7 +52,7 @@ class ActivityLogs extends Component
         $successful = [];
         $failed = [];
 
-        foreach (range(6, 0) as $daysAgo) {
+        foreach (range($this->loginAttemptsDays - 1, 0) as $daysAgo) {
             /** @var CarbonInterface $date */
             $date = now()->subDays($daysAgo);
 

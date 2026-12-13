@@ -4,10 +4,18 @@
     <div class="card border border-0 shadow rounded rounded-4">
         <div class="card-body">
             <h2 class="h6 fw-bold mb-3">Login Attempts</h2>
+            <div class="d-flex align-items-center gap-2">
+                <label for="loginAttemptsDays">Days:</label>
+                <select id="loginAttemptsDays" wire:model.live="loginAttemptsDays"
+                    class="form-select rounded-4 border-2 w-auto">
+                    <option value="7">7</option>
+                    <option value="30">30</option>
+                    <option value="365">365</option>
+                </select>
+            </div>
             <div class="position-relative" style="height: 320px" wire:ignore x-data="{
-                chart: null,
                 init() {
-                    this.chart = new window.Chart(this.$refs.canvas, {
+                    const chart = new window.Chart(this.$refs.canvas, {
                         type: 'line',
                         data: { ...@js($loginAttemptsChart) },
                         options: {
@@ -19,9 +27,19 @@
                             plugins: { legend: { position: 'bottom' } },
                         },
                     });
+
+                    // Keep the Chart.js instance off Alpine's reactive state.
+                    this.$el._chart = chart;
+
+                    this.$wire.$watch('loginAttemptsDays', async () => {
+                        const data = await this.$wire.loginAttemptsChart();
+
+                        chart.data = JSON.parse(JSON.stringify(data));
+                        chart.update();
+                    });
                 },
                 destroy() {
-                    this.chart?.destroy();
+                    this.$el._chart?.destroy();
                 },
             }">
                 <canvas x-ref="canvas"></canvas>
