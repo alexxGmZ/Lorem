@@ -57,47 +57,4 @@
             </div>
         </div>
     </div>
-
-    <script>
-        document.addEventListener('alpine:init', () => {
-            Alpine.data('dashboardChart', (initial) => ({
-                init() {
-                    const chart = new window.Chart(this.$refs.canvas, {
-                        type: 'line',
-                        data: initial,
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    ticks: {
-                                        precision: 0
-                                    }
-                                },
-                            },
-                            plugins: {
-                                legend: {
-                                    position: 'bottom'
-                                }
-                            },
-                        },
-                    });
-
-                    // Keep the Chart.js instance off Alpine's reactive state.
-                    this.$el._chart = chart;
-
-                    this.$wire.$watch('loginAttemptsDays', async () => {
-                        const data = await this.$wire.loginAttemptsChart();
-
-                        chart.data = JSON.parse(JSON.stringify(data));
-                        chart.update();
-                    });
-                },
-                destroy() {
-                    this.$el._chart?.destroy();
-                },
-            }));
-        });
-    </script>
 </div>
