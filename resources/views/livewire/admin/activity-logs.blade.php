@@ -24,7 +24,7 @@
 
     <div class="card border border-0 shadow rounded rounded-4 mt-4 p-3">
         <div class="card-body">
-            <div class="d-flex align-items-center gap-2 mb-2">
+            <div id="tablePaginationSelector" class="d-flex align-items-center gap-2 mb-2">
                 <label for="paginationCount">Rows:</label>
                 <select id="paginationCount" wire:model.live="paginationCount"
                     class="form-select rounded-4 border-2 w-auto">
@@ -34,7 +34,7 @@
                 </select>
             </div>
             <div class="mb-3">
-                {{ $activityLogs->links() }}
+                {{ $activityLogs->links(data: ['scrollTo' => false]) }}
             </div>
             <div class="table-responsive">
                 <table class="table table-hover">
@@ -75,7 +75,7 @@
                 </table>
             </div>
             <div class="mt-3">
-                {{ $activityLogs->links() }}
+                {{ $activityLogs->links(data: ['scrollTo' => '#tablePaginationSelector']) }}
             </div>
         </div>
     </div>
