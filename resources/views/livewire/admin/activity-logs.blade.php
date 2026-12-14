@@ -9,6 +9,7 @@
                 <select id="loginAttemptsDays" wire:model.live="loginAttemptsDays"
                     class="form-select rounded-4 border-2 w-auto">
                     <option value="7">7</option>
+                    <option value="14">14</option>
                     <option value="30">30</option>
                     <option value="365">365</option>
                 </select>
