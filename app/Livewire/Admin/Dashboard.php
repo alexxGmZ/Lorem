@@ -30,6 +30,16 @@ class Dashboard extends Component
     }
 
     /**
+     * Push fresh chart data to the browser when the day range changes.
+     *
+     * @return void
+     */
+    public function updatedLoginAttemptsDays(): void
+    {
+        $this->dispatch('login-attempts-chart-updated', chart: $this->loginAttemptsChart());
+    }
+
+    /**
      * Build the daily login attempt chart data for the last seven days.
      *
      * @return array{labels: array<int, string>, datasets: array<int, array<string, mixed>>}

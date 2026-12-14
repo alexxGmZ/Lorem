@@ -52,7 +52,9 @@
                     <option value="365">365</option>
                 </select>
             </div>
-            <div wire:ignore x-data="dashboardChart(@js($loginAttemptsChart))" class="position-relative" style="height: 320px">
+            <div wire:ignore x-data="lineChart(@js($loginAttemptsChart))"
+                x-on:login-attempts-chart-updated.window="update($event.detail.chart)" style="height: 320px"
+                class="position-relative">
                 <canvas x-ref="canvas"></canvas>
             </div>
         </div>
