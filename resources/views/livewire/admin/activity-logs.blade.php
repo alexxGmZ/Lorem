@@ -40,6 +40,7 @@
                 <table class="table table-hover">
                     <thead>
                         <tr>
+                            <th>Log Name</th>
                             <th>Description</th>
                             <th class="text-center">Causer</th>
                             <th class="text-center">Subject</th>
@@ -50,6 +51,7 @@
                     <tbody>
                         @forelse ($activityLogs as $log)
                             <tr>
+                                <td> {{ $log->log_name }} </td>
                                 <td> {{ $log->description }} </td>
                                 <td class="text-center"> {{ $log->causer?->name }} </td>
                                 <td class="text-center">
