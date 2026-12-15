@@ -1,5 +1,5 @@
 <div>
-    <div class="row g-3">
+    <div class="row g-5">
         <div class="col-12 col-lg-9 order-2 order-lg-1">
             <h3 class="mb-3 fw-bold">Posts</h3>
             <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3 g-3">
