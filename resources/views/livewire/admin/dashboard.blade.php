@@ -5,9 +5,9 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div
                 class="d-flex align-items-center p-3 h-100 bg-secondary bg-opacity-10 border border-0 shadow rounded rounded-4">
-                <i style="font-size: 3rem;" class="bi bi-calendar3 text-secondary me-3"></i>
+                <i style="font-size: 3rem;" class="bi bi-card-text text-secondary me-3"></i>
                 <span class="fs-3 fw-bold mb-0">
-                    21 Reservations
+                    {{ $postCount }} Posts
                 </span>
             </div>
         </div>

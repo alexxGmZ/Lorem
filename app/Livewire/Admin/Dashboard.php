@@ -3,12 +3,14 @@
 namespace App\Livewire\Admin;
 
 use Carbon\CarbonInterface;
+use App\Models\Post;
 use App\Models\User;
 use Livewire\Component;
 use Spatie\Activitylog\Models\Activity;
 
 class Dashboard extends Component
 {
+    public int $postCount = 0;
     public int $clientCount = 0;
     public int $staffCount = 0;
 
@@ -16,6 +18,7 @@ class Dashboard extends Component
 
     public function mount()
     {
+        $this->postCount = Post::count();
         $this->clientCount = User::where('role_id', 3)->count();
         $this->staffCount = User::where('role_id', 2)->count();
     }
