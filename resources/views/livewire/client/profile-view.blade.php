@@ -23,10 +23,28 @@
                                         <i class="bi bi-chat-dots"></i>
                                     </span>
                                 </div>
-                                <div>
+                                <div class="d-flex justify-content-end align-items-center">
                                     <span class="text-danger"> 0
                                         <i class="bi bi-exclamation-triangle"></i>
                                     </span>
+                                    <div class="dropdown">
+                                        <button type="button" aria-label="Post options" data-bs-toggle="dropdown"
+                                            aria-expanded="false" class="btn btn-sm rounded-4 border-0">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                            <li>
+                                                <button type="button" class="btn btn-sm dropdown-item">
+                                                    <i class="bi bi-pencil-square me-2"></i>Edit
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button type="button" class="btn btn-sm dropdown-item text-danger">
+                                                    <i class="bi bi-trash me-2"></i>Delete
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>
