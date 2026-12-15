@@ -30,6 +30,7 @@ class User extends Authenticatable
         'password',
         'role_id',
         'blocked',
+        'profile_pic',
     ];
 
     /**
@@ -67,7 +68,7 @@ class User extends Authenticatable
     {
         return LogOptions::defaults()
             ->useLogName('user')
-            ->logOnly(['name', 'email', 'role_id', 'blocked', 'password'])
+            ->logOnly(['name', 'email', 'role_id', 'blocked', 'profile_pic', 'password'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
     }
