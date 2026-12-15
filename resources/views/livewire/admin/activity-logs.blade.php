@@ -57,7 +57,7 @@
                                 <td class="text-center">
                                     @if ($log->subject_id)
                                         <b>({{ $log->subject_id }})</b>
-                                        {{ $log->subject?->name ?? ($log->getExtraProperty('old.name') ?? $log->getExtraProperty('attributes.name')) }}
+                                        {{ $this->subjectLabel($log) }}
                                     @endif
                                 </td>
                                 <td class="text-center"> {{ $log->created_at }} </td>

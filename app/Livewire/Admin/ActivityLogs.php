@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Admin;
 
+use App\Models\Post;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Spatie\Activitylog\Models\Activity;
@@ -106,6 +108,30 @@ class ActivityLogs extends Component
                 ],
             ],
         ];
+    }
+
+    /**
+     * Build a short label for the log's subject.
+     *
+     * Posts show a truncated caption, other subjects fall back to their name.
+     *
+     * @param  Activity  $log
+     * @return string
+     */
+    public function subjectLabel(Activity $log): string
+    {
+        $caption = $log->subject?->caption
+            ?? $log->getExtraProperty('old.caption')
+            ?? $log->getExtraProperty('attributes.caption');
+
+        if ($log->subject_type === Post::class && $caption) {
+            return Str::words(strip_tags($caption), 5, '...');
+        }
+
+        return $log->subject?->name
+            ?? $log->getExtraProperty('old.name')
+            ?? $log->getExtraProperty('attributes.name')
+            ?? '';
     }
 
     /**
