@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Admin\ActivityLogs;
+use App\Models\Post;
 use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -107,6 +108,40 @@ test('the login attempts chart counts daily logins, failures and unique users', 
         ->and(array_sum($chart['datasets'][0]['data']))->toBe(3)
         ->and(array_sum($chart['datasets'][1]['data']))->toBe(1)
         ->and(array_sum($chart['datasets'][2]['data']))->toBe(2);
+});
+
+test('the subject column shows a truncated caption for post logs', function () {
+    $admin = createActivityLogsAdmin();
+    Activity::query()->delete();
+
+    $post = Post::create([
+        'poster_id' => $admin->id,
+        'caption'   => 'one two three four five six seven eight nine ten eleven twelve',
+    ]);
+
+    $log = Activity::query()->where('log_name', 'post')->latest('id')->firstOrFail();
+
+    expect(Livewire::actingAs($admin)->test(ActivityLogs::class)->instance()->subjectLabel($log))
+        ->toBe('one two three four five...');
+
+    $post->delete();
+
+    $deletedLog = Activity::query()->where('log_name', 'post')->where('event', 'deleted')->firstOrFail();
+
+    expect(Livewire::actingAs($admin)->test(ActivityLogs::class)->instance()->subjectLabel($deletedLog))
+        ->toBe('one two three four five...');
+});
+
+test('the subject column still shows the user name for user logs', function () {
+    $admin = createActivityLogsAdmin();
+    Activity::query()->delete();
+
+    $admin->update(['name' => 'Renamed Admin']);
+
+    $log = Activity::query()->where('log_name', 'user')->where('event', 'updated')->latest('id')->firstOrFail();
+
+    expect(Livewire::actingAs($admin)->test(ActivityLogs::class)->instance()->subjectLabel($log))
+        ->toBe('Renamed Admin');
 });
 
 test('the pagination count defaults to 20', function () {
