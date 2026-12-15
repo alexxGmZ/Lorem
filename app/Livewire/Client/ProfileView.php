@@ -16,7 +16,11 @@ class ProfileView extends Component
 
     public function render()
     {
-        return view('livewire.client.profile-view')
+        $posts = Auth::user()->posts()->latest()->paginate(10);
+
+        return view('livewire.client.profile-view', [
+            'posts' => $posts
+        ])
             ->title(__('Client Profile'))
             ->layout('layouts.app');
     }
