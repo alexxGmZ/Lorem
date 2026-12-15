@@ -12,7 +12,7 @@
     @livewireStyles
 </head>
 
-<body>
+<body class="bg-body-tertiary">
     @unless (request()->routeIs('login'))
         <nav class="navbar navbar-expand-lg bg-light">
             <div class="container">
@@ -52,7 +52,9 @@
         </nav>
     @endunless
 
-    {{ $slot }}
+    <div class="container-fluid">
+        {{ $slot }}
+    </div>
 
     <footer class="p-3">
         <span>Social Media:</span>
