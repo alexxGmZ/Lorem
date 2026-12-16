@@ -10,9 +10,10 @@
                             <th>ID</th>
                             <th>Name</th>
                             <th>Email</th>
-                            <th>Created</th>
-                            <th>Last Login</th>
-                            <th>Action</th>
+                            <th class="text-center">Posts</th>
+                            <th class="text-center">Created</th>
+                            <th class="text-center">Last Login</th>
+                            <th class="text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -21,9 +22,10 @@
                                 <td> {{ $client->id }} </td>
                                 <td> {{ $client->name }} </td>
                                 <td> {{ $client->email }} </td>
-                                <td> {{ $client->created_at }} </td>
-                                <td></td>
-                                <td></td>
+                                <td class="text-center"> {{ $client->posts->count() }}</td>
+                                <td class="text-center"> {{ $client->created_at }} </td>
+                                <td class="text-center"> {{ $client->latestLogin?->created_at?->diffForHumans() ?? 'Never' }} </td>
+                                <td class="text-center"></td>
                             </tr>
                         @endforeach
                     </tbody>
