@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Livewire\Admin\ActivityLogs;
 use App\Livewire\Admin\ClientAccounts;
 use App\Livewire\Admin\Dashboard;
+use App\Livewire\Admin\Posts;
 use App\Livewire\Admin\StaffAccounts;
 use App\Livewire\Auth\Login;
 use App\Livewire\Client\ProfileView;
@@ -20,10 +21,15 @@ Route::post('/logout', function () {
 
     return redirect()->route('login');
 })->middleware('auth')->name('logout');
+
 Route::get('/client/profile', ProfileView::class)->middleware('auth')->name('client.profile');
+
 Route::get('/admin/dashboard', Dashboard::class)
     ->middleware(['auth', 'role:Admin|Staff'])
     ->name('admin.dashboard');
+Route::get('/admin/posts', Posts::class)
+    ->middleware(['auth', 'role:Admin|Staff'])
+    ->name('admin.posts');
 Route::get('/admin/client-accounts', ClientAccounts::class)
     ->middleware(['auth', 'role:Admin|Staff'])
     ->name('admin.client-accounts');

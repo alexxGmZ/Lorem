@@ -46,7 +46,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a aria-current="page" href="#"
+                        <a aria-current="page" href="{{ route('admin.posts') }}"
                             class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
                             <i class="bi bi-card-text text-secondary fs-4"></i>
                             <span class="sidebar-label">Posts</span>
