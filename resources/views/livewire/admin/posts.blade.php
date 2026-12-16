@@ -18,33 +18,38 @@
             </div>
             <div class="table-responsive">
                 <table class="table table-hover">
+                    <caption class="visually-hidden">Client posts</caption>
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th class="text-center">Reception</th>
-                            <th>Caption</th>
-                            <th class="text-center">Author</th>
-                            <th class="text-center">Created</th>
-                            <th class="text-center">Action</th>
+                            <th scope="col">ID</th>
+                            <th scope="col" class="text-center">Reception</th>
+                            <th scope="col">Caption</th>
+                            <th scope="col" class="text-center">Author</th>
+                            <th scope="col" class="text-center">Created</th>
+                            <th scope="col" class="text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($clientPosts as $post)
                             <tr>
-                                <td>{{ $post->id }}</td>
+                                <th scope="row">{{ $post->id }}</th>
                                 <td>
                                     <div class="d-flex gap-3 justify-content-center">
                                         <span class="text-primary"> 0
-                                            <i class="bi bi-hand-thumbs-up"></i>
+                                            <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                                            <span class="visually-hidden">likes</span>
                                         </span>
                                         <span class="text-danger"> 0
-                                            <i class="bi bi-hand-thumbs-down"></i>
+                                            <i class="bi bi-hand-thumbs-down" aria-hidden="true"></i>
+                                            <span class="visually-hidden">dislikes</span>
                                         </span>
                                         <span class="text-secondary"> 0
-                                            <i class="bi bi-chat-dots"></i>
+                                            <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                                            <span class="visually-hidden">comments</span>
                                         </span>
                                         <span class="text-danger"> 0
-                                            <i class="bi bi-exclamation-triangle"></i>
+                                            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                                            <span class="visually-hidden">reports</span>
                                         </span>
                                     </div>
                                 </td>
@@ -53,13 +58,17 @@
                                 <td class="text-center">{{ $post->created_at }}</td>
                                 <td class="text-center">
                                     <div class="btn-group btn-group-sm">
-                                        <button type="button" title="Archive" class="btn btn-warning">
-                                            <i class="bi bi-archive-fill"></i>
+                                        <button type="button" title="Archive"
+                                            aria-label="Archive post {{ $post->id }}" class="btn btn-warning">
+                                            <i class="bi bi-archive-fill" aria-hidden="true"></i>
                                         </button>
                                     </div>
                                 </td>
                             </tr>
                         @empty
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No posts found.</td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>

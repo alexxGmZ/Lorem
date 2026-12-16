@@ -5,7 +5,7 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div
                 class="d-flex align-items-center p-3 h-100 bg-secondary bg-opacity-10 border border-0 shadow rounded rounded-4">
-                <i style="font-size: 3rem;" class="bi bi-card-text text-secondary me-3"></i>
+                <i style="font-size: 3rem;" class="bi bi-card-text text-secondary me-3" aria-hidden="true"></i>
                 <span class="fs-3 fw-bold mb-0">
                     {{ $postCount }} Posts
                 </span>
@@ -14,7 +14,7 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div
                 class="d-flex align-items-center p-3 h-100 bg-primary bg-opacity-10 border border-0 shadow rounded rounded-4">
-                <i style="font-size: 3rem;" class="bi bi-person-fill-check text-primary me-3"></i>
+                <i style="font-size: 3rem;" class="bi bi-person-fill-check text-primary me-3" aria-hidden="true"></i>
                 <span class="fs-3 fw-bold mb-0">
                     {{ $clientCount }} Clients
                 </span>
@@ -23,7 +23,7 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div
                 class="d-flex align-items-center p-3 h-100 bg-danger bg-opacity-10 border border-0 shadow rounded rounded-4">
-                <i style="font-size: 3rem;" class="bi bi-person-fill-slash text-danger me-3"></i>
+                <i style="font-size: 3rem;" class="bi bi-person-fill-slash text-danger me-3" aria-hidden="true"></i>
                 <span class="fs-3 fw-bold mb-0">
                     0 Blocked
                 </span>
@@ -32,7 +32,7 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div
                 class="d-flex align-items-center p-3 h-100 bg-success bg-opacity-10 border border-0 shadow rounded rounded-4">
-                <i style="font-size: 3rem;" class="bi bi-person-fill-gear text-success me-3"></i>
+                <i style="font-size: 3rem;" class="bi bi-person-fill-gear text-success me-3" aria-hidden="true"></i>
                 <span class="fs-3 fw-bold mb-0">
                     {{ $staffCount }} Staff
                 </span>
@@ -56,7 +56,8 @@
             <div wire:ignore x-data="lineChart(@js($loginAttemptsChart))"
                 x-on:login-attempts-chart-updated.window="update($event.detail.chart)" style="height: 320px"
                 class="position-relative">
-                <canvas x-ref="canvas"></canvas>
+                <canvas x-ref="canvas" role="img"
+                    aria-label="Line chart of login attempts over the last {{ $loginAttemptsDays }} days"></canvas>
             </div>
         </div>
     </div>

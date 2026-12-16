@@ -13,81 +13,92 @@
 </head>
 
 <body x-data="{ dark: $persist(false).as('dark') }" :data-bs-theme="dark ? 'dark' : 'light'" class="bg-body-tertiary">
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-body">
+        Skip to main content
+    </a>
+
     <div class="container-fluid">
         <div class="d-flex flex-nowrap min-vh-100">
-            <div id="adminSidebar" x-data="{ open: $persist(true).as('adminSidebarOpen') }" x-cloak :class="{ collapsed: !open }"
-                class="admin-sidebar my-3 bg-body shadow rounded rounded-4">
+            <nav id="adminSidebar" x-data="{ open: $persist(true).as('adminSidebarOpen') }" x-cloak :class="{ collapsed: !open }"
+                aria-label="Admin navigation" class="admin-sidebar my-3 bg-body shadow rounded rounded-4">
                 <ul class="nav flex-column flex-nowrap p-3">
                     <li class="nav-item">
                         <button @click="open = !open" :aria-expanded="open" type="button" aria-controls="adminSidebar"
                             aria-label="Toggle sidebar" class="nav-link link-body-emphasis">
-                            <i class="bi bi-list fs-4"></i>
+                            <i class="bi bi-list fs-4" aria-hidden="true"></i>
                         </button>
                     </li>
                     <li class="nav-item">
-                        <a aria-current="page" href="{{ route('home') }}"
+                        <a @if (request()->routeIs('home')) aria-current="page" @endif href="{{ route('home') }}"
                             class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                            <i class="bi bi-house-dash-fill fs-4"></i>
+                            <i class="bi bi-house-dash-fill fs-4" aria-hidden="true"></i>
                             <span class="sidebar-label">Home</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a aria-current="page" href="{{ route('admin.dashboard') }}"
+                        <a @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif
+                            href="{{ route('admin.dashboard') }}"
                             class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                            <i class="bi bi-bar-chart-line-fill text-warning fs-4"></i>
+                            <i class="bi bi-bar-chart-line-fill text-warning fs-4" aria-hidden="true"></i>
                             <span class="sidebar-label">Dashboard</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a aria-current="page" href="#"
+                        <a href="#"
                             class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                            <i class="bi bi-calendar3 text-secondary fs-4"></i>
+                            <i class="bi bi-calendar3 text-secondary fs-4" aria-hidden="true"></i>
                             <span class="sidebar-label">Reservations</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a aria-current="page" href="{{ route('admin.posts') }}"
+                        <a @if (request()->routeIs('admin.posts')) aria-current="page" @endif
+                            href="{{ route('admin.posts') }}"
                             class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                            <i class="bi bi-card-text text-secondary fs-4"></i>
+                            <i class="bi bi-card-text text-secondary fs-4" aria-hidden="true"></i>
                             <span class="sidebar-label">Posts</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a aria-current="page" href="{{ route('admin.client-accounts') }}"
+                        <a @if (request()->routeIs('admin.client-accounts')) aria-current="page" @endif
+                            href="{{ route('admin.client-accounts') }}"
                             class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                            <i class="bi bi-person-fill-check text-primary fs-4"></i>
+                            <i class="bi bi-person-fill-check text-primary fs-4" aria-hidden="true"></i>
                             <span class="sidebar-label">Clients</span>
                         </a>
                     </li>
                     @if (auth()->user()?->userRole?->role === 'Admin')
-                        <hr>
+                        <li>
+                            <hr>
+                        </li>
                         <li class="nav-item">
-                            <a aria-current="page" href="{{ route('admin.staff-accounts') }}"
+                            <a @if (request()->routeIs('admin.staff-accounts')) aria-current="page" @endif
+                                href="{{ route('admin.staff-accounts') }}"
                                 class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                                <i class="bi bi-person-fill-gear text-success fs-4"></i>
+                                <i class="bi bi-person-fill-gear text-success fs-4" aria-hidden="true"></i>
                                 <span class="sidebar-label">Staff</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a aria-current="page" href="{{ route('admin.logs') }}"
+                            <a @if (request()->routeIs('admin.logs')) aria-current="page" @endif
+                                href="{{ route('admin.logs') }}"
                                 class="nav-link link-body-emphasis d-flex align-items-center gap-2 link-opacity-50-hover">
-                                <i class="bi bi-list-ul fs-4"></i>
+                                <i class="bi bi-list-ul fs-4" aria-hidden="true"></i>
                                 <span class="sidebar-label">Logs</span>
                             </a>
                         </li>
                     @endif
                 </ul>
-            </div>
+            </nav>
 
-            <main style="min-width: 0;" class="flex-grow-1 p-3">
+            <main id="main-content" tabindex="-1" style="min-width: 0;" class="flex-grow-1 p-3">
                 <div class="d-flex align-items-center justify-content-end gap-3 mb-4">
                     <div class="form-check form-switch mb-0">
                         <input x-model="dark" type="checkbox" role="switch" id="themeSwitch"
                             :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'"
                             class="form-check-input">
                         <label for="themeSwitch" class="form-check-label">
-                            <i x-show="!dark" x-cloak class="bi bi-sun"></i>
-                            <i x-show="dark" x-cloak class="bi bi-moon-stars-fill"></i>
+                            <i x-show="!dark" x-cloak class="bi bi-sun" aria-hidden="true"></i>
+                            <i x-show="dark" x-cloak class="bi bi-moon-stars-fill" aria-hidden="true"></i>
                         </label>
                     </div>
 

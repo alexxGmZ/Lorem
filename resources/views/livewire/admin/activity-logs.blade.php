@@ -17,7 +17,8 @@
             <div wire:ignore x-data="lineChart(@js($loginAttemptsChart))"
                 x-on:activity-logs-chart-updated.window="update($event.detail.chart)" style="height: 320px"
                 class="position-relative">
-                <canvas x-ref="canvas"></canvas>
+                <canvas x-ref="canvas" role="img"
+                    aria-label="Line chart of login attempts over the last {{ $loginAttemptsDays }} days"></canvas>
             </div>
         </div>
     </div>
@@ -38,20 +39,21 @@
             </div>
             <div class="table-responsive">
                 <table class="table table-hover">
+                    <caption class="visually-hidden">Activity logs</caption>
                     <thead>
                         <tr>
-                            <th>Log Name</th>
-                            <th>Description</th>
-                            <th class="text-center">Causer</th>
-                            <th class="text-center">Subject</th>
-                            <th class="text-center">Created</th>
-                            <th class="text-center">Action</th>
+                            <th scope="col">Log Name</th>
+                            <th scope="col">Description</th>
+                            <th scope="col" class="text-center">Causer</th>
+                            <th scope="col" class="text-center">Subject</th>
+                            <th scope="col" class="text-center">Created</th>
+                            <th scope="col" class="text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($activityLogs as $log)
                             <tr>
-                                <td> {{ $log->log_name }} </td>
+                                <th scope="row"> {{ $log->log_name }} </th>
                                 <td> {{ $log->description }} </td>
                                 <td class="text-center"> {{ $log->causer?->name }} </td>
                                 <td class="text-center">
@@ -63,8 +65,9 @@
                                 <td class="text-center"> {{ $log->created_at }} </td>
                                 <td class="text-center">
                                     <button type="button" wire:click="loadLogDetails({{ $log->id }})"
+                                        aria-label="View details for log {{ $log->id }}"
                                         class="btn btn-sm rounded-pill btn-secondary">
-                                        <i class="bi bi-eye-fill"></i>
+                                        <i class="bi bi-eye-fill" aria-hidden="true"></i>
                                     </button>
                                 </td>
                             </tr>
@@ -83,11 +86,12 @@
     </div>
 
     <div id="logDetailsModal" wire:ignore.self
-        x-on:open-log-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()" class="modal fade">
+        x-on:open-log-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()" role="dialog" aria-modal="true"
+        aria-labelledby="logDetailsModalTitle" class="modal fade">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content rounded rounded-4">
                 <div class="modal-header">
-                    <h3 class="fw-bold">Log Details</h3>
+                    <h2 id="logDetailsModalTitle" class="modal-title h4 fw-bold">Log Details</h2>
                 </div>
                 <div class="modal-body">
                 </div>

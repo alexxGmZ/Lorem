@@ -13,8 +13,12 @@
 </head>
 
 <body class="bg-body-tertiary">
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-body">
+        Skip to main content
+    </a>
+
     @unless (request()->routeIs('login'))
-        <nav class="navbar navbar-expand-lg bg-light">
+        <nav class="navbar navbar-expand-lg bg-light" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand fw-semibold" href="{{ route('home') }}">Lorem</a>
 
@@ -52,35 +56,35 @@
         </nav>
     @endunless
 
-    <div class="container-fluid">
+    <main id="main-content" tabindex="-1" class="container-fluid">
         {{ $slot }}
-    </div>
+    </main>
 
     <footer class="p-3">
-        <span>Social Media:</span>
+        <h2 class="h6">Social Media:</h2>
         <ul class="list-unstyled ms-2">
             <li class="">
                 <a href="https://www.facebook.com/" class="text-decoration-none">
-                    <i class="bi bi-facebook text-primary me-2"></i>
+                    <i class="bi bi-facebook text-primary me-2" aria-hidden="true"></i>
                     Lorem Ipsum
                 </a>
             </li>
             <li>
                 <a href="https://www.youtube.com/" class="text-decoration-none">
-                    <i class="bi bi-youtube text-danger me-2"></i>
+                    <i class="bi bi-youtube text-danger me-2" aria-hidden="true"></i>
                     LoremIpsum
                 </a>
             </li>
             <li>
                 <a href="https://github.com/alexxGmZ" class="text-decoration-none">
-                    <i class="bi bi-github text-dark me-2"></i>
+                    <i class="bi bi-github text-dark me-2" aria-hidden="true"></i>
                     alexxGmZ
                 </a>
             </li>
         </ul>
 
         <p>
-            Copyright @ 2026
+            &copy; 2026
         </p>
     </footer>
 
