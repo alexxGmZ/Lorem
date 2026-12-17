@@ -3,8 +3,11 @@
 use App\Livewire\Admin\StaffAccounts;
 use App\Models\User;
 use App\Models\UserRole;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
+use Spatie\Activitylog\Models\Activity;
 
 /**
  * Create the three seeded roles and return them keyed by name.
@@ -370,3 +373,141 @@ test('the reset password form requires at least ten characters', function (strin
 
     expect($staff->fresh()->password)->not->toBe($password);
 })->with(['short', 'ninechars', '123456789']);
+
+test('an admin can add a staff account with a profile picture', function () {
+    Storage::fake('public');
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->set('staffName', 'Jane Staff')
+        ->set('staffEmail', 'jane.staff@gmail.com')
+        ->set('staffTemporaryPassword', 'password')
+        ->set('staffRole', $roles['Staff']->id)
+        ->set('staffProfilePic', UploadedFile::fake()->image('avatar.png', 512, 512))
+        ->call('addStaff')
+        ->assertHasNoErrors();
+
+    $staff = User::where('email', 'jane.staff@gmail.com')->firstOrFail();
+
+    expect($staff->profile_pic)->toStartWith("profile-pics/{$staff->id}/")
+        ->and($staff->profile_pic)->toEndWith('.png')
+        ->and(basename($staff->profile_pic))->toHaveLength(68);
+
+    Storage::disk('public')->assertExists($staff->profile_pic);
+});
+
+test('an admin can add a staff account with a webp profile picture', function () {
+    Storage::fake('public');
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->set('staffName', 'Jane Staff')
+        ->set('staffEmail', 'jane.staff@gmail.com')
+        ->set('staffTemporaryPassword', 'password')
+        ->set('staffRole', $roles['Staff']->id)
+        ->set('staffProfilePic', UploadedFile::fake()->image('avatar.webp', 512, 512))
+        ->call('addStaff')
+        ->assertHasNoErrors();
+
+    $staff = User::where('email', 'jane.staff@gmail.com')->firstOrFail();
+
+    Storage::disk('public')->assertExists($staff->profile_pic);
+});
+
+test('updating a staff profile picture keeps the previous image and logs both paths', function () {
+    Storage::fake('public');
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create([
+        'role_id' => $roles['Staff']->id,
+        'email'   => 'staff.member@gmail.com',
+    ]);
+
+    $oldPath = "profile-pics/{$staff->id}/old-hash.png";
+    Storage::disk('public')->put($oldPath, 'old-image');
+    $staff->update(['profile_pic' => $oldPath]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadEditStaff', $staff->id)
+        ->set('staffProfilePic', UploadedFile::fake()->image('new.png', 512, 512))
+        ->call('updateStaff')
+        ->assertHasNoErrors();
+
+    $staff->refresh();
+    $newPath = $staff->profile_pic;
+
+    expect($newPath)->not->toBe($oldPath)
+        ->and($newPath)->toStartWith("profile-pics/{$staff->id}/")
+        ->and(basename($newPath))->toHaveLength(68);
+
+    Storage::disk('public')->assertExists($oldPath);
+    Storage::disk('public')->assertExists($newPath);
+
+    $activity = Activity::query()
+        ->where('subject_type', User::class)
+        ->where('subject_id', $staff->id)
+        ->where('event', 'updated')
+        ->latest('id')
+        ->firstOrFail();
+
+    expect($activity->properties['old']['profile_pic'])->toBe($oldPath)
+        ->and($activity->properties['attributes']['profile_pic'])->toBe($newPath);
+});
+
+test('updating a staff account without a new picture keeps the existing profile picture', function () {
+    Storage::fake('public');
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create([
+        'role_id' => $roles['Staff']->id,
+        'email'   => 'staff.member@gmail.com',
+    ]);
+
+    $oldPath = "profile-pics/{$staff->id}/existing.png";
+    Storage::disk('public')->put($oldPath, 'old-image');
+    $staff->update(['profile_pic' => $oldPath]);
+
+    Livewire::actingAs($admin)
+        ->test(StaffAccounts::class)
+        ->call('loadEditStaff', $staff->id)
+        ->set('staffName', 'Renamed Staff')
+        ->call('updateStaff')
+        ->assertHasNoErrors();
+
+    expect($staff->refresh()->profile_pic)->toBe($oldPath);
+
+    Storage::disk('public')->assertExists($oldPath);
+});
+
+test('the profile picture rejects unsupported and oversized files', function () {
+    Storage::fake('public');
+    $roles = createStaffAccountRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    $invalidFiles = [
+        UploadedFile::fake()->create('notes.pdf', 10, 'application/pdf'),
+        UploadedFile::fake()->image('animated.gif', 64, 64),
+        UploadedFile::fake()->image('large.png', 64, 64)->size(1025),
+    ];
+
+    foreach ($invalidFiles as $file) {
+        Livewire::actingAs($admin)
+            ->test(StaffAccounts::class)
+            ->set('staffName', 'Jane Staff')
+            ->set('staffEmail', 'jane.staff@gmail.com')
+            ->set('staffTemporaryPassword', 'password')
+            ->set('staffRole', $roles['Staff']->id)
+            ->set('staffProfilePic', $file)
+            ->call('addStaff')
+            ->assertHasErrors(['staffProfilePic']);
+    }
+
+    expect(User::where('name', 'Jane Staff')->exists())->toBeFalse();
+
+    expect(Storage::disk('public')->allFiles('profile-pics'))->toBeEmpty();
+});
