@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Post;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -67,5 +68,51 @@ class Posts extends Component
         ])
             ->title(__('Posts'))
             ->layout('layouts.admin');
+    }
+
+    /**
+     * Validate and create an admin post from the modal form.
+     */
+    public function createPost(): void
+    {
+        $this->adminPostCaption = trim($this->adminPostCaption);
+
+        $this->validate([
+            'adminPostCaption' => ['required', 'string'],
+            'adminPostImage'   => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $post = Post::create([
+            'poster_id' => auth()->id(),
+            'caption'   => $this->adminPostCaption,
+        ]);
+
+        if ($this->adminPostImage) {
+            $filename = hash('sha256', Str::uuid()->toString().microtime(true)).'.'.$this->adminPostImage->extension();
+            $path     = $this->adminPostImage->storeAs("posts/{$post->id}", $filename, 'public');
+
+            $post->update(['image' => $path]);
+        }
+
+        $this->resetPostForm();
+
+        $this->dispatch('post-saved');
+
+        flash()->success('Post created.');
+    }
+
+    /**
+     * Clear the create post form and switch the modal back to create mode.
+     */
+    public function resetPostForm(): void
+    {
+        $this->reset([
+            'adminPostCaption',
+            'adminPostImage',
+        ]);
+
+        $this->resetValidation();
+
+        $this->dispatch('post-form-reset');
     }
 }

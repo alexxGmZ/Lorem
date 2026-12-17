@@ -10,8 +10,8 @@
                     <input type="search" wire:model.live.debounce.300ms="adminPostsSearch" placeholder="Search..."
                         aria-label="Search admin posts" class="border border-primary ps-2 pe-4 rounded rounded-pill">
                 </div>
-                <button type="button" wire:click="" data-bs-toggle="modal" data-bs-target="#addEditAdminPost"
-                    class="btn btn-outline-success btn-sm rounded rounded-pill">
+                <button type="button" wire:click="resetPostForm" data-bs-toggle="modal"
+                    data-bs-target="#addEditAdminPost" class="btn btn-outline-success btn-sm rounded rounded-pill">
                     <i class="bi bi-plus-lg"></i>
                     <b>Create Post</b>
                 </button>
@@ -176,7 +176,8 @@
         </div>
     </div>
 
-    <div id="addEditAdminPost" wire:ignore.self class="modal fade">
+    <div id="addEditAdminPost" wire:ignore.self
+        x-on:post-saved.window="bootstrap.Modal.getOrCreateInstance($el).hide()" class="modal fade">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content rounded-4">
                 <div class="modal-header">
@@ -197,13 +198,15 @@
                     <div class="mb-3">
                         <label for="adminPostImage" class="fw-bold">Image</label>
                         <input id="adminPostImage" name="adminPostImage" wire:model="adminPostImage" type="file"
-                            accept="image/*"
+                            x-on:post-form-reset.window="$el.value = ''" accept="image/jpeg,image/png,image/webp"
                             class="form-control border border-2 @error('adminPostImage') is-invalid @enderror"
                             @error('adminPostImage') aria-invalid="true" aria-describedby="adminPostImage-error" @enderror>
                         @error('adminPostImage')
                             <div class="invalid-feedback d-block" id="adminPostImage-error">{{ $message }}</div>
                         @enderror
-                        @if ($adminPostImage)
+                        @if (
+                            $adminPostImage &&
+                                in_array(strtolower($adminPostImage->getClientOriginalExtension()), ['jpg', 'jpeg', 'png', 'webp']))
                             <img src="{{ $adminPostImage->temporaryUrl() }}" alt="Post image preview"
                                 class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;">
                         @endif
@@ -211,7 +214,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" wire:click="" class="btn btn-primary">Post</button>
+                    <button type="button" wire:click="createPost" wire:loading.attr="disabled"
+                        wire:target="createPost" class="btn btn-primary">Post</button>
                 </div>
             </div>
         </div>
