@@ -92,6 +92,62 @@
                     </h2>
                 </div>
                 <div class="modal-body">
+                    <div x-data="staffAvatarCropper"
+                        data-current-avatar="{{ $editingProfilePicPath ? asset('storage/' . $editingProfilePicPath) : '' }}"
+                        x-on:staff-form-reset.window="reset()"
+                        x-on:open-staff-modal.window="reset()"
+                        x-on:staff-saved.window="reset()"
+                        class="mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div wire:ignore class="flex-shrink-0">
+                                <img x-show="preview || currentAvatar" x-bind:src="preview || currentAvatar"
+                                    width="96" height="96" alt="Profile picture"
+                                    class="rounded-circle border object-fit-cover">
+                                <div x-show="!preview && !currentAvatar"
+                                    class="rounded-circle border bg-body-secondary"
+                                    style="width: 96px; height: 96px;">
+                                    <div class="d-flex align-items-center justify-content-center w-100 h-100">
+                                        <i class="bi bi-person-fill fs-1 text-body-secondary" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <label for="staffProfilePic" class="fw-bold">Profile Picture</label>
+                                <input id="staffProfilePic" x-ref="fileInput" x-on:change="chooseFile($event)"
+                                    type="file" accept="image/jpeg,image/png,image/webp"
+                                    class="form-control form-control-sm border border-2 @error('staffProfilePic') is-invalid @enderror"
+                                    @error('staffProfilePic') aria-invalid="true" aria-describedby="staffProfilePic-error" @enderror>
+                                @error('staffProfilePic')
+                                    <div class="invalid-feedback d-block" id="staffProfilePic-error">{{ $message }}</div>
+                                @enderror
+                                <div x-show="error" x-text="error" class="text-danger small mt-1"></div>
+                                <div class="form-text">JPEG, PNG or WebP, up to 1 MB. Zoom and crop to a circle.</div>
+                            </div>
+                        </div>
+
+                        <div x-show="imageSrc" x-cloak wire:ignore class="mt-3">
+                            <div class="staff-avatar-crop position-relative mx-auto mb-2"
+                                style="width: 256px; height: 256px;">
+                                <img x-ref="cropImage" x-bind:src="imageSrc" alt="Profile picture crop preview"
+                                    class="d-block">
+                                <div class="staff-avatar-crop-mask" aria-hidden="true"></div>
+                            </div>
+                            <label for="staffProfilePicZoom" class="visually-hidden">Zoom</label>
+                            <input id="staffProfilePicZoom" x-ref="zoomRange" type="range" min="0" max="100"
+                                value="0" step="1" x-on:input="zoomByPercent($event.target.value)" class="form-range"
+                                aria-label="Zoom profile picture">
+                            <div class="d-flex justify-content-center gap-2">
+                                <button type="button" x-on:click="apply()" x-bind:disabled="loading"
+                                    class="btn btn-sm btn-primary">
+                                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                                    <span x-text="loading ? 'Applying...' : 'Use Photo'">Use Photo</span>
+                                </button>
+                                <button type="button" x-on:click="cancel()" x-bind:disabled="loading"
+                                    class="btn btn-sm btn-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="mb-3">
                         <label for="staffName" class="fw-bold">Name</label>
                         <input id="staffName" wire:model="staffName" type="text" autocomplete="name"

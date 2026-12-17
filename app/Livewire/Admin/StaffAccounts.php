@@ -7,10 +7,12 @@ use App\Models\UserRole;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 
 class StaffAccounts extends Component
 {
+    use WithFileUploads;
     use WithPagination;
 
     // Staff table rows and role options for the add staff form.
@@ -36,6 +38,12 @@ class StaffAccounts extends Component
 
     // ID of the staff account being edited; null while adding.
     public ?int $editingStaffId = null;
+
+    // Current profile picture path loaded into the edit form.
+    public ?string $editingProfilePicPath = null;
+
+    // Cropped profile picture upload (temporary Livewire upload until saved).
+    public $staffProfilePic = null;
 
     // Staff table search bar
     public string $staffSearch = '';
@@ -94,14 +102,19 @@ class StaffAccounts extends Component
                 'integer',
                 Rule::exists('user_roles', 'id')->whereIn('role', ['Admin', 'Staff']),
             ],
+            'staffProfilePic'        => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:1024'],
         ]);
 
-        User::create([
+        $staff = User::create([
             'name'     => $this->staffName,
             'email'    => $this->staffEmail,
             'password' => $this->staffTemporaryPassword,
             'role_id'  => $this->staffRole,
         ]);
+
+        if ($this->staffProfilePic) {
+            $staff->update(['profile_pic' => $this->storeProfilePic($staff)]);
+        }
 
         $this->resetStaffForm();
 
@@ -119,10 +132,12 @@ class StaffAccounts extends Component
             ->whereHas('userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
             ->findOrFail($staffId);
 
-        $this->editingStaffId = $staff->id;
-        $this->staffName      = $staff->name;
-        $this->staffEmail     = $staff->email;
-        $this->staffRole      = $staff->role_id;
+        $this->editingStaffId        = $staff->id;
+        $this->editingProfilePicPath = $staff->profile_pic;
+        $this->staffName             = $staff->name;
+        $this->staffEmail            = $staff->email;
+        $this->staffRole             = $staff->role_id;
+        $this->staffProfilePic       = null;
 
         $this->resetValidation();
 
@@ -141,26 +156,35 @@ class StaffAccounts extends Component
         $this->staffEmail = trim($this->staffEmail);
 
         $this->validate([
-            'staffName'  => ['required', 'string', 'max:255'],
-            'staffEmail' => [
+            'staffName'       => ['required', 'string', 'max:255'],
+            'staffEmail'      => [
                 'required',
                 'string',
                 'email:rfc,dns',
                 'max:255',
                 Rule::unique('users', 'email')->ignore($this->editingStaffId),
             ],
-            'staffRole'  => [
+            'staffRole'       => [
                 'required',
                 'integer',
                 Rule::exists('user_roles', 'id')->whereIn('role', ['Admin', 'Staff']),
             ],
+            'staffProfilePic' => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:1024'],
         ]);
 
-        User::findOrFail($this->editingStaffId)->update([
+        $staff = User::findOrFail($this->editingStaffId);
+
+        $attributes = [
             'name'    => $this->staffName,
             'email'   => $this->staffEmail,
             'role_id' => $this->staffRole,
-        ]);
+        ];
+
+        if ($this->staffProfilePic) {
+            $attributes['profile_pic'] = $this->storeProfilePic($staff);
+        }
+
+        $staff->update($attributes);
 
         $this->resetStaffForm();
 
@@ -311,19 +335,39 @@ class StaffAccounts extends Component
     }
 
     /**
+     * Store the uploaded profile picture under the staff member's own directory.
+     *
+     * Files are hashed PNGs, and earlier pictures are never deleted so the
+     * old paths recorded in the activity log remain viewable.
+     *
+     * @param  User  $staff
+     * @return string
+     */
+    protected function storeProfilePic(User $staff): string
+    {
+        $filename = hash('sha256', Str::uuid()->toString().microtime(true)).'.png';
+
+        return $this->staffProfilePic->storeAs("profile-pics/{$staff->id}", $filename, 'public');
+    }
+
+    /**
      * Clear the form and switch the modal back to add mode.
      */
     public function resetStaffForm(): void
     {
-        $this->editingStaffId = null;
+        $this->editingStaffId        = null;
+        $this->editingProfilePicPath = null;
 
         $this->reset([
             'staffName',
             'staffEmail',
             'staffTemporaryPassword',
             'staffRole',
+            'staffProfilePic',
         ]);
 
         $this->resetValidation();
+
+        $this->dispatch('staff-form-reset');
     }
 }
