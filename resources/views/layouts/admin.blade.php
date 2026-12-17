@@ -122,6 +122,17 @@
                                         <hr class="dropdown-divider">
                                     </li>
                                     <li>
+                                        <button type="button" @click="dark = !dark" class="dropdown-item">
+                                            <i x-show="dark" x-cloak class="bi bi-sun me-2" aria-hidden="true"></i>
+                                            <i x-show="!dark" x-cloak class="bi bi-moon-stars-fill me-2"
+                                                aria-hidden="true"></i>
+                                            <span x-text="dark ? 'Light mode' : 'Dark mode'"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
                                         <form method="POST" action="{{ route('logout') }}">
                                             @csrf
                                             <button type="submit" class="dropdown-item">
@@ -137,19 +148,9 @@
             </nav>
 
             <main id="main-content" tabindex="-1" style="min-width: 0;" class="flex-grow-1 p-3">
-                <div class="d-flex align-items-center justify-content-end gap-3 mb-4">
-                    <div class="form-check form-switch mb-0">
-                        <input x-model="dark" type="checkbox" role="switch" id="themeSwitch"
-                            :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'"
-                            class="form-check-input">
-                        <label for="themeSwitch" class="form-check-label">
-                            <i x-show="!dark" x-cloak class="bi bi-sun" aria-hidden="true"></i>
-                            <i x-show="dark" x-cloak class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-                        </label>
-                    </div>
+                <div>
+                    {{ $slot }}
                 </div>
-
-                {{ $slot }}
             </main>
         </div>
     </div>
