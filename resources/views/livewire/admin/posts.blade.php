@@ -70,6 +70,11 @@
                                 <td class="text-center">{{ $post->created_at }}</td>
                                 <td class="text-center">
                                     <div class="btn-group btn-group-sm">
+                                        <button type="button" wire:click="loadEditPost({{ $post->id }})"
+                                            title="Edit post" aria-label="Edit post {{ $post->id }}"
+                                            class="btn btn-outline-success">
+                                            <i class="bi bi-pencil-fill" aria-hidden="true"></i>
+                                        </button>
                                         <button type="button" title="Archive"
                                             aria-label="Archive post {{ $post->id }}" class="btn btn-warning">
                                             <i class="bi bi-archive-fill" aria-hidden="true"></i>
@@ -177,12 +182,13 @@
     </div>
 
     <div id="addEditAdminPost" wire:ignore.self
-        x-on:post-saved.window="bootstrap.Modal.getOrCreateInstance($el).hide()" class="modal fade">
+        x-on:post-saved.window="bootstrap.Modal.getOrCreateInstance($el).hide()"
+        x-on:open-admin-post-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()" class="modal fade">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content rounded-4">
                 <div class="modal-header">
                     <h2 class="modal-title h4 fw-bold">
-                        Create Post
+                        {{ $editingPostId ? 'Edit Post' : 'Create Post' }}
                     </h2>
                 </div>
                 <div class="modal-body">
@@ -209,13 +215,17 @@
                                 in_array(strtolower($adminPostImage->getClientOriginalExtension()), ['jpg', 'jpeg', 'png', 'webp']))
                             <img src="{{ $adminPostImage->temporaryUrl() }}" alt="Post image preview"
                                 class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;">
+                        @elseif ($editingPostImagePath)
+                            <img src="{{ asset('storage/' . $editingPostImagePath) }}" alt="Current post image"
+                                class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;">
                         @endif
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" wire:click="createPost" wire:loading.attr="disabled"
-                        wire:target="createPost" class="btn btn-primary">Post</button>
+                    <button type="button" wire:click="{{ $editingPostId ? 'updatePost' : 'createPost' }}"
+                        wire:loading.attr="disabled" wire:target="createPost"
+                        class="btn btn-primary">{{ $editingPostId ? 'Save' : 'Post' }}</button>
                 </div>
             </div>
         </div>

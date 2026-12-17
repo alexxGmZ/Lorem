@@ -21,27 +21,30 @@ class Posts extends Component
     public string $adminPostCaption = '';
     public $adminPostImage = null;
 
+    public ?int $editingPostId = null;
+    public ?string $editingPostImagePath = null;
+
     public function render()
     {
         $adminSearch = trim($this->adminPostsSearch);
         $clientSearch = trim($this->clientPostsSearch);
 
         $clientPosts = Post::query()
-            ->whereHas('poster.userRole', fn ($query) => $query->where('role', 'Client'))
-            ->when($clientSearch !== '', fn ($query) => $query->where(
-                fn ($query) => $query
+            ->whereHas('poster.userRole', fn($query) => $query->where('role', 'Client'))
+            ->when($clientSearch !== '', fn($query) => $query->where(
+                fn($query) => $query
                     ->where('caption', 'ilike', "%{$clientSearch}%")
-                    ->orWhereHas('poster', fn ($query) => $query->where('name', 'ilike', "%{$clientSearch}%"))
+                    ->orWhereHas('poster', fn($query) => $query->where('name', 'ilike', "%{$clientSearch}%"))
             ))
             ->latest()
             ->paginate($this->clientPostsPaginationCount, ['*'], 'clientPage');
 
         $adminPosts = Post::query()
-            ->whereHas('poster.userRole', fn ($query) => $query->whereIn('role', ['Admin', 'Staff']))
-            ->when($adminSearch !== '', fn ($query) => $query->where(
-                fn ($query) => $query
+            ->whereHas('poster.userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->when($adminSearch !== '', fn($query) => $query->where(
+                fn($query) => $query
                     ->where('caption', 'ilike', "%{$adminSearch}%")
-                    ->orWhereHas('poster', fn ($query) => $query->where('name', 'ilike', "%{$adminSearch}%"))
+                    ->orWhereHas('poster', fn($query) => $query->where('name', 'ilike', "%{$adminSearch}%"))
             ))
             ->latest()
             ->paginate($this->adminPostsPaginationCount, ['*'], 'adminPage');
@@ -88,7 +91,7 @@ class Posts extends Component
         ]);
 
         if ($this->adminPostImage) {
-            $filename = hash('sha256', Str::uuid()->toString().microtime(true)).'.'.$this->adminPostImage->extension();
+            $filename = hash('sha256', Str::uuid()->toString() . microtime(true)) . '.' . $this->adminPostImage->extension();
             $path     = $this->adminPostImage->storeAs("posts/{$post->id}", $filename, 'public');
 
             $post->update(['image' => $path]);
@@ -102,6 +105,61 @@ class Posts extends Component
     }
 
     /**
+     * Load an admin or staff post into the modal for editing and open it.
+     *
+     * @param  int  $postId
+     */
+    public function loadEditPost(int $postId): void
+    {
+        $post = Post::query()
+            ->whereHas('poster.userRole', fn($q) => $q->whereIn('role', ['Admin', 'Staff']))
+            ->findOrFail($postId);
+
+        $this->editingPostId        = $post->id;
+        $this->editingPostImagePath = $post->image;
+        $this->adminPostCaption     = $post->caption ?? '';
+        $this->adminPostImage       = null;
+
+        $this->resetValidation();
+
+        $this->dispatch('open-admin-post-modal');
+    }
+
+    /**
+     * Validate and update the admin post currently being edited.
+     */
+    public function updatePost(): void
+    {
+        $this->adminPostCaption = trim($this->adminPostCaption);
+
+        $this->validate([
+            'adminPostCaption' => ['required', 'string'],
+            'adminPostImage'   => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $post = Post::query()
+            ->whereHas('poster.userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
+            ->findOrFail($this->editingPostId);
+
+        $attributes = [
+            'caption' => $this->adminPostCaption,
+        ];
+
+        if ($this->adminPostImage) {
+            $filename = hash('sha256', Str::uuid()->toString() . microtime(true)) . '.' . $this->adminPostImage->extension();
+            $attributes['image'] = $this->adminPostImage->storeAs("posts/{$post->id}", $filename, 'public');
+        }
+
+        $post->update($attributes);
+
+        $this->resetPostForm();
+
+        $this->dispatch('post-saved');
+
+        flash()->success('Post updated.');
+    }
+
+    /**
      * Clear the create post form and switch the modal back to create mode.
      */
     public function resetPostForm(): void
@@ -109,6 +167,8 @@ class Posts extends Component
         $this->reset([
             'adminPostCaption',
             'adminPostImage',
+            'editingPostId',
+            'editingPostImagePath'
         ]);
 
         $this->resetValidation();
