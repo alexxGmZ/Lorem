@@ -1,5 +1,6 @@
 import './bootstrap';
 import './charts';
+import './staff-avatar';
 import * as bootstrap from 'bootstrap';
 
 import Chart from 'chart.js/auto';

@@ -69,6 +69,34 @@ body {
     border: 0;
 }
 
+.staff-avatar-crop-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, .5);
+}
+
+.staff-avatar-crop .cropper-view-box {
+    outline: 0;
+}
+
+.staff-avatar-crop .cropper-face {
+    background-color: transparent;
+}
+
+.staff-avatar-crop .cropper-modal {
+    display: none;
+}
+
+.staff-avatar-crop .cropper-dashed,
+.staff-avatar-crop .cropper-center,
+.staff-avatar-crop .cropper-line,
+.staff-avatar-crop .cropper-point {
+    display: none;
+}
+
 /* PHPFlasher notifications restyled as Bootstrap alerts */
 body .fl-flasher.fl-success,
 body .fl-flasher.fl-info,
