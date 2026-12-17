@@ -88,10 +88,10 @@ test('only posts authored by clients are listed', function () {
 
     $component = Livewire::actingAs($admin)->test(Posts::class);
 
-    expect(postsPaginator($component)->pluck('id')->all())->toBe([$clientPost->id]);
+    expect(postsPaginator($component)->pluck('id')->all())->toBe([$clientPost->id])
+        ->and($component->viewData('adminPosts')->pluck('caption')->all())->toBe(['A post written by an admin']);
 
-    $component->assertSee('A post written by a client')
-        ->assertDontSee('A post written by an admin');
+    $component->assertSee('A post written by a client');
 });
 
 test('the pagination count defaults to 20', function () {
@@ -149,7 +149,7 @@ test('the last page only renders the remaining client posts', function () {
     $component = Livewire::actingAs($admin)->test(Posts::class);
 
     $component->set('clientPostsPaginationCount', 20)
-        ->call('gotoPage', 2);
+        ->call('gotoPage', 2, 'clientPage');
 
     expect(postsPaginator($component))->toHaveCount(5);
 });
@@ -166,7 +166,7 @@ test('the selected pagination count persists across pages', function () {
     $component = Livewire::actingAs($admin)->test(Posts::class);
 
     $component->set('clientPostsPaginationCount', 50)
-        ->call('gotoPage', 2)
+        ->call('gotoPage', 2, 'clientPage')
         ->assertSet('clientPostsPaginationCount', 50);
 
     expect(postsPaginator($component)->perPage())->toBe(50)
@@ -184,4 +184,111 @@ test('long captions are truncated to ten words in the table', function () {
         ->test(Posts::class)
         ->assertSee('one two three four five six seven eight nine ten...')
         ->assertDontSee('eleven twelve');
+});
+
+test('the client posts can be searched by caption or author name', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $client = User::factory()->create([
+        'role_id' => $roles['Client']->id,
+        'name'    => 'Alice Client',
+    ]);
+    $otherClient = User::factory()->create([
+        'role_id' => $roles['Client']->id,
+        'name'    => 'Bob Client',
+    ]);
+
+    createPostsPost($client, 'Sunset over the hills');
+    createPostsPost($otherClient, 'Morning coffee');
+    createPostsPost($admin, 'Admin sunset');
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('clientPostsSearch', 'sunset');
+
+    expect(postsPaginator($component)->pluck('caption')->all())->toBe(['Sunset over the hills']);
+
+    $component->set('clientPostsSearch', 'alice');
+
+    expect(postsPaginator($component)->pluck('caption')->all())->toBe(['Sunset over the hills']);
+});
+
+test('the admin posts can be searched by caption or author name', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create([
+        'role_id' => $roles['Admin']->id,
+        'name'    => 'Alice Admin',
+    ]);
+    $staff = User::factory()->create([
+        'role_id' => $roles['Staff']->id,
+        'name'    => 'Bob Staff',
+    ]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+
+    createPostsPost($staff, 'Staff sunset');
+    createPostsPost($admin, 'Admin morning');
+    createPostsPost($client, 'Client sunset');
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('adminPostsSearch', 'sunset');
+
+    expect($component->viewData('adminPosts')->pluck('caption')->all())->toBe(['Staff sunset']);
+
+    $component->set('adminPostsSearch', 'alice');
+
+    expect($component->viewData('adminPosts')->pluck('caption')->all())->toBe(['Admin morning']);
+});
+
+test('changing the admin post search resets the pagination page', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    foreach (range(1, 25) as $i) {
+        createPostsPost($admin, "Admin post {$i}");
+    }
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('adminPostsPaginationCount', 10)
+        ->call('gotoPage', 2, 'adminPage')
+        ->set('adminPostsSearch', 'Admin');
+
+    expect($component->viewData('adminPosts')->currentPage())->toBe(1);
+});
+
+test('paging the client posts does not move the admin posts page', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+
+    foreach (range(1, 25) as $i) {
+        createPostsPost($client, "Client post {$i}");
+        createPostsPost($admin, "Admin post {$i}");
+    }
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->call('gotoPage', 2, 'clientPage');
+
+    expect(postsPaginator($component)->currentPage())->toBe(2)
+        ->and($component->viewData('adminPosts')->currentPage())->toBe(1);
+});
+
+test('changing the client post search resets the pagination page', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+
+    foreach (range(1, 25) as $i) {
+        createPostsPost($client, "Client post {$i}");
+    }
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('clientPostsPaginationCount', 20)
+        ->call('gotoPage', 2, 'clientPage')
+        ->set('clientPostsSearch', 'Client');
+
+    expect(postsPaginator($component)->currentPage())->toBe(1);
 });
