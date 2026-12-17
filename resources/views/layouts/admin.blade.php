@@ -20,8 +20,9 @@
     <div class="container-fluid">
         <div class="d-flex flex-nowrap min-vh-100">
             <nav id="adminSidebar" x-data="{ open: $persist(true).as('adminSidebarOpen') }" x-cloak :class="{ collapsed: !open }"
-                aria-label="Admin navigation" class="admin-sidebar my-3 bg-body shadow rounded rounded-4">
-                <ul class="nav flex-column flex-nowrap p-3">
+                aria-label="Admin navigation"
+                class="admin-sidebar my-3 bg-body shadow rounded rounded-4 d-flex flex-column">
+                <ul class="nav flex-column flex-nowrap flex-grow-1 p-3">
                     <li class="nav-item">
                         <button @click="open = !open" :aria-expanded="open" type="button" aria-controls="adminSidebar"
                             aria-label="Toggle sidebar" class="nav-link link-body-emphasis">
@@ -87,6 +88,23 @@
                             </a>
                         </li>
                     @endif
+
+                    @auth
+                        <li class="nav-item mt-auto pt-3 border-top">
+                            <div class="d-flex align-items-center ms-2 gap-2">
+                                @if (auth()->user()->profile_pic)
+                                    <img src="{{ asset('storage/' . auth()->user()->profile_pic) }}" alt=""
+                                        width="38" height="38" class="rounded-circle object-fit-cover flex-shrink-0">
+                                @else
+                                    <i class="bi bi-person-circle flex-shrink-0" aria-hidden="true"
+                                        style="font-size: 38px; line-height: 1;"></i>
+                                @endif
+                                <span title="{{ auth()->user()->name }}" class="sidebar-label text-truncate">
+                                    {{ auth()->user()->name }}
+                                </span>
+                            </div>
+                        </li>
+                    @endauth
                 </ul>
             </nav>
 
@@ -103,8 +121,6 @@
                     </div>
 
                     @auth
-                        <span>{{ auth()->user()->name }}</span>
-
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="btn btn-outline-primary btn-sm">Logout</button>
