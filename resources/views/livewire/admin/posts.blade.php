@@ -4,6 +4,18 @@
     <div class="card border-0 shadow rounded-4 mt-4 p-3">
         <div class="card-body">
             <h2 class="h6 fw-bold mb-3">Admin Posts</h2>
+            <div class="mb-3 d-flex justify-content-between">
+                <div class="position-relative">
+                    <i class="bi bi-search text-primary position-absolute top-50 end-0 translate-middle-y me-2"></i>
+                    <input type="search" wire:model.live.debounce.300ms="adminPostsSearch" placeholder="Search..."
+                        aria-label="Search admin posts" class="border border-primary ps-2 pe-4 rounded rounded-pill">
+                </div>
+                <button type="button" wire:click="" data-bs-toggle="modal" data-bs-target="#addEditAdminPost"
+                    class="btn btn-outline-success btn-sm rounded rounded-pill">
+                    <i class="bi bi-plus-lg"></i>
+                    <b>Create Post</b>
+                </button>
+            </div>
             <div id="adminPostTablePaginationSelector" class="d-flex align-items-center gap-2 mb-2">
                 <label for="adminPostsPaginationCount">Rows:</label>
                 <select id="adminPostsPaginationCount" wire:model.live="adminPostsPaginationCount"
@@ -82,6 +94,13 @@
     <div class="card border-0 shadow rounded-4 mt-4 p-3">
         <div class="card-body">
             <h2 class="h6 fw-bold mb-3">Client Posts</h2>
+            <div class="mb-3 d-flex justify-content-between">
+                <div class="position-relative">
+                    <i class="bi bi-search text-primary position-absolute top-50 end-0 translate-middle-y me-2"></i>
+                    <input type="search" wire:model.live.debounce.300ms="clientPostsSearch" placeholder="Search..."
+                        aria-label="Search client posts" class="border border-primary ps-2 pe-4 rounded rounded-pill">
+                </div>
+            </div>
             <div id="clientPostTablePaginationSelector" class="d-flex align-items-center gap-2 mb-2">
                 <label for="clientPostsPaginationCount">Rows:</label>
                 <select id="clientPostsPaginationCount" wire:model.live="clientPostsPaginationCount"
