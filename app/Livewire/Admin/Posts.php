@@ -21,22 +21,6 @@ class Posts extends Component
     public string $adminPostCaption = '';
     public $adminPostImage = null;
 
-    /**
-     * Return to the first page when the admin post search term changes.
-     */
-    public function updatedAdminPostsSearch(): void
-    {
-        $this->resetPage('adminPage');
-    }
-
-    /**
-     * Return to the first page when the client post search term changes.
-     */
-    public function updatedClientPostsSearch(): void
-    {
-        $this->resetPage('clientPage');
-    }
-
     public function render()
     {
         $adminSearch = trim($this->adminPostsSearch);
@@ -68,6 +52,22 @@ class Posts extends Component
         ])
             ->title(__('Posts'))
             ->layout('layouts.admin');
+    }
+
+    /**
+     * Return to the first page when the admin post search term changes.
+     */
+    public function updatedAdminPostsSearch(): void
+    {
+        $this->resetPage('adminPage');
+    }
+
+    /**
+     * Return to the first page when the client post search term changes.
+     */
+    public function updatedClientPostsSearch(): void
+    {
+        $this->resetPage('clientPage');
     }
 
     /**
