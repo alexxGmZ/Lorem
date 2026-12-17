@@ -4,10 +4,12 @@ namespace App\Livewire\Admin;
 
 use App\Models\Post;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 
 class Posts extends Component
 {
+    use WithFileUploads;
     use WithPagination;
 
     public string $clientPostsSearch = '';
@@ -15,6 +17,8 @@ class Posts extends Component
 
     public string $adminPostsSearch = '';
     public int $adminPostsPaginationCount = 10;
+    public string $adminPostCaption = '';
+    public $adminPostImage = null;
 
     /**
      * Return to the first page when the admin post search term changes.

@@ -175,4 +175,45 @@
             </div>
         </div>
     </div>
+
+    <div id="addEditAdminPost" wire:ignore.self class="modal fade">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4">
+                <div class="modal-header">
+                    <h2 class="modal-title h4 fw-bold">
+                        Create Post
+                    </h2>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="adminPostCaption" class="fw-bold">Caption</label>
+                        <textarea id="adminPostCaption" wire:model="adminPostCaption" rows="3"
+                            class="form-control border border-2 @error('adminPostCaption') is-invalid @enderror"
+                            @error('adminPostCaption') aria-invalid="true" aria-describedby="adminPostCaption-error" @enderror></textarea>
+                        @error('adminPostCaption')
+                            <div class="invalid-feedback d-block" id="adminPostCaption-error">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="mb-3">
+                        <label for="adminPostImage" class="fw-bold">Image</label>
+                        <input id="adminPostImage" name="adminPostImage" wire:model="adminPostImage" type="file"
+                            accept="image/*"
+                            class="form-control border border-2 @error('adminPostImage') is-invalid @enderror"
+                            @error('adminPostImage') aria-invalid="true" aria-describedby="adminPostImage-error" @enderror>
+                        @error('adminPostImage')
+                            <div class="invalid-feedback d-block" id="adminPostImage-error">{{ $message }}</div>
+                        @enderror
+                        @if ($adminPostImage)
+                            <img src="{{ $adminPostImage->temporaryUrl() }}" alt="Post image preview"
+                                class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;">
+                        @endif
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" wire:click="" class="btn btn-primary">Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
