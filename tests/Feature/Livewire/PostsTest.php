@@ -4,7 +4,9 @@ use App\Livewire\Admin\Posts;
 use App\Models\Post;
 use App\Models\User;
 use App\Models\UserRole;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
 /**
@@ -184,6 +186,92 @@ test('long captions are truncated to ten words in the table', function () {
         ->test(Posts::class)
         ->assertSee('one two three four five six seven eight nine ten...')
         ->assertDontSee('eleven twelve');
+});
+
+test('an admin can create a post with a required caption', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('adminPostCaption', '  Sunset over the hills  ')
+        ->call('createPost')
+        ->assertHasNoErrors()
+        ->assertSet('adminPostCaption', '')
+        ->assertSet('adminPostImage', null)
+        ->assertDispatched('post-saved');
+
+    $post = Post::firstOrFail();
+
+    expect($post->poster_id)->toBe($admin->id)
+        ->and($post->caption)->toBe('Sunset over the hills')
+        ->and($post->image)->toBeNull();
+});
+
+test('a staff member can create a post', function () {
+    $roles = createPostsRoles();
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+
+    $component = Livewire::actingAs($staff)->test(Posts::class);
+
+    $component->set('adminPostCaption', 'Staff post')
+        ->call('createPost')
+        ->assertHasNoErrors();
+
+    expect(Post::firstOrFail()->poster_id)->toBe($staff->id);
+});
+
+test('the post caption is required', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('adminPostCaption', '   ')
+        ->call('createPost')
+        ->assertHasErrors(['adminPostCaption' => 'required']);
+
+    expect(Post::count())->toBe(0);
+});
+
+test('post images must be jpeg, png or webp and at most 2 MB', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('adminPostCaption', 'Post with image')
+        ->set('adminPostImage', UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'))
+        ->call('createPost')
+        ->assertHasErrors('adminPostImage');
+
+    $component->set('adminPostImage', UploadedFile::fake()->image('large.jpg')->size(2049))
+        ->call('createPost')
+        ->assertHasErrors(['adminPostImage' => 'max']);
+
+    expect(Post::count())->toBe(0);
+});
+
+test('an uploaded post image is stored unchanged', function () {
+    Storage::fake('public');
+
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $image = UploadedFile::fake()->image('photo.png', 40, 30);
+    $bytes = file_get_contents($image->getRealPath());
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('adminPostCaption', 'Post with image')
+        ->set('adminPostImage', $image)
+        ->call('createPost')
+        ->assertHasNoErrors();
+
+    $post = Post::firstOrFail();
+
+    expect($post->image)->toStartWith("posts/{$post->id}/")->toEndWith('.png');
+    Storage::disk('public')->assertExists($post->image);
+    expect(Storage::disk('public')->get($post->image))->toBe($bytes);
 });
 
 test('the client posts can be searched by caption or author name', function () {
