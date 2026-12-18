@@ -274,6 +274,148 @@ test('an uploaded post image is stored unchanged', function () {
     expect(Storage::disk('public')->get($post->image))->toBe($bytes);
 });
 
+test('an admin or staff post can be loaded into the edit modal', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+    $post = createPostsPost($staff, 'Original caption');
+    $post->update(['image' => "posts/{$post->id}/old.png"]);
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->assertHasNoErrors()
+        ->assertSet('editingPostId', $post->id)
+        ->assertSet('editingPostImagePath', $post->image)
+        ->assertSet('adminPostCaption', 'Original caption')
+        ->assertSet('adminPostImage', null)
+        ->assertDispatched('open-admin-post-modal');
+});
+
+test('the edit modal shows edit mode and save action', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+    $post = createPostsPost($staff, 'Post to edit');
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->assertSeeHtml("wire:click=\"loadEditPost({$post->id})\"");
+
+    $component->call('loadEditPost', $post->id)
+        ->assertSee('Edit Post')
+        ->assertSee('Save')
+        ->assertSeeHtml('wire:click="updatePost"');
+});
+
+test('a staff member can update a post caption and keep its existing image', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+    $post = createPostsPost($admin, 'Original caption');
+    $post->update(['image' => "posts/{$post->id}/existing.png"]);
+
+    $component = Livewire::actingAs($staff)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('adminPostCaption', '  Updated caption  ')
+        ->call('updatePost')
+        ->assertHasNoErrors()
+        ->assertSet('editingPostId', null)
+        ->assertSet('editingPostImagePath', null)
+        ->assertSet('adminPostCaption', '')
+        ->assertSet('adminPostImage', null)
+        ->assertDispatched('post-saved');
+
+    $post->refresh();
+
+    expect($post->caption)->toBe('Updated caption')
+        ->and($post->image)->toBe("posts/{$post->id}/existing.png");
+});
+
+test('replacing a post image stores the new image and keeps the old file', function () {
+    Storage::fake('public');
+
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+    $post = createPostsPost($staff, 'Post with image');
+    $oldPath = "posts/{$post->id}/old.png";
+
+    Storage::disk('public')->put($oldPath, 'old-image-bytes');
+    $post->update(['image' => $oldPath]);
+
+    $newImage = UploadedFile::fake()->image('new.png', 40, 30);
+    $newBytes = file_get_contents($newImage->getRealPath());
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('adminPostCaption', 'Post with new image')
+        ->set('adminPostImage', $newImage)
+        ->call('updatePost')
+        ->assertHasNoErrors()
+        ->assertDispatched('post-saved');
+
+    $post->refresh();
+
+    expect($post->caption)->toBe('Post with new image')
+        ->and($post->image)->not->toBe($oldPath)
+        ->and($post->image)->toStartWith("posts/{$post->id}/")
+        ->and($post->image)->toEndWith('.png');
+
+    Storage::disk('public')->assertExists($post->image);
+    expect(Storage::disk('public')->get($post->image))->toBe($newBytes)
+        ->and(Storage::disk('public')->get($oldPath))->toBe('old-image-bytes');
+});
+
+test('updating a post validates the caption and image', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $staff = User::factory()->create(['role_id' => $roles['Staff']->id]);
+    $post = createPostsPost($staff, 'Original caption');
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('adminPostCaption', '   ')
+        ->call('updatePost')
+        ->assertHasErrors(['adminPostCaption' => 'required']);
+
+    $component->set('adminPostCaption', 'Updated caption')
+        ->set('adminPostImage', UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'))
+        ->call('updatePost')
+        ->assertHasErrors('adminPostImage');
+
+    $component->set('adminPostImage', UploadedFile::fake()->image('large.jpg')->size(2049))
+        ->call('updatePost')
+        ->assertHasErrors(['adminPostImage' => 'max']);
+
+    expect($post->fresh()->caption)->toBe('Original caption')
+        ->and($post->fresh()->image)->toBeNull();
+});
+
+test('client-authored posts cannot be loaded or updated through the edit modal', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $post = createPostsPost($client, 'Client caption');
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->assertStatus(404);
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('editingPostId', $post->id)
+        ->set('adminPostCaption', 'Hacked caption')
+        ->call('updatePost')
+        ->assertStatus(404);
+
+    expect($post->fresh()->caption)->toBe('Client caption');
+});
+
 test('the client posts can be searched by caption or author name', function () {
     $roles = createPostsRoles();
     $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
