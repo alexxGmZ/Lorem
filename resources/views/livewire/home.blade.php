@@ -1,51 +1,77 @@
 <div class="bg-light pb-5">
-    <div class="px-5 text-center text-white"
-        style="padding-top: 10rem; padding-bottom: 10rem; background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ asset('assets/working-people.jpg') }}'); background-size: cover; background-position: center;">
-        <h1 class="display-1 fw-bold">Lorem Ipsum</h1>
+    <div class="container py-4">
+        <div class="row justify-content-center g-3">
+            @forelse ($posts as $post)
+                <div class="col-12">
+                    <div class="card shadow rounded-4 mx-auto" style="max-width: 50rem;">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3">
+                                @if ($post->poster->profile_pic)
+                                    <img src="{{ asset('storage/' . $post->poster->profile_pic) }}" alt=""
+                                        width="38" height="38"
+                                        class="rounded-circle object-fit-cover flex-shrink-0">
+                                @else
+                                    <i class="bi bi-person-circle flex-shrink-0" aria-hidden="true"
+                                        style="font-size: 38px; line-height: 1;"></i>
+                                @endif
+                                <span class=""> {{ $post->poster->name }} </span>
+                            </div>
 
-        <p class="my-5 fs-3">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et.
-        </p>
+                            <p class="mt-2 mb-0" style="white-space: pre-line;">
+                                {{ $post->caption }}
+                            </p>
 
-        <a href="{{ route('login') }}" class="btn btn-primary btn-lg">Get Started</a>
-    </div>
-    <div class="row g-4 p-2 p-md-5">
-        <div class="col-12 col-md-4">
-            <div class="card bg-white h-100 p-4 rounded rounded-4 border border-0 shadow">
-                <h2 class="card-title fw-bold text-center"><span class="visually-hidden">Plan price: </span>$0</h2>
-                <div class="card-body">
-                    <p>
-                        Turpis tincidunt lacus eleifend aliquam, nunc neque eu, sapien rhoncus dignissim tempor. Ut
-                        porta, erat nunc imperdiet, nullam integer ac.
-                    </p>
+                        </div>
+                        @if ($post->image)
+                            <img src="{{ asset('storage/' . $post->image) }}" alt="" class="d-block w-100">
+                        @endif
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <div class="d-flex gap-3">
+                                <span class="text-primary"> 0
+                                    <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                                    <span class="visually-hidden">likes</span>
+                                </span>
+                                <span class="text-danger"> 0
+                                    <i class="bi bi-hand-thumbs-down" aria-hidden="true"></i>
+                                    <span class="visually-hidden">dislikes</span>
+                                </span>
+                                <span class="text-secondary"> 0
+                                    <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                                    <span class="visually-hidden">comments</span>
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-end align-items-center">
+                                <span class="text-danger"> 0
+                                    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                                    <span class="visually-hidden">reports</span>
+                                </span>
+                                <div class="dropdown">
+                                    <button type="button" aria-label="Post options" data-bs-toggle="dropdown"
+                                        aria-expanded="false" class="btn btn-sm rounded-4 border-0">
+                                        <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                        <li>
+                                            <button type="button" class="btn btn-sm dropdown-item">
+                                                <i class="bi bi-bookmark me-2" aria-hidden="true"></i>Save
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" class="btn btn-sm dropdown-item text-danger">
+                                                <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>Report
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <a href="#" class="btn btn-success btn-lg mx-auto">Start Free Trial</a>
-            </div>
-        </div>
-        <div class="col-12 col-md-4">
-            <div class="card bg-white h-100 p-4 rounded rounded-4 border border-0 shadow">
-                <h2 class="card-title fw-bold text-center"><span class="visually-hidden">Plan price: </span>$9.99</h2>
-                <div class="card-body">
-                    <p>
-                        Et varius, aliquam ante, vestibulum id eu velit in imperdiet nullam nunc. Laoreet facilisis,
-                        pellentesque, pulvinar nec praesent nisl nulla.
-                    </p>
+            @empty
+                <div class="col-12 text-center text-muted py-5">
+                    No posts yet.
                 </div>
-                <a href="#" class="btn btn-primary btn-lg mx-auto">Button</a>
-            </div>
-        </div>
-        <div class="col-12 col-md-4">
-            <div class="card bg-white h-100 p-4 rounded rounded-4 border border-0 shadow">
-                <h2 class="card-title fw-bold text-center"><span class="visually-hidden">Plan price: </span>$19.99</h2>
-                <div class="card-body">
-                    <p>
-                        Vitae, platea volutpat, erat vitae purus suspendisse eu lectus ipsum dui ut. Vulputate diam id
-                        nec egestas interdum nulla, velit in praesent magna eu. Non consequat, in varius platea
-                        convallis.
-                    </p>
-                </div>
-                <a href="#" class="btn btn-primary btn-lg mx-auto">Button</a>
-            </div>
+            @endforelse
         </div>
     </div>
 </div>
