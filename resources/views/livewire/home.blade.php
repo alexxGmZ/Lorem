@@ -2,7 +2,7 @@
     <div class="container py-4">
         <div class="row justify-content-center g-3">
             @forelse ($posts as $post)
-                <div class="col-12">
+                <div wire:key="post-{{ $post->id }}" class="col-12">
                     <div class="card shadow rounded-4 mx-auto" style="max-width: 50rem;">
                         <div class="card-body">
                             <div class="d-flex align-items-center gap-3">
@@ -73,5 +73,13 @@
                 </div>
             @endforelse
         </div>
+
+        @if ($hasMore)
+            <div wire:intersect="loadMore" aria-live="polite" class="d-flex justify-content-center py-4">
+                <span wire:loading wire:target="loadMore" class="spinner-border text-secondary" role="status"
+                    aria-hidden="true"></span>
+                <span wire:loading wire:target="loadMore" class="visually-hidden">Loading more posts…</span>
+            </div>
+        @endif
     </div>
 </div>
