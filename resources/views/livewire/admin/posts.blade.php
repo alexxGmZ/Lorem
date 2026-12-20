@@ -193,10 +193,33 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="adminPostCaption" class="fw-bold">Caption</label>
-                        <textarea id="adminPostCaption" wire:model="adminPostCaption" rows="3"
-                            class="form-control border border-2 @error('adminPostCaption') is-invalid @enderror"
-                            @error('adminPostCaption') aria-invalid="true" aria-describedby="adminPostCaption-error" @enderror></textarea>
+                        <label class="fw-bold">Caption</label>
+                        <div class="rounded-3 border @error('adminPostCaption') border-danger @enderror">
+                            <div id="adminPostCaptionToolbar" class="d-flex gap-1 border-bottom p-1">
+                                <button type="button" aria-label="Bold" class="btn btn-sm ql-bold">
+                                    <i class="bi bi-type-bold" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" aria-label="Italic" class="btn btn-sm ql-italic">
+                                    <i class="bi bi-type-italic" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" aria-label="Bullet list" value="bullet"
+                                    class="btn btn-sm ql-list">
+                                    <i class="bi bi-list-ul" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" aria-label="Numbered list" value="ordered"
+                                    class="btn btn-sm ql-list">
+                                    <i class="bi bi-list-ol" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" aria-label="Link" class="btn btn-sm ql-link">
+                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div id="adminPostCaption" wire:ignore x-data="quillEditor" data-property="adminPostCaption"
+                                data-toolbar="adminPostCaptionToolbar" data-placeholder="Write a caption…"
+                                x-on:open-admin-post-modal.window="setContent($wire.adminPostCaption)"
+                                x-on:post-form-reset.window="clear()" aria-label="Caption" style="min-height: 8rem"
+                                class="border-0"></div>
+                        </div>
                         @error('adminPostCaption')
                             <div class="invalid-feedback d-block" id="adminPostCaption-error">{{ $message }}</div>
                         @enderror

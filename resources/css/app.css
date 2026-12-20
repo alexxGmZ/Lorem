@@ -1,5 +1,6 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'quill/dist/quill.snow.css';
 
 @font-face {
     font-family: 'Liberation Sans';
@@ -154,4 +155,52 @@ body .fl-flasher.fl-warning .fl-title {
 body .fl-flasher.fl-error .fl-close,
 body .fl-flasher.fl-error .fl-title {
     color: var(--bs-danger-text-emphasis);
+}
+
+/* Quill editor restyled onto Bootstrap tokens */
+.ql-toolbar.ql-snow {
+    border: 0;
+    padding: .25rem;
+}
+
+.ql-container.ql-snow {
+    border: 0;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.ql-editor.ql-blank::before {
+    color: var(--bs-secondary-color);
+    font-style: normal;
+}
+
+.ql-toolbar.ql-snow button.btn {
+    float: none;
+    width: auto;
+    height: auto;
+    padding: .25rem .5rem;
+    border: 0;
+    background-color: var(--bs-btn-bg);
+    color: var(--bs-btn-color);
+}
+
+.ql-toolbar.ql-snow button.btn:hover {
+    color: var(--bs-link-hover-color);
+}
+
+.ql-toolbar.ql-snow button.btn.ql-active {
+    background-color: var(--bs-secondary-bg);
+}
+
+.ql-snow .ql-tooltip {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+    box-shadow: var(--bs-box-shadow-sm);
+}
+
+.ql-snow .ql-tooltip input[type='text'] {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
 }
