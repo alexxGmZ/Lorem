@@ -65,7 +65,12 @@
                                         </span>
                                     </div>
                                 </td>
-                                <td>{{ Str::words($post->caption, 10, '...') }}</td>
+                                <td>
+                                    <div title="{{ $post->caption_text }}" class="post-caption-clamp"
+                                        style="max-width: 30rem;">
+                                        {!! $post->caption !!}
+                                    </div>
+                                </td>
                                 <td class="text-center">{{ $post->poster->name }}</td>
                                 <td class="text-center">{{ $post->created_at }}</td>
                                 <td class="text-center">
@@ -155,7 +160,12 @@
                                         </span>
                                     </div>
                                 </td>
-                                <td>{{ Str::words($post->caption, 10, '...') }}</td>
+                                <td>
+                                    <div title="{{ $post->caption_text }}" class="post-caption-clamp"
+                                        style="max-width: 24rem;">
+                                        {!! $post->caption !!}
+                                    </div>
+                                </td>
                                 <td class="text-center">{{ $post->poster->name }}</td>
                                 <td class="text-center">{{ $post->created_at }}</td>
                                 <td class="text-center">

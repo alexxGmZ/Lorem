@@ -204,3 +204,22 @@ body .fl-flasher.fl-error .fl-title {
     border-color: var(--bs-border-color);
     color: var(--bs-body-color);
 }
+
+.post-caption-clamp {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.post-caption-clamp p,
+.post-caption-clamp ul,
+.post-caption-clamp ol,
+.post-caption-clamp li {
+    display: inline;
+    margin: 0;
+    padding: 0;
+}
+
+.post-caption-clamp li + li::before {
+    content: ' · ';
+}
