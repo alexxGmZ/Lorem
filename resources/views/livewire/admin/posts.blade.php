@@ -162,7 +162,7 @@
                                 </td>
                                 <td>
                                     <div title="{{ $post->caption_text }}" class="post-caption-clamp"
-                                        style="max-width: 24rem;">
+                                        style="max-width: 30rem;">
                                         {!! $post->caption !!}
                                     </div>
                                 </td>
