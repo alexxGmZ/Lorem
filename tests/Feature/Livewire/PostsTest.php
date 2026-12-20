@@ -416,6 +416,80 @@ test('client-authored posts cannot be loaded or updated through the edit modal',
     expect($post->fresh()->caption)->toBe('Client caption');
 });
 
+test('post captions are sanitized when created', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('adminPostCaption', '<p>Hello <strong>world</strong></p><script>alert(1)</script><div class="bad" onclick="x()">Ignored</div><a href="javascript:alert(1)">bad link</a><a href="https://example.com" target="_blank">good link</a>')
+        ->call('createPost')
+        ->assertHasNoErrors();
+
+    $caption = Post::firstOrFail()->caption;
+
+    expect($caption)->toContain('<p>Hello <strong>world</strong></p>')
+        ->and($caption)->toContain('<a href="https://example.com">good link</a>')
+        ->and($caption)->not->toContain('<script')
+        ->and($caption)->not->toContain('<div')
+        ->and($caption)->not->toContain('class=')
+        ->and($caption)->not->toContain('onclick')
+        ->and($caption)->not->toContain('javascript:')
+        ->and($caption)->not->toContain('target=');
+});
+
+test('post captions are sanitized when updated', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $post = createPostsPost($admin, 'Original caption');
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('adminPostCaption', '<p>Updated <em>caption</em></p><img src="x" onerror="alert(1)">')
+        ->call('updatePost')
+        ->assertHasNoErrors();
+
+    $caption = $post->fresh()->caption;
+
+    expect($caption)->toBe('<p>Updated <em>caption</em></p>')
+        ->and($caption)->not->toContain('<img')
+        ->and($caption)->not->toContain('onerror');
+});
+
+test('captions with no visible text are rejected when creating or updating', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $post = createPostsPost($admin, 'Original caption');
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('adminPostCaption', '<p><br></p>')
+        ->call('createPost')
+        ->assertHasErrors('adminPostCaption');
+
+    expect(Post::count())->toBe(1);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('adminPostCaption', '<p>&nbsp;</p>')
+        ->call('updatePost')
+        ->assertHasErrors('adminPostCaption');
+
+    expect($post->fresh()->caption)->toBe('Original caption');
+});
+
+test('legacy unsanitized captions are sanitized when read', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $post = createPostsPost($admin, '<script>alert(1)</script>Plain <strong>text</strong>');
+
+    $fresh = $post->fresh();
+
+    expect($fresh->caption)->not->toContain('<script')
+        ->and($fresh->caption)->toContain('Plain <strong>text</strong>')
+        ->and($fresh->caption_text)->toBe('Plain text');
+});
+
 test('the client posts can be searched by caption or author name', function () {
     $roles = createPostsRoles();
     $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
