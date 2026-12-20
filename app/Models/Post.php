@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Database\Factories\PostFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Mews\Purifier\Facades\Purifier;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
@@ -48,6 +50,30 @@ class Post extends Model
             ->logOnly(['poster_id', 'image', 'caption'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
+    }
+
+    /**
+     * Sanitize captions when reading so legacy plain text and older HTML stay safe.
+     */
+    protected function caption(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => Purifier::clean($value ?? '', 'posts'),
+        );
+    }
+
+    /**
+     * Return the visible text of the caption without HTML markup.
+     */
+    protected function captionText(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $text = html_entity_decode(strip_tags($this->caption), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+                return trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text));
+            },
+        );
     }
 
     /**

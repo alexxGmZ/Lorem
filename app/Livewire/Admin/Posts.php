@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
+use Mews\Purifier\Facades\Purifier;
 
 class Posts extends Component
 {
@@ -78,12 +79,7 @@ class Posts extends Component
      */
     public function createPost(): void
     {
-        $this->adminPostCaption = trim($this->adminPostCaption);
-
-        $this->validate([
-            'adminPostCaption' => ['required', 'string'],
-            'adminPostImage'   => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
-        ]);
+        $this->validateAdminPost();
 
         $post = Post::create([
             'poster_id' => auth()->id(),
@@ -130,12 +126,7 @@ class Posts extends Component
      */
     public function updatePost(): void
     {
-        $this->adminPostCaption = trim($this->adminPostCaption);
-
-        $this->validate([
-            'adminPostCaption' => ['required', 'string'],
-            'adminPostImage'   => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
-        ]);
+        $this->validateAdminPost();
 
         $post = Post::query()
             ->whereHas('poster.userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
@@ -157,6 +148,30 @@ class Posts extends Component
         $this->dispatch('post-saved');
 
         flash()->success('Post updated.');
+    }
+
+    /**
+     * Sanitize and validate the shared admin post form fields.
+     */
+    protected function validateAdminPost(): void
+    {
+        $this->adminPostCaption = trim(Purifier::clean($this->adminPostCaption, 'posts'));
+
+        $this->validate([
+            'adminPostCaption' => [
+                'required',
+                'string',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    $text = html_entity_decode(strip_tags($value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $text = preg_replace('/[\s\x{00A0}]+/u', ' ', $text);
+
+                    if (trim($text) === '') {
+                        $fail('The caption field is required.');
+                    }
+                },
+            ],
+            'adminPostImage'   => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
+        ]);
     }
 
     /**
