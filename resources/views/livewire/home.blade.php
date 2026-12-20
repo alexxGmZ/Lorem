@@ -18,7 +18,7 @@
                             </div>
 
                             <p class="mt-2 mb-0" style="white-space: pre-line;">
-                                {{ $post->caption }}
+                                {!! $post->caption !!}
                             </p>
 
                         </div>
