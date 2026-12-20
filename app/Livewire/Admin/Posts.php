@@ -14,15 +14,22 @@ class Posts extends Component
     use WithFileUploads;
     use WithPagination;
 
+    // Client posts table search bar and rows per page.
     public string $clientPostsSearch = '';
     public int $clientPostsPaginationCount = 20;
 
+    // Admin posts table search bar and rows per page.
     public string $adminPostsSearch = '';
     public int $adminPostsPaginationCount = 10;
+
+    // Admin post form fields, validated in validateAdminPost().
     public string $adminPostCaption = '';
     public $adminPostImage = null;
 
+    // ID of the post being edited; null while creating.
     public ?int $editingPostId = null;
+
+    // Current post image path loaded into the edit form.
     public ?string $editingPostImagePath = null;
 
     public function render()
