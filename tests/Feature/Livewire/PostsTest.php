@@ -175,7 +175,7 @@ test('the selected pagination count persists across pages', function () {
         ->and(postsPaginator($component))->toHaveCount(10);
 });
 
-test('long captions are truncated to ten words in the table', function () {
+test('long captions are rendered in full for the visually clamped table cell', function () {
     $roles = createPostsRoles();
     $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
     $client = User::factory()->create(['role_id' => $roles['Client']->id]);
@@ -184,8 +184,9 @@ test('long captions are truncated to ten words in the table', function () {
 
     Livewire::actingAs($admin)
         ->test(Posts::class)
-        ->assertSee('one two three four five six seven eight nine ten...')
-        ->assertDontSee('eleven twelve');
+        ->assertSee('one two three four five six seven eight nine ten eleven twelve')
+        ->assertSeeHtml('title="one two three four five six seven eight nine ten eleven twelve"')
+        ->assertSeeHtml('class="post-caption-clamp"');
 });
 
 test('an admin can create a post with a required caption', function () {
