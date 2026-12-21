@@ -12,13 +12,14 @@
     @livewireStyles
 </head>
 
-<body class="bg-body-tertiary">
+<body x-data="{ dark: $persist(false).as('dark') }" :data-bs-theme="dark ? 'dark' : 'light'"
+    class="bg-body-tertiary">
     <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-body">
         Skip to main content
     </a>
 
     @unless (request()->routeIs('login'))
-        <nav class="navbar navbar-expand-lg bg-light" aria-label="Main">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand fw-semibold" href="{{ route('home') }}">Lorem</a>
 
@@ -39,6 +40,16 @@
                     </ul>
 
                     <div class="d-flex align-items-center gap-2">
+                        <div class="form-check form-switch mb-0">
+                            <input x-model="dark" type="checkbox" role="switch" id="themeSwitch"
+                                :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'"
+                                class="form-check-input">
+                            <label for="themeSwitch" class="form-check-label">
+                                <i x-show="!dark" x-cloak class="bi bi-sun" aria-hidden="true"></i>
+                                <i x-show="dark" x-cloak class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                            </label>
+                        </div>
+
                         @auth
                             <span class="navbar-text">
                                 <a href="{{ route('client.profile') }}" class="text-decoration-none">
