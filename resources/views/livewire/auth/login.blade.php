@@ -1,4 +1,4 @@
-<div class="d-flex min-vh-100 align-items-center justify-content-center bg-light p-3">
+<div class="d-flex min-vh-100 align-items-center justify-content-center bg-body-tertiary p-3">
     <div class="card w-100 border-0 rounded-4 shadow bg-body" style="max-width: 26rem;">
         <div class="card-body p-4 p-sm-5">
             <div class="text-center mb-4">
