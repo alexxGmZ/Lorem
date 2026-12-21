@@ -1,6 +1,6 @@
 # Lorem
 
-An "Open" social media.
+An "Open" social media. Written in PHP Laravel and Bootstrap CSS.
 
 ## Test Setup
 
