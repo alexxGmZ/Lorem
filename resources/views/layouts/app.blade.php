@@ -40,7 +40,11 @@
 
                     <div class="d-flex align-items-center gap-2">
                         @auth
-                            <span class="navbar-text">{{ auth()->user()->name }}</span>
+                            <span class="navbar-text">
+                                <a href="{{ route('client.profile') }}" class="text-decoration-none">
+                                    {{ auth()->user()->name }}
+                                </a>
+                            </span>
 
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
