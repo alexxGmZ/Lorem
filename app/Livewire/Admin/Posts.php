@@ -32,6 +32,8 @@ class Posts extends Component
     // Current post image path loaded into the edit form.
     public ?string $editingPostImagePath = null;
 
+    public int $postMetricsDays = 14;
+
     public function render()
     {
         $adminSearch = trim($this->adminPostsSearch);
@@ -58,8 +60,9 @@ class Posts extends Component
             ->paginate($this->adminPostsPaginationCount, ['*'], 'adminPage');
 
         return view('livewire.admin.posts', [
-            'clientPosts' => $clientPosts,
-            'adminPosts'  => $adminPosts,
+            'clientPosts'      => $clientPosts,
+            'adminPosts'       => $adminPosts,
+            'postMetricsChart' => $this->postMetricsChart(),
         ])
             ->title(__('Posts'))
             ->layout('layouts.admin');
@@ -79,6 +82,68 @@ class Posts extends Component
     public function updatedClientPostsSearch(): void
     {
         $this->resetPage('clientPage');
+    }
+
+    /**
+     * Push fresh chart data to the browser when the post metrics day range changes.
+     */
+    public function updatedPostMetricsDays(): void
+    {
+        $this->dispatch('post-metrics-chart-updated', chart: $this->postMetricsChart());
+    }
+
+    /**
+     * Build the daily posts and unique posters chart data for the selected range.
+     *
+     * @return array{labels: array<int, string>, datasets: array<int, array<string, mixed>>}
+     */
+    public function postMetricsChart(): array
+    {
+        $start = now()->subDays($this->postMetricsDays - 1)->startOfDay();
+
+        $counts = Post::query()
+            ->where('created_at', '>=', $start)
+            ->selectRaw('DATE(created_at) as day, COUNT(*) as posts, COUNT(DISTINCT poster_id) as posters')
+            ->groupByRaw('DATE(created_at)')
+            ->get()
+            ->keyBy(fn ($row) => (string) $row->day);
+
+        $labels = [];
+        $posts = [];
+        $posters = [];
+
+        foreach (range($this->postMetricsDays - 1, 0) as $daysAgo) {
+            $date = now()->subDays($daysAgo);
+            $row  = $counts->get($date->toDateString());
+
+            $labels[]  = $date->format('M j');
+            $posts[]   = (int) ($row->posts ?? 0);
+            $posters[] = (int) ($row->posters ?? 0);
+        }
+
+        return [
+            'labels'   => $labels,
+            'datasets' => [
+                [
+                    'label'           => 'Posts',
+                    'data'            => $posts,
+                    'borderColor'     => '#0d6efd',
+                    'backgroundColor' => '#0d6efd',
+                    'tension'         => 0,
+                    'borderWidth'     => 2,
+                    'pointRadius'     => 3,
+                ],
+                [
+                    'label'           => 'Posters',
+                    'data'            => $posters,
+                    'borderColor'     => '#198754',
+                    'backgroundColor' => '#198754',
+                    'tension'         => 0,
+                    'borderWidth'     => 2,
+                    'pointRadius'     => 3,
+                ],
+            ],
+        ];
     }
 
     /**

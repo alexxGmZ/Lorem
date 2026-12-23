@@ -1,6 +1,27 @@
 <div>
     <h1 class="fw-bold">Posts</h1>
 
+    <div class="card border border-0 shadow rounded rounded-4 p-3">
+        <div class="card-body">
+            <h2 class="h6 fw-bold mb-3">Post Metrics</h2>
+            <div class="d-flex align-items-center gap-2">
+                <label for="postMetricsDays">Days:</label>
+                <select id="postMetricsDays" wire:model.live="postMetricsDays"
+                    class="form-select rounded-4 border-2 w-auto">
+                    <option value="14">14</option>
+                    <option value="30">30</option>
+                    <option value="365">365</option>
+                </select>
+            </div>
+            <div wire:ignore x-data="lineChart(@js($postMetricsChart))"
+                x-on:post-metrics-chart-updated.window="update($event.detail.chart)" style="height: 300px"
+                class="position-relative">
+                <canvas x-ref="canvas" role="img"
+                    aria-label="Line chart of daily posts and unique daily posters over the last {{ $postMetricsDays }} days"></canvas>
+            </div>
+        </div>
+    </div>
+
     <div class="card border-0 shadow rounded-4 mt-4 p-3">
         <div class="card-body">
             <h2 class="h6 fw-bold mb-3">Admin Posts</h2>
