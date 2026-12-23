@@ -16,6 +16,9 @@ class Dashboard extends Component
 
     public int $loginAttemptsDays = 7;
 
+    // Day range for the dashboard post metrics chart.
+    public int $postMetricsDays = 14;
+
     public function mount()
     {
         $this->postCount = Post::count();
@@ -27,6 +30,7 @@ class Dashboard extends Component
     {
         return view('livewire.admin.dashboard', [
             'loginAttemptsChart' => $this->loginAttemptsChart(),
+            'postMetricsChart'   => $this->postMetricsChart(),
         ])
             ->title(__('Dashboard'))
             ->layout('layouts.admin');
@@ -40,6 +44,68 @@ class Dashboard extends Component
     public function updatedLoginAttemptsDays(): void
     {
         $this->dispatch('login-attempts-chart-updated', chart: $this->loginAttemptsChart());
+    }
+
+    /**
+     * Push fresh post metrics chart data to the browser when the day range changes.
+     */
+    public function updatedPostMetricsDays(): void
+    {
+        $this->dispatch('post-metrics-chart-updated', chart: $this->postMetricsChart());
+    }
+
+    /**
+     * Build the daily posts and unique posters chart data for the selected range.
+     *
+     * @return array{labels: array<int, string>, datasets: array<int, array<string, mixed>>}
+     */
+    public function postMetricsChart(): array
+    {
+        $start = now()->subDays($this->postMetricsDays - 1)->startOfDay();
+
+        $counts = Post::query()
+            ->where('created_at', '>=', $start)
+            ->selectRaw('DATE(created_at) as day, COUNT(*) as posts, COUNT(DISTINCT poster_id) as posters')
+            ->groupByRaw('DATE(created_at)')
+            ->get()
+            ->keyBy(fn ($row) => (string) $row->day);
+
+        $labels = [];
+        $posts = [];
+        $posters = [];
+
+        foreach (range($this->postMetricsDays - 1, 0) as $daysAgo) {
+            $date = now()->subDays($daysAgo);
+            $row  = $counts->get($date->toDateString());
+
+            $labels[]  = $date->format('M j');
+            $posts[]   = (int) ($row->posts ?? 0);
+            $posters[] = (int) ($row->posters ?? 0);
+        }
+
+        return [
+            'labels'   => $labels,
+            'datasets' => [
+                [
+                    'label'           => 'Posts',
+                    'data'            => $posts,
+                    'borderColor'     => '#0d6efd',
+                    'backgroundColor' => '#0d6efd',
+                    'tension'         => 0,
+                    'borderWidth'     => 2,
+                    'pointRadius'     => 3,
+                ],
+                [
+                    'label'           => 'Posters',
+                    'data'            => $posters,
+                    'borderColor'     => '#198754',
+                    'backgroundColor' => '#198754',
+                    'tension'         => 0,
+                    'borderWidth'     => 2,
+                    'pointRadius'     => 3,
+                ],
+            ],
+        ];
     }
 
     /**

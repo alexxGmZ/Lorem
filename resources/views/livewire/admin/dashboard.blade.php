@@ -40,24 +40,50 @@
         </div>
     </div>
 
-    <div class="card border border-0 shadow rounded rounded-4">
-        <div class="card-body">
-            <h2 class="h6 fw-bold mb-3">Login Attempts</h2>
-            <div class="d-flex align-items-center gap-2">
-                <label for="loginAttemptsDays">Days:</label>
-                <select id="loginAttemptsDays" wire:model.live="loginAttemptsDays"
-                    class="form-select rounded-4 border-2 w-auto">
-                    <option value="7">7</option>
-                    <option value="14">14</option>
-                    <option value="30">30</option>
-                    <option value="365">365</option>
-                </select>
+    <div class="row g-3">
+        <div class="col-12 col-lg-6">
+            <div class="card h-100 border border-0 shadow rounded rounded-4">
+                <div class="card-body">
+                    <h2 class="h6 fw-bold mb-3">Login Attempts</h2>
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="loginAttemptsDays">Days:</label>
+                        <select id="loginAttemptsDays" wire:model.live="loginAttemptsDays"
+                            class="form-select rounded-4 border-2 w-auto">
+                            <option value="7">7</option>
+                            <option value="14">14</option>
+                            <option value="30">30</option>
+                            <option value="365">365</option>
+                        </select>
+                    </div>
+                    <div wire:ignore x-data="lineChart(@js($loginAttemptsChart))"
+                        x-on:login-attempts-chart-updated.window="update($event.detail.chart)" style="height: 250px"
+                        class="position-relative">
+                        <canvas x-ref="canvas" role="img"
+                            aria-label="Line chart of login attempts over the last {{ $loginAttemptsDays }} days"></canvas>
+                    </div>
+                </div>
             </div>
-            <div wire:ignore x-data="lineChart(@js($loginAttemptsChart))"
-                x-on:login-attempts-chart-updated.window="update($event.detail.chart)" style="height: 320px"
-                class="position-relative">
-                <canvas x-ref="canvas" role="img"
-                    aria-label="Line chart of login attempts over the last {{ $loginAttemptsDays }} days"></canvas>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="card h-100 border border-0 shadow rounded rounded-4">
+                <div class="card-body">
+                    <h2 class="h6 fw-bold mb-3">Post Metrics</h2>
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="postMetricsDays">Days:</label>
+                        <select id="postMetricsDays" wire:model.live="postMetricsDays"
+                            class="form-select rounded-4 border-2 w-auto">
+                            <option value="14">14</option>
+                            <option value="30">30</option>
+                            <option value="365">365</option>
+                        </select>
+                    </div>
+                    <div wire:ignore x-data="lineChart(@js($postMetricsChart))"
+                        x-on:post-metrics-chart-updated.window="update($event.detail.chart)" style="height: 250px"
+                        class="position-relative">
+                        <canvas x-ref="canvas" role="img"
+                            aria-label="Line chart of daily posts and unique daily posters over the last {{ $postMetricsDays }} days"></canvas>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
