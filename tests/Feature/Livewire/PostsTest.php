@@ -597,3 +597,67 @@ test('changing the client post search resets the pagination page', function () {
 
     expect(postsPaginator($component)->currentPage())->toBe(1);
 });
+
+test('the post metrics chart counts daily posts and unique daily posters', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $otherClient = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $today = now()->startOfDay();
+
+    $this->travelTo($today->copy()->subDay()->setTime(12, 0));
+    createPostsPost($client, 'Yesterday one');
+    createPostsPost($client, 'Yesterday two');
+    createPostsPost($otherClient, 'Yesterday three');
+
+    $this->travelTo($today->copy()->setTime(12, 0));
+    createPostsPost($client, 'Today one');
+    createPostsPost($admin, 'Today two');
+    $deleted = createPostsPost($client, 'Deleted today');
+    $deleted->delete();
+
+    $chart = Livewire::actingAs($admin)
+        ->test(Posts::class)
+        ->viewData('postMetricsChart');
+
+    expect($chart['labels'])->toHaveCount(14)
+        ->and($chart['datasets'][0]['label'])->toBe('Posts')
+        ->and($chart['datasets'][1]['label'])->toBe('Posters')
+        ->and($chart['datasets'][0]['data'][12])->toBe(3)
+        ->and($chart['datasets'][1]['data'][12])->toBe(2)
+        ->and($chart['datasets'][0]['data'][13])->toBe(2)
+        ->and($chart['datasets'][1]['data'][13])->toBe(2);
+});
+
+test('the post metrics chart fills days without posts with zeros', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+
+    $chart = Livewire::actingAs($admin)
+        ->test(Posts::class)
+        ->viewData('postMetricsChart');
+
+    expect($chart['labels'])->toHaveCount(14)
+        ->and($chart['labels'][0])->toBe(now()->subDays(13)->format('M j'))
+        ->and($chart['labels'][13])->toBe(now()->format('M j'))
+        ->and($chart['datasets'][0]['data'])->each->toBe(0)
+        ->and($chart['datasets'][1]['data'])->each->toBe(0);
+});
+
+test('changing the post metrics day range resizes the chart and dispatches an update', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    createPostsPost($admin, 'Today post');
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $component->set('postMetricsDays', 30)
+        ->assertSet('postMetricsDays', 30)
+        ->assertDispatched('post-metrics-chart-updated');
+
+    $chart = $component->viewData('postMetricsChart');
+
+    expect($chart['labels'])->toHaveCount(30)
+        ->and($chart['datasets'][0]['data'][29])->toBe(1)
+        ->and($chart['datasets'][1]['data'][29])->toBe(1);
+});
