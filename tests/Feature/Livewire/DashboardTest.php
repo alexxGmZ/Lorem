@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Admin\Dashboard;
+use App\Models\Post;
 use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Support\Facades\Route;
@@ -148,6 +149,79 @@ test('changing the day range resizes the dashboard chart window', function () {
     $component->assertSet('loginAttemptsDays', 30);
 
     expect($component->viewData('loginAttemptsChart')['labels'])->toHaveCount(30);
+});
+
+/**
+ * Create a post attributed to the given poster.
+ */
+function createDashboardPost(User $poster, string $caption): Post
+{
+    return Post::create([
+        'poster_id' => $poster->id,
+        'caption'   => $caption,
+    ]);
+}
+
+test('the post metrics chart shows fourteen zero-filled days by default', function () {
+    $admin = createDashboardAdmin();
+
+    $chart = Livewire::actingAs($admin)
+        ->test(Dashboard::class)
+        ->viewData('postMetricsChart');
+
+    expect($chart['labels'])->toHaveCount(14)
+        ->and($chart['labels'][0])->toBe(now()->subDays(13)->format('M j'))
+        ->and($chart['labels'][13])->toBe(now()->format('M j'))
+        ->and($chart['datasets'])->toHaveCount(2)
+        ->and($chart['datasets'][0]['label'])->toBe('Posts')
+        ->and($chart['datasets'][1]['label'])->toBe('Posters')
+        ->and($chart['datasets'][0]['data'])->each->toBe(0)
+        ->and($chart['datasets'][1]['data'])->each->toBe(0);
+});
+
+test('the dashboard post metrics chart counts daily posts and unique daily posters', function () {
+    $admin = createDashboardAdmin();
+    $colleague = User::factory()->create(['role_id' => $admin->role_id]);
+    $today = now()->startOfDay();
+
+    $this->travelTo($today->copy()->subDay()->setTime(12, 0));
+    createDashboardPost($admin, 'Yesterday one');
+    createDashboardPost($admin, 'Yesterday two');
+    createDashboardPost($colleague, 'Yesterday three');
+
+    $this->travelTo($today->copy()->setTime(12, 0));
+    createDashboardPost($admin, 'Today one');
+    createDashboardPost($colleague, 'Today two');
+    $deleted = createDashboardPost($admin, 'Deleted today');
+    $deleted->delete();
+
+    $this->travelBack();
+
+    $chart = Livewire::actingAs($admin)
+        ->test(Dashboard::class)
+        ->viewData('postMetricsChart');
+
+    expect($chart['datasets'][0]['data'][12])->toBe(3)
+        ->and($chart['datasets'][1]['data'][12])->toBe(2)
+        ->and($chart['datasets'][0]['data'][13])->toBe(2)
+        ->and($chart['datasets'][1]['data'][13])->toBe(2);
+});
+
+test('changing the dashboard post metrics range resizes the chart and dispatches an update', function () {
+    $admin = createDashboardAdmin();
+    createDashboardPost($admin, 'Today post');
+
+    $component = Livewire::actingAs($admin)->test(Dashboard::class);
+
+    $component->set('postMetricsDays', 30)
+        ->assertSet('postMetricsDays', 30)
+        ->assertDispatched('post-metrics-chart-updated');
+
+    $chart = $component->viewData('postMetricsChart');
+
+    expect($chart['labels'])->toHaveCount(30)
+        ->and($chart['datasets'][0]['data'][29])->toBe(1)
+        ->and($chart['datasets'][1]['data'][29])->toBe(1);
 });
 
 test('middleware honors the allowed roles parameter', function (string $roleName, bool $allowed) {
