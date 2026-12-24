@@ -34,7 +34,7 @@ Check local clone before web search:
 
 ## Frontend styling
 
-- No custom theme/design in mind — keep the UI as **stock Bootstrap 5** as possible: default look, stock components/utilities, minimal custom CSS.
+- Theme is **Everforest** (light/dark), mapped onto Bootstrap 5 tokens in `resources/css/everforest.css` (imported after Bootstrap in `app.css`; blue `primary`). Stay as stock Bootstrap 5 as possible: stock components/utilities, minimal custom CSS, and use theme variables/classes rather than hardcoded colors.
 - Livewire + Bootstrap gotcha: never put `d-*` display utilities (`d-none`, `d-flex`, …) on elements with `wire:loading`/`wire:offline`/`wire:dirty` — Bootstrap's `!important` beats Livewire's display toggling. Use Livewire's display modifiers (e.g. `wire:loading.inline-flex`) instead.
 - HTML attribute order: `id`, `name`, Alpine/Livewire directives, then other attributes, with `class` last (Bootstrap classes are long).
 - Keep Alpine/JavaScript code at the bottom of the Blade template, never inline in HTML attributes.
