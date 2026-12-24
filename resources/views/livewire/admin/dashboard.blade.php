@@ -6,36 +6,48 @@
             <div
                 class="d-flex align-items-center p-3 h-100 bg-secondary bg-opacity-10 border border-0 shadow rounded rounded-4">
                 <i style="font-size: 3rem;" class="bi bi-card-text text-secondary me-3" aria-hidden="true"></i>
-                <span class="fs-3 fw-bold mb-0">
-                    {{ $postCount }} Posts
-                </span>
+                <div class="d-flex flex-column">
+                    <span class="fs-5">Posts</span>
+                    <span class="fs-1 fw-bold mb-0">
+                        {{ $postCount }}
+                    </span>
+                </div>
             </div>
         </div>
         <div class="col-12 col-md-6 col-xl-3">
             <div
                 class="d-flex align-items-center p-3 h-100 bg-primary bg-opacity-10 border border-0 shadow rounded rounded-4">
                 <i style="font-size: 3rem;" class="bi bi-person-fill-check text-primary me-3" aria-hidden="true"></i>
-                <span class="fs-3 fw-bold mb-0">
-                    {{ $clientCount }} Clients
-                </span>
+                <div class="d-flex flex-column">
+                    <span class="fs-5">Clients</span>
+                    <span class="fs-1 fw-bold mb-0">
+                        {{ $clientCount }}
+                    </span>
+                </div>
             </div>
         </div>
         <div class="col-12 col-md-6 col-xl-3">
             <div
                 class="d-flex align-items-center p-3 h-100 bg-danger bg-opacity-10 border border-0 shadow rounded rounded-4">
                 <i style="font-size: 3rem;" class="bi bi-person-fill-slash text-danger me-3" aria-hidden="true"></i>
-                <span class="fs-3 fw-bold mb-0">
-                    0 Blocked
-                </span>
+                <div class="d-flex flex-column">
+                    <span class="fs-5">Blocked</span>
+                    <span class="fs-1 fw-bold mb-0">
+                        0
+                    </span>
+                </div>
             </div>
         </div>
         <div class="col-12 col-md-6 col-xl-3">
             <div
                 class="d-flex align-items-center p-3 h-100 bg-success bg-opacity-10 border border-0 shadow rounded rounded-4">
                 <i style="font-size: 3rem;" class="bi bi-person-fill-gear text-success me-3" aria-hidden="true"></i>
-                <span class="fs-3 fw-bold mb-0">
-                    {{ $staffCount }} Staff
-                </span>
+                <div class="d-flex flex-column">
+                    <span class="fs-5">Staff</span>
+                    <span class="fs-1 fw-bold mb-0">
+                        {{ $staffCount }}
+                    </span>
+                </div>
             </div>
         </div>
     </div>
