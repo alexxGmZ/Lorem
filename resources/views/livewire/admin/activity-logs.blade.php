@@ -46,7 +46,15 @@
                             <th scope="col">Description</th>
                             <th scope="col" class="text-center">Causer</th>
                             <th scope="col" class="text-center">Subject</th>
-                            <th scope="col" class="text-center">Created</th>
+                            <th scope="col" aria-sort="{{ $createdSortDirection === 'asc' ? 'ascending' : 'descending' }}"
+                                class="text-center">
+                                <button type="button" wire:click="sortByCreated"
+                                    class="btn btn-link link-body-emphasis fw-bold text-decoration-none p-0">
+                                    Created
+                                    <i class="bi {{ $createdSortDirection === 'asc' ? 'bi-sort-up' : 'bi-sort-down' }}"
+                                        aria-hidden="true"></i>
+                                </button>
+                            </th>
                             <th scope="col" class="text-center">Action</th>
                         </tr>
                     </thead>

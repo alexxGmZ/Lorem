@@ -16,10 +16,13 @@ class ActivityLogs extends Component
     public int $paginationCount = 20;
     public int $loginAttemptsDays = 7;
 
+    // Ordering of the activity logs table by the Created column.
+    public string $createdSortDirection = 'desc';
+
     public function render()
     {
         $activityLogs = Activity::with('causer', 'subject')
-            ->latest()
+            ->orderBy('created_at', $this->createdSortDirection)
             ->paginate($this->paginationCount);
 
         return view('livewire.admin.activity-logs', [
@@ -28,6 +31,16 @@ class ActivityLogs extends Component
         ])
             ->title(__('Activity Logs'))
             ->layout('layouts.admin');
+    }
+
+    /**
+     * Toggle the activity logs table ordering by the Created column.
+     */
+    public function sortByCreated(): void
+    {
+        $this->createdSortDirection = $this->createdSortDirection === 'asc' ? 'desc' : 'asc';
+
+        $this->resetPage();
     }
 
     /**
