@@ -1,0 +1,491 @@
+/* Everforest palette mapped onto Bootstrap 5.3 runtime tokens + hardcoded components. */
+
+:root,
+[data-bs-theme='light'] {
+    color-scheme: light;
+
+    --ef-red: #f85552;
+    --ef-orange: #f57d26;
+    --ef-yellow: #dfa000;
+    --ef-green: #8da101;
+    --ef-aqua: #35a77c;
+    --ef-blue: #3a94c5;
+    --ef-purple: #df69ba;
+    --ef-fg: #5c6a72;
+    --ef-bg0: #fffbef;
+    --ef-bg1: #f8f5e4;
+    --ef-bg-visual: #f0f2d4;
+    --ef-gray1: #939f91;
+    --ef-bg-red: #ffe7de;
+    --ef-bg-yellow: #fef2d5;
+    --ef-bg-green: #f3f5d9;
+    --ef-bg-blue: #ecf5ed;
+    --ef-emphasis: #3f4b52;
+    --ef-link: #29688a;
+    --ef-link-hover: #1f546f;
+    --ef-mix: #000;
+
+    --ef-red-rgb: 248, 85, 82;
+    --ef-orange-rgb: 245, 125, 38;
+    --ef-yellow-rgb: 223, 160, 0;
+    --ef-green-rgb: 141, 161, 1;
+    --ef-aqua-rgb: 53, 167, 124;
+    --ef-blue-rgb: 58, 148, 197;
+    --ef-purple-rgb: 223, 105, 186;
+    --ef-fg-rgb: 92, 106, 114;
+    --ef-bg0-rgb: 255, 251, 239;
+    --ef-bg1-rgb: 248, 245, 228;
+    --ef-bg-visual-rgb: 240, 242, 212;
+    --ef-gray1-rgb: 147, 159, 145;
+    --ef-emphasis-rgb: 63, 75, 82;
+    --ef-link-rgb: 41, 104, 138;
+    --ef-link-hover-rgb: 31, 84, 111;
+
+    --ef-switch-knob-focus: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%233a94c5'/%3e%3c/svg%3e");
+}
+
+[data-bs-theme='dark'] {
+    color-scheme: dark;
+
+    --ef-red: #e67e80;
+    --ef-orange: #e69875;
+    --ef-yellow: #dbbc7f;
+    --ef-green: #a7c080;
+    --ef-aqua: #83c092;
+    --ef-blue: #7fbbb3;
+    --ef-purple: #d699b6;
+    --ef-fg: #d3c6aa;
+    --ef-bg0: #272e33;
+    --ef-bg1: #2e383c;
+    --ef-bg-visual: #493b40;
+    --ef-gray1: #859289;
+    --ef-bg-red: #4c3743;
+    --ef-bg-yellow: #45443c;
+    --ef-bg-green: #3c4841;
+    --ef-bg-blue: #384b55;
+    --ef-emphasis: #e6ddc6;
+    --ef-link: #7fbbb3;
+    --ef-link-hover: #9bccc6;
+    --ef-mix: #fff;
+
+    --ef-red-rgb: 230, 126, 128;
+    --ef-orange-rgb: 230, 152, 117;
+    --ef-yellow-rgb: 219, 188, 127;
+    --ef-green-rgb: 167, 192, 128;
+    --ef-aqua-rgb: 131, 192, 146;
+    --ef-blue-rgb: 127, 187, 179;
+    --ef-purple-rgb: 214, 153, 182;
+    --ef-fg-rgb: 211, 198, 170;
+    --ef-bg0-rgb: 39, 46, 51;
+    --ef-bg1-rgb: 46, 56, 60;
+    --ef-bg-visual-rgb: 73, 59, 64;
+    --ef-gray1-rgb: 133, 146, 137;
+    --ef-emphasis-rgb: 230, 221, 198;
+    --ef-link-rgb: 127, 187, 179;
+    --ef-link-hover-rgb: 155, 204, 198;
+
+    --ef-switch-knob-focus: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%237fbbb3'/%3e%3c/svg%3e");
+}
+
+:root,
+[data-bs-theme='light'],
+[data-bs-theme='dark'] {
+    --ef-ink: #272e33;
+
+    --bs-blue: var(--ef-blue);
+    --bs-purple: var(--ef-purple);
+    --bs-red: var(--ef-red);
+    --bs-orange: var(--ef-orange);
+    --bs-yellow: var(--ef-yellow);
+    --bs-green: var(--ef-green);
+    --bs-teal: var(--ef-aqua);
+    --bs-cyan: var(--ef-aqua);
+    --bs-gray: var(--ef-gray1);
+    --bs-gray-dark: var(--ef-fg);
+
+    --bs-primary: var(--ef-blue);
+    --bs-primary-rgb: var(--ef-blue-rgb);
+    --bs-secondary: var(--ef-gray1);
+    --bs-secondary-rgb: var(--ef-gray1-rgb);
+    --bs-success: var(--ef-green);
+    --bs-success-rgb: var(--ef-green-rgb);
+    --bs-info: var(--ef-aqua);
+    --bs-info-rgb: var(--ef-aqua-rgb);
+    --bs-warning: var(--ef-yellow);
+    --bs-warning-rgb: var(--ef-yellow-rgb);
+    --bs-danger: var(--ef-red);
+    --bs-danger-rgb: var(--ef-red-rgb);
+    --bs-light: var(--ef-bg1);
+    --bs-light-rgb: var(--ef-bg1-rgb);
+    --bs-dark: var(--ef-fg);
+    --bs-dark-rgb: var(--ef-fg-rgb);
+
+    --bs-body-color: var(--ef-fg);
+    --bs-body-color-rgb: var(--ef-fg-rgb);
+    --bs-body-bg: var(--ef-bg0);
+    --bs-body-bg-rgb: var(--ef-bg0-rgb);
+    --bs-emphasis-color: var(--ef-emphasis);
+    --bs-emphasis-color-rgb: var(--ef-emphasis-rgb);
+    --bs-secondary-color: rgba(var(--ef-fg-rgb), 0.72);
+    --bs-secondary-color-rgb: var(--ef-fg-rgb);
+    --bs-secondary-bg: var(--ef-bg-visual);
+    --bs-secondary-bg-rgb: var(--ef-bg-visual-rgb);
+    --bs-tertiary-color: rgba(var(--ef-fg-rgb), 0.55);
+    --bs-tertiary-color-rgb: var(--ef-fg-rgb);
+    --bs-tertiary-bg: var(--ef-bg1);
+    --bs-tertiary-bg-rgb: var(--ef-bg1-rgb);
+
+    --bs-primary-text-emphasis: color-mix(in srgb, var(--ef-blue) 70%, var(--ef-mix));
+    --bs-secondary-text-emphasis: color-mix(in srgb, var(--ef-gray1) 70%, var(--ef-mix));
+    --bs-success-text-emphasis: color-mix(in srgb, var(--ef-green) 70%, var(--ef-mix));
+    --bs-info-text-emphasis: color-mix(in srgb, var(--ef-aqua) 70%, var(--ef-mix));
+    --bs-warning-text-emphasis: color-mix(in srgb, var(--ef-yellow) 70%, var(--ef-mix));
+    --bs-danger-text-emphasis: color-mix(in srgb, var(--ef-red) 70%, var(--ef-mix));
+
+    --bs-primary-bg-subtle: var(--ef-bg-blue);
+    --bs-primary-border-subtle: color-mix(in srgb, var(--ef-blue) 45%, var(--ef-bg-blue));
+    --bs-secondary-bg-subtle: color-mix(in srgb, var(--ef-gray1) 15%, var(--ef-bg0));
+    --bs-secondary-border-subtle: color-mix(in srgb, var(--ef-gray1) 45%, var(--ef-bg0));
+    --bs-success-bg-subtle: var(--ef-bg-green);
+    --bs-success-border-subtle: color-mix(in srgb, var(--ef-green) 45%, var(--ef-bg-green));
+    --bs-info-bg-subtle: color-mix(in srgb, var(--ef-aqua) 18%, var(--ef-bg0));
+    --bs-info-border-subtle: color-mix(in srgb, var(--ef-aqua) 45%, var(--ef-bg0));
+    --bs-warning-bg-subtle: var(--ef-bg-yellow);
+    --bs-warning-border-subtle: color-mix(in srgb, var(--ef-yellow) 45%, var(--ef-bg-yellow));
+    --bs-danger-bg-subtle: var(--ef-bg-red);
+    --bs-danger-border-subtle: color-mix(in srgb, var(--ef-red) 45%, var(--ef-bg-red));
+
+    --bs-light-text-emphasis: var(--ef-fg);
+    --bs-light-bg-subtle: var(--ef-bg1);
+    --bs-light-border-subtle: color-mix(in srgb, var(--ef-fg) 15%, var(--ef-bg1));
+    --bs-dark-text-emphasis: var(--ef-fg);
+    --bs-dark-bg-subtle: color-mix(in srgb, var(--ef-fg) 15%, var(--ef-bg0));
+    --bs-dark-border-subtle: color-mix(in srgb, var(--ef-fg) 45%, var(--ef-bg0));
+
+    --bs-link-color: var(--ef-link);
+    --bs-link-color-rgb: var(--ef-link-rgb);
+    --bs-link-hover-color: var(--ef-link-hover);
+    --bs-link-hover-color-rgb: var(--ef-link-hover-rgb);
+    --bs-code-color: var(--ef-purple);
+    --bs-highlight-color: var(--ef-fg);
+    --bs-highlight-bg: var(--ef-bg-yellow);
+    --bs-border-color: color-mix(in srgb, var(--ef-fg) 22%, var(--ef-bg0));
+    --bs-border-color-translucent: rgba(var(--ef-fg-rgb), 0.18);
+
+    --bs-form-valid-color: var(--ef-green);
+    --bs-form-valid-border-color: var(--ef-green);
+    --bs-form-invalid-color: var(--ef-red);
+    --bs-form-invalid-border-color: var(--ef-red);
+    --bs-focus-ring-color: rgba(var(--ef-blue-rgb), 0.25);
+}
+
+/* Forms */
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.form-check-input:checked,
+.form-check-input[type='checkbox']:indeterminate {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.form-check-input:checked[type='checkbox'] {
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23272e33' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+.form-check-input:checked[type='radio'] {
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23272e33'/%3e%3c/svg%3e");
+}
+
+.form-check-input[type='checkbox']:indeterminate {
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23272e33' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+}
+
+.form-switch .form-check-input:focus {
+    --bs-form-switch-bg: var(--ef-switch-knob-focus);
+}
+
+.form-switch .form-check-input:checked {
+    --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23272e33'/%3e%3c/svg%3e");
+}
+
+.form-range::-webkit-slider-thumb,
+.form-range::-moz-range-thumb {
+    background-color: var(--bs-primary);
+}
+
+.form-range::-webkit-slider-thumb:active,
+.form-range::-moz-range-thumb:active {
+    background-color: color-mix(in srgb, var(--bs-primary) 70%, var(--bs-body-bg));
+}
+
+.form-range:focus::-webkit-slider-thumb,
+.form-range:focus::-moz-range-thumb {
+    box-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.nav-link:focus-visible,
+.btn-close:focus {
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* Buttons */
+
+.btn {
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+.btn-primary,
+.btn-outline-primary {
+    --ef-accent: var(--ef-blue);
+    --ef-accent-rgb: var(--ef-blue-rgb);
+    --ef-accent-text: var(--bs-primary-text-emphasis);
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+    --ef-accent: var(--ef-gray1);
+    --ef-accent-rgb: var(--ef-gray1-rgb);
+    --ef-accent-text: var(--bs-secondary-text-emphasis);
+}
+
+.btn-success,
+.btn-outline-success {
+    --ef-accent: var(--ef-green);
+    --ef-accent-rgb: var(--ef-green-rgb);
+    --ef-accent-text: var(--bs-success-text-emphasis);
+}
+
+.btn-info,
+.btn-outline-info {
+    --ef-accent: var(--ef-aqua);
+    --ef-accent-rgb: var(--ef-aqua-rgb);
+    --ef-accent-text: var(--bs-info-text-emphasis);
+}
+
+.btn-warning,
+.btn-outline-warning {
+    --ef-accent: var(--ef-yellow);
+    --ef-accent-rgb: var(--ef-yellow-rgb);
+    --ef-accent-text: var(--bs-warning-text-emphasis);
+}
+
+.btn-danger,
+.btn-outline-danger {
+    --ef-accent: var(--ef-red);
+    --ef-accent-rgb: var(--ef-red-rgb);
+    --ef-accent-text: var(--bs-danger-text-emphasis);
+}
+
+.btn-outline-light {
+    --ef-accent: #f8f5e4;
+    --ef-accent-rgb: 248, 245, 228;
+    --ef-accent-text: #f8f5e4;
+}
+
+.btn-outline-dark {
+    --ef-accent: #272e33;
+    --ef-accent-rgb: 39, 46, 51;
+    --ef-accent-text: #272e33;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-success,
+.btn-info,
+.btn-warning,
+.btn-danger {
+    --bs-btn-color: var(--ef-ink);
+    --bs-btn-bg: var(--ef-accent);
+    --bs-btn-border-color: var(--ef-accent);
+    --bs-btn-hover-color: var(--ef-ink);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--ef-accent) 85%, var(--ef-bg0));
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--ef-accent) 85%, var(--ef-bg0));
+    --bs-btn-focus-shadow-rgb: var(--ef-accent-rgb);
+    --bs-btn-active-color: var(--ef-ink);
+    --bs-btn-active-bg: color-mix(in srgb, var(--ef-accent) 70%, var(--ef-bg0));
+    --bs-btn-active-border-color: color-mix(in srgb, var(--ef-accent) 70%, var(--ef-bg0));
+    --bs-btn-disabled-color: var(--ef-ink);
+    --bs-btn-disabled-bg: var(--ef-accent);
+    --bs-btn-disabled-border-color: var(--ef-accent);
+}
+
+.btn-light {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-bg: var(--bs-light);
+    --bs-btn-border-color: var(--bs-light);
+    --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--bs-light) 85%, var(--ef-bg0));
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--bs-light) 85%, var(--ef-bg0));
+    --bs-btn-focus-shadow-rgb: var(--ef-bg1-rgb);
+    --bs-btn-active-color: var(--bs-body-color);
+    --bs-btn-active-bg: color-mix(in srgb, var(--bs-light) 70%, var(--ef-bg0));
+    --bs-btn-active-border-color: color-mix(in srgb, var(--bs-light) 70%, var(--ef-bg0));
+    --bs-btn-disabled-color: var(--bs-body-color);
+    --bs-btn-disabled-bg: var(--bs-light);
+    --bs-btn-disabled-border-color: var(--bs-light);
+}
+
+.btn-dark {
+    --bs-btn-color: var(--bs-body-bg);
+    --bs-btn-bg: var(--bs-dark);
+    --bs-btn-border-color: var(--bs-dark);
+    --bs-btn-hover-color: var(--bs-body-bg);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--bs-dark) 85%, var(--ef-mix));
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--bs-dark) 85%, var(--ef-mix));
+    --bs-btn-focus-shadow-rgb: var(--bs-dark-rgb);
+    --bs-btn-active-color: var(--bs-body-bg);
+    --bs-btn-active-bg: color-mix(in srgb, var(--bs-dark) 70%, var(--ef-mix));
+    --bs-btn-active-border-color: color-mix(in srgb, var(--bs-dark) 70%, var(--ef-mix));
+    --bs-btn-disabled-color: var(--bs-body-bg);
+    --bs-btn-disabled-bg: var(--bs-dark);
+    --bs-btn-disabled-border-color: var(--bs-dark);
+}
+
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-info,
+.btn-outline-warning,
+.btn-outline-danger,
+.btn-outline-light,
+.btn-outline-dark {
+    --bs-btn-color: var(--ef-accent-text);
+    --bs-btn-border-color: var(--ef-accent);
+    --bs-btn-hover-color: var(--ef-ink);
+    --bs-btn-hover-bg: var(--ef-accent);
+    --bs-btn-hover-border-color: var(--ef-accent);
+    --bs-btn-focus-shadow-rgb: var(--ef-accent-rgb);
+    --bs-btn-active-color: var(--ef-ink);
+    --bs-btn-active-bg: color-mix(in srgb, var(--ef-accent) 85%, var(--ef-bg0));
+    --bs-btn-active-border-color: color-mix(in srgb, var(--ef-accent) 85%, var(--ef-bg0));
+    --bs-btn-disabled-color: var(--ef-accent);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--ef-accent);
+}
+
+.btn-outline-dark {
+    --bs-btn-hover-color: #fffbef;
+    --bs-btn-active-color: #fffbef;
+}
+
+.btn-link {
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+    --bs-btn-disabled-color: var(--bs-secondary-color);
+}
+
+/* Component defaults that hardcode Bootstrap's default hues. */
+
+.nav-pills {
+    --bs-nav-pills-link-active-color: var(--ef-ink);
+    --bs-nav-pills-link-active-bg: var(--bs-primary);
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-color: var(--ef-ink);
+    --bs-dropdown-link-active-bg: var(--bs-primary);
+    --bs-dropdown-header-color: var(--bs-secondary-color);
+}
+
+.pagination {
+    --bs-pagination-active-color: var(--ef-ink);
+    --bs-pagination-active-bg: var(--bs-primary);
+    --bs-pagination-active-border-color: var(--bs-primary);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.progress {
+    --bs-progress-bar-color: var(--ef-ink);
+    --bs-progress-bar-bg: var(--bs-primary);
+}
+
+.list-group {
+    --bs-list-group-active-color: var(--ef-ink);
+    --bs-list-group-active-bg: var(--bs-primary);
+    --bs-list-group-active-border-color: var(--bs-primary);
+}
+
+.badge {
+    --bs-badge-color: var(--ef-ink);
+}
+
+.text-bg-primary,
+.text-bg-secondary,
+.text-bg-success,
+.text-bg-info,
+.text-bg-warning,
+.text-bg-danger {
+    color: var(--ef-ink) !important;
+}
+
+.text-bg-light {
+    color: var(--bs-body-color) !important;
+}
+
+.text-bg-dark {
+    color: var(--bs-body-bg) !important;
+}
+
+.accordion {
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* Contextual table variants */
+
+.table-primary {
+    --ef-table-bg: var(--bs-primary-bg-subtle);
+    --ef-table-text: var(--bs-primary-text-emphasis);
+    --ef-table-border: var(--bs-primary-border-subtle);
+}
+
+.table-secondary {
+    --ef-table-bg: var(--bs-secondary-bg-subtle);
+    --ef-table-text: var(--bs-secondary-text-emphasis);
+    --ef-table-border: var(--bs-secondary-border-subtle);
+}
+
+.table-success {
+    --ef-table-bg: var(--bs-success-bg-subtle);
+    --ef-table-text: var(--bs-success-text-emphasis);
+    --ef-table-border: var(--bs-success-border-subtle);
+}
+
+.table-info {
+    --ef-table-bg: var(--bs-info-bg-subtle);
+    --ef-table-text: var(--bs-info-text-emphasis);
+    --ef-table-border: var(--bs-info-border-subtle);
+}
+
+.table-warning {
+    --ef-table-bg: var(--bs-warning-bg-subtle);
+    --ef-table-text: var(--bs-warning-text-emphasis);
+    --ef-table-border: var(--bs-warning-border-subtle);
+}
+
+.table-danger {
+    --ef-table-bg: var(--bs-danger-bg-subtle);
+    --ef-table-text: var(--bs-danger-text-emphasis);
+    --ef-table-border: var(--bs-danger-border-subtle);
+}
+
+.table-primary,
+.table-secondary,
+.table-success,
+.table-info,
+.table-warning,
+.table-danger {
+    --bs-table-color: var(--ef-table-text);
+    --bs-table-bg: var(--ef-table-bg);
+    --bs-table-border-color: var(--ef-table-border);
+    --bs-table-striped-color: var(--ef-table-text);
+    --bs-table-striped-bg: color-mix(in srgb, var(--ef-table-bg) 88%, var(--ef-table-text));
+    --bs-table-active-color: var(--ef-table-text);
+    --bs-table-active-bg: color-mix(in srgb, var(--ef-table-bg) 78%, var(--ef-table-text));
+    --bs-table-hover-color: var(--ef-table-text);
+    --bs-table-hover-bg: color-mix(in srgb, var(--ef-table-bg) 83%, var(--ef-table-text));
+}

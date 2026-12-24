@@ -1,6 +1,7 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 @import 'quill/dist/quill.snow.css';
+@import './everforest.css';
 
 @font-face {
     font-family: 'Liberation Sans';
