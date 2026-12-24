@@ -78,7 +78,7 @@ document.addEventListener('alpine:init', () => {
                 applyThemeColors(chart.data.datasets, this.$el._chartSourceColors);
                 chart.update();
             });
-            this.$el._chartThemeObserver.observe(document.body, {
+            this.$el._chartThemeObserver.observe(document.documentElement, {
                 attributes: true,
                 attributeFilter: ['data-bs-theme'],
             });
