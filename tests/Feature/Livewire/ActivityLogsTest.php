@@ -207,3 +207,46 @@ test('the selected pagination count persists across pages', function () {
     expect(activityLogsPaginator($component)->perPage())->toBe(50)
         ->and(activityLogsPaginator($component))->toHaveCount(10);
 });
+
+test('the created column toggles the activity logs order', function () {
+    $admin = createActivityLogsAdmin();
+    Activity::query()->delete();
+
+    $now = now();
+
+    $this->travelTo($now->copy()->subDays(2)->setTime(10, 0));
+    activity()->log('Oldest log');
+    $this->travelTo($now->copy()->subDay()->setTime(10, 0));
+    activity()->log('Middle log');
+    $this->travelTo($now->copy()->setTime(10, 0));
+    activity()->log('Newest log');
+    $this->travelBack();
+
+    $component = Livewire::actingAs($admin)->test(ActivityLogs::class);
+
+    $descriptions = fn () => activityLogsPaginator($component)->getCollection()->pluck('description')->all();
+
+    expect($component->get('createdSortDirection'))->toBe('desc')
+        ->and($descriptions())->toBe(['Newest log', 'Middle log', 'Oldest log']);
+
+    $component->call('sortByCreated')->assertSet('createdSortDirection', 'asc');
+
+    expect($descriptions())->toBe(['Oldest log', 'Middle log', 'Newest log']);
+
+    $component->call('sortByCreated')->assertSet('createdSortDirection', 'desc');
+
+    expect($descriptions())->toBe(['Newest log', 'Middle log', 'Oldest log']);
+});
+
+test('sorting the activity logs resets pagination to the first page', function () {
+    $admin = createActivityLogsAdmin();
+    createLogEntries(25);
+
+    $component = Livewire::actingAs($admin)->test(ActivityLogs::class);
+
+    $component->call('gotoPage', 2)
+        ->call('sortByCreated');
+
+    expect(activityLogsPaginator($component)->currentPage())->toBe(1)
+        ->and($component->get('createdSortDirection'))->toBe('asc');
+});
