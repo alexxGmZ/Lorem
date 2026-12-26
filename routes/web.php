@@ -23,8 +23,12 @@ Route::post('/logout', function () {
     return redirect()->route('login');
 })->middleware('auth')->name('logout');
 
-Route::get('/client/profile', ProfileView::class)->middleware(['auth', 'role:Client'])->name('client.profile');
-Route::get('/client/posts', ClientPosts::class)->middleware(['auth', 'role:Client'])->name('client.posts');
+Route::get('/client/profile', ProfileView::class)
+    ->middleware(['auth', 'role:Client'])
+    ->name('client.profile');
+Route::get('/client/posts', ClientPosts::class)
+    ->middleware(['auth', 'role:Client'])
+    ->name('client.posts');
 
 Route::get('/admin/dashboard', Dashboard::class)
     ->middleware(['auth', 'role:Admin|Staff'])
@@ -35,7 +39,6 @@ Route::get('/admin/posts', Posts::class)
 Route::get('/admin/client-accounts', ClientAccounts::class)
     ->middleware(['auth', 'role:Admin|Staff'])
     ->name('admin.client-accounts');
-
 Route::get('/admin/staff-accounts', StaffAccounts::class)
     ->middleware(['auth', 'role:Admin'])
     ->name('admin.staff-accounts');
