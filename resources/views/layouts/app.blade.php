@@ -2,9 +2,13 @@
 
 @section('body')
     @auth
+        @php
+            $adminSidebar = in_array(auth()->user()?->userRole?->role, ['Admin', 'Staff'], true);
+        @endphp
+
         @include('layouts.partials.sidebar-shell', [
-            'sidebarNav'   => 'layouts.partials.client-nav',
-            'sidebarLabel' => 'Client navigation',
+            'sidebarNav'   => $adminSidebar ? 'layouts.partials.admin-nav' : 'layouts.partials.client-nav',
+            'sidebarLabel' => $adminSidebar ? 'Admin navigation' : 'Client navigation',
             'showFooter'   => true,
         ])
     @else
