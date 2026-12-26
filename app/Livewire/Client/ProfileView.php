@@ -7,13 +7,6 @@ use Livewire\Component;
 
 class ProfileView extends Component
 {
-    public function mount(): void
-    {
-        if (Auth::user()?->userRole?->role !== 'Client') {
-            abort(403);
-        }
-    }
-
     public function render()
     {
         $posts = Auth::user()->posts()->latest()->paginate(10);
