@@ -8,6 +8,7 @@ use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\Posts;
 use App\Livewire\Admin\StaffAccounts;
 use App\Livewire\Auth\Login;
+use App\Livewire\Client\Posts as ClientPosts;
 use App\Livewire\Client\ProfileView;
 use App\Livewire\Home;
 
@@ -23,6 +24,7 @@ Route::post('/logout', function () {
 })->middleware('auth')->name('logout');
 
 Route::get('/client/profile', ProfileView::class)->middleware('auth')->name('client.profile');
+Route::get('/client/posts', ClientPosts::class)->middleware('auth')->name('client.posts');
 
 Route::get('/admin/dashboard', Dashboard::class)
     ->middleware(['auth', 'role:Admin|Staff'])
