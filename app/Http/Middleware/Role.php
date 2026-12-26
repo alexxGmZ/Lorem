@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class AdminStaff
+class Role
 {
     /**
      * Restrict the request to the roles passed as a pipe-separated string.
