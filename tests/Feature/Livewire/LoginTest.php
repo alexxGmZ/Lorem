@@ -42,7 +42,7 @@ test('admin and staff can log in with valid credentials', function (string $role
     $this->assertAuthenticatedAs($user);
 })->with(['Admin', 'Staff']);
 
-test('client is redirected to client profile after login', function () {
+test('client is redirected to home after login', function () {
     $roles = createRoles();
     $user = User::factory()->create([
         'password' => 'password',
@@ -53,7 +53,7 @@ test('client is redirected to client profile after login', function () {
         ->set('email', $user->email)
         ->set('password', 'password')
         ->call('login')
-        ->assertRedirect(route('client.profile'));
+        ->assertRedirect(route('home'));
 
     $this->assertAuthenticatedAs($user);
 });
