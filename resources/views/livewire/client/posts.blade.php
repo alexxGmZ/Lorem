@@ -1,8 +1,8 @@
 <div>
-    <h1 class="fw-bold">My Posts</h1>
+    <h1 class="fw-bold mb-4">My Posts</h1>
 
     <div class="row g-5">
-        <div class="col-12 col-lg-9 order-2 order-lg-1">
+        <div class="col-12">
             <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3 g-3">
                 @forelse ($posts as $post)
                     <div class="col">
