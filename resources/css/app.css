@@ -246,3 +246,9 @@ body .fl-flasher.fl-error .fl-title {
         column-count: 3;
     }
 }
+
+@media (min-width: 2560px) {
+    .post-masonry {
+        column-count: 4;
+    }
+}
