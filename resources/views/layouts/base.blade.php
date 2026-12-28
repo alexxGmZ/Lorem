@@ -9,12 +9,19 @@
     <title>{{ $title ?? config('app.name') }}</title>
 
     <script>
-        try {
-            document.documentElement.dataset.bsTheme =
-                JSON.parse(localStorage.getItem('dark') ?? 'false') ? 'dark' : 'light';
-        } catch (error) {
-            document.documentElement.dataset.bsTheme = 'light';
-        }
+        (() => {
+            const applyTheme = () => {
+                try {
+                    document.documentElement.dataset.bsTheme =
+                        JSON.parse(localStorage.getItem('dark') ?? 'false') ? 'dark' : 'light';
+                } catch (error) {
+                    document.documentElement.dataset.bsTheme = 'light';
+                }
+            };
+
+            applyTheme();
+            document.addEventListener('livewire:navigated', applyTheme);
+        })();
     </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
