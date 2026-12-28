@@ -9,12 +9,16 @@
                                 @if ($post->poster->profile_pic)
                                     <img src="{{ asset('storage/' . $post->poster->profile_pic) }}" alt=""
                                         width="38" height="38"
-                                        class="rounded-circle object-fit-cover flex-shrink-0"/>
+                                        class="rounded-circle object-fit-cover flex-shrink-0" />
                                 @else
                                     <i class="bi bi-person-circle flex-shrink-0" aria-hidden="true"
                                         style="font-size: 38px; line-height: 1;"></i>
                                 @endif
-                                <span class=""> {{ $post->poster->name }} </span>
+                                <span class="fw-bold"> {{ $post->poster->name }} </span>
+                                <span title="{{ $post->created_at->format('M d, Y H:i') }}" class="text-secondary">
+                                    <i class="bi bi-clock"></i>
+                                    {{ $post->created_at->diffForHumans() }}
+                                </span>
                             </div>
 
                             <p class="mt-2 mb-0" style="white-space: pre-line;">
@@ -24,7 +28,7 @@
                         </div>
                         @if ($post->image)
                             <img src="{{ asset('storage/' . $post->image) }}" alt=""
-                                class="d-block w-100 border"/>
+                                class="d-block w-100 border" />
                         @endif
                         <div class="card-footer d-flex align-items-center justify-content-between">
                             <div class="d-flex gap-3">
