@@ -21,6 +21,10 @@
                         <div class="post-masonry-item">
                             <div class="card overflow-hidden border border-0 shadow rounded rounded-4">
                                 <div class="card-body">
+                                    <span title="{{ $post->created_at->format('M d, Y H:i') }}" class="text-secondary">
+                                        <i class="bi bi-clock"></i>
+                                        {{ $post->created_at->format('M d, Y H:i') }}
+                                    </span>
                                     <p>
                                         {!! $post->caption !!}
                                     </p>
