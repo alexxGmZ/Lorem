@@ -44,8 +44,8 @@ class Login extends Component
      * Rate-limits login attempts per email + IP (5 attempts, 10-minute lockout).
      * Blocked accounts cannot authenticate and receive the generic
      * credentials error.
-     * Clients are redirected to the client profile, Admin/Staff to the
-     * admin dashboard, everyone else to home.
+     * Admin/Staff are redirected to the admin dashboard, everyone else
+     * (including Clients) to home.
      * Regenerates the session to prevent fixation.
      *
      * @throws ValidationException
@@ -84,12 +84,6 @@ class Login extends Component
 
         $user = Auth::user();
         $role = $user->userRole?->role;
-
-        if ($role === 'Client') {
-            $this->redirect(route('client.profile'), navigate: true);
-
-            return;
-        }
 
         if (in_array($role, ['Admin', 'Staff'], true)) {
             $this->redirect(route('admin.dashboard'), navigate: true);
