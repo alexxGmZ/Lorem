@@ -102,7 +102,7 @@
                             <div wire:ignore class="flex-shrink-0">
                                 <img x-show="preview || currentAvatar" x-bind:src="preview || currentAvatar"
                                     width="96" height="96" alt="Profile picture"
-                                    class="rounded-circle border object-fit-cover">
+                                    class="rounded-circle border object-fit-cover"/>
                                 <div x-show="!preview && !currentAvatar"
                                     class="rounded-circle border bg-body-secondary"
                                     style="width: 96px; height: 96px;">
@@ -129,7 +129,7 @@
                             <div class="staff-avatar-crop position-relative mx-auto mb-2"
                                 style="width: 256px; height: 256px;">
                                 <img x-ref="cropImage" x-bind:src="imageSrc" alt="Profile picture crop preview"
-                                    class="d-block">
+                                    class="d-block"/>
                                 <div class="staff-avatar-crop-mask" aria-hidden="true"></div>
                             </div>
                             <label for="staffProfilePicZoom" class="visually-hidden">Zoom</label>

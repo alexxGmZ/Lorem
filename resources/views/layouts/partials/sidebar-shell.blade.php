@@ -22,7 +22,7 @@
                                 @if (auth()->user()->profile_pic)
                                     <img src="{{ asset('storage/' . auth()->user()->profile_pic) }}" alt=""
                                         width="38" height="38"
-                                        class="rounded-circle object-fit-cover flex-shrink-0">
+                                        class="rounded-circle object-fit-cover flex-shrink-0"/>
                                 @else
                                     <i class="bi bi-person-circle flex-shrink-0" aria-hidden="true"
                                         style="font-size: 38px; line-height: 1;"></i>

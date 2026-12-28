@@ -269,10 +269,10 @@
                             $adminPostImage &&
                                 in_array(strtolower($adminPostImage->getClientOriginalExtension()), ['jpg', 'jpeg', 'png', 'webp']))
                             <img src="{{ $adminPostImage->temporaryUrl() }}" alt="Post image preview"
-                                class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;">
+                                class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;"/>
                         @elseif ($editingPostImagePath)
                             <img src="{{ asset('storage/' . $editingPostImagePath) }}" alt="Current post image"
-                                class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;">
+                                class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;"/>
                         @endif
                     </div>
                 </div>
