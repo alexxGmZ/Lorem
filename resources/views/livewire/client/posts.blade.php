@@ -29,6 +29,12 @@
                                         {!! $post->caption !!}
                                     </p>
                                 </div>
+
+                                @if ($post->image)
+                                    <img src="{{ asset('storage/' . $post->image) }}" alt=""
+                                        class="d-block w-100 border" />
+                                @endif
+
                                 <div class="card-footer d-flex align-items-center justify-content-between">
                                     <div class="d-flex gap-3">
                                         <span class="text-primary"> 0
