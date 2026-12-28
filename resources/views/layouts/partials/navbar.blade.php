@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary" aria-label="Main">
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top" aria-label="Main">
     <div class="container">
         <a class="navbar-brand fw-semibold" href="{{ route('home') }}">Lorem</a>
 
