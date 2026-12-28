@@ -9,7 +9,7 @@
         @include('layouts.partials.sidebar-shell', [
             'sidebarNav'   => $adminSidebar ? 'layouts.partials.admin-nav' : 'layouts.partials.client-nav',
             'sidebarLabel' => $adminSidebar ? 'Admin navigation' : 'Client navigation',
-            'showFooter'   => true,
+            'showFooter'   => false,
         ])
     @else
         @unless (request()->routeIs('login'))
