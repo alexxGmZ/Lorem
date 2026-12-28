@@ -224,3 +224,25 @@ body .fl-flasher.fl-error .fl-title {
 .post-caption-clamp li + li::before {
     content: ' · ';
 }
+
+.post-masonry {
+    column-count: 1;
+    column-gap: 1rem;
+}
+
+.post-masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 992px) {
+    .post-masonry {
+        column-count: 2;
+    }
+}
+
+@media (min-width: 1200px) {
+    .post-masonry {
+        column-count: 3;
+    }
+}
