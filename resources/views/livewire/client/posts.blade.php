@@ -1,5 +1,10 @@
 <div>
-    <h1 class="fw-bold mb-4">My Posts</h1>
+    <h1 class="fw-bold mb-3">My Posts</h1>
+
+    <button type="button" class="btn btn-outline-success btn-sm rounded rounded-pill mb-4">
+        <i class="bi bi-plus-lg"></i>
+        Create Post
+    </button>
 
     <div class="row g-5">
         <div class="col-12">
