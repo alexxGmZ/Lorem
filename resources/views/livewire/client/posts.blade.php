@@ -150,7 +150,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" wire:click="" wire:loading.attr="disabled" wire:target="createPost"
+                    <button type="button" wire:click="{{ $editingPostId ? 'updatePost' : 'createPost' }}"
+                        wire:loading.attr="disabled" wire:target="{{ $editingPostId ? 'updatePost' : 'createPost' }}"
                         class="btn btn-primary">{{ $editingPostId ? 'Save' : 'Post' }}</button>
                 </div>
             </div>
