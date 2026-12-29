@@ -210,3 +210,99 @@ test('client captions with no visible text are rejected when updating', function
 
     expect($post->fresh()->caption)->toBe('Original caption');
 });
+
+test('a client can create a post with a required caption', function () {
+    $client = createClientPostsUser('Client');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->set('postCaption', '  Sunset over the hills  ')
+        ->call('createPost')
+        ->assertHasNoErrors()
+        ->assertSet('postCaption', '')
+        ->assertSet('postImage', null)
+        ->assertDispatched('post-saved');
+
+    $post = Post::firstOrFail();
+
+    expect($post->poster_id)->toBe($client->id)
+        ->and($post->caption)->toBe('Sunset over the hills')
+        ->and($post->image)->toBeNull();
+});
+
+test('creating a client post requires a caption', function () {
+    $client = createClientPostsUser('Client');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->set('postCaption', '   ')
+        ->call('createPost')
+        ->assertHasErrors(['postCaption' => 'required']);
+
+    expect(Post::count())->toBe(0);
+});
+
+test('client post images must be jpeg, png or webp and at most 2 MB', function () {
+    $client = createClientPostsUser('Client');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->set('postCaption', 'Post with image')
+        ->set('postImage', UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'))
+        ->call('createPost')
+        ->assertHasErrors('postImage');
+
+    $component->set('postImage', UploadedFile::fake()->image('large.jpg')->size(2049))
+        ->call('createPost')
+        ->assertHasErrors(['postImage' => 'max']);
+
+    expect(Post::count())->toBe(0);
+});
+
+test('an uploaded client post image is stored unchanged', function () {
+    Storage::fake('public');
+
+    $client = createClientPostsUser('Client');
+    $image = UploadedFile::fake()->image('photo.png', 40, 30);
+    $bytes = file_get_contents($image->getRealPath());
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->set('postCaption', 'Post with image')
+        ->set('postImage', $image)
+        ->call('createPost')
+        ->assertHasNoErrors();
+
+    $post = Post::firstOrFail();
+
+    expect($post->image)->toStartWith("posts/{$post->id}/")->toEndWith('.png');
+    Storage::disk('public')->assertExists($post->image);
+    expect(Storage::disk('public')->get($post->image))->toBe($bytes);
+});
+
+test('client post captions are sanitized when created', function () {
+    $client = createClientPostsUser('Client');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->set('postCaption', '<p>Hello <strong>world</strong></p><script>alert(1)</script>')
+        ->call('createPost')
+        ->assertHasNoErrors();
+
+    $caption = Post::firstOrFail()->caption;
+
+    expect($caption)->toBe('<p>Hello <strong>world</strong></p>')
+        ->and($caption)->not->toContain('<script');
+});
+
+test('client captions with no visible text are rejected when creating', function () {
+    $client = createClientPostsUser('Client');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->set('postCaption', '<p><br></p>')
+        ->call('createPost')
+        ->assertHasErrors('postCaption');
+
+    expect(Post::count())->toBe(0);
+});
