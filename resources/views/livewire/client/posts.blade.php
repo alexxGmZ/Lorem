@@ -135,7 +135,7 @@
                         <input id="postImage" name="postImage" wire:model="postImage" type="file"
                             x-on:post-form-reset.window="$el.value = ''" accept="image/jpeg,image/png,image/webp"
                             class="form-control border border-2 @error('postImage') is-invalid @enderror"
-                            @error('postImage') aria-invalid="true" aria-describedby="adminPostImage-error" @enderror>
+                            @error('postImage') aria-invalid="true" aria-describedby="postImage-error" @enderror>
                         @error('postImage')
                             <div class="invalid-feedback d-block" id="postImage-error">{{ $message }}</div>
                         @enderror
