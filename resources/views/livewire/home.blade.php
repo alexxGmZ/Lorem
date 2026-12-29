@@ -15,12 +15,14 @@
                                         style="font-size: 38px; line-height: 1;"></i>
                                 @endif
                                 <span class="fw-bold"> {{ $post->poster->name }} </span>
-                                <span title="Posted {{ $post->created_at->format('M d, Y H:i') }}" class="text-secondary">
+                                <span title="Posted {{ $post->created_at->format('M d, Y H:i') }}"
+                                    class="text-secondary">
                                     <i class="bi bi-clock"></i>
                                     {{ $post->created_at->diffForHumans() }}
                                 </span>
                                 @if ($post->created_at != $post->updated_at)
-                                    <span title="Edited {{ $post->updated_at->format('M d, Y H:i') }}" class="text-secondary">
+                                    <span title="Edited {{ $post->updated_at->format('M d, Y H:i') }}"
+                                        class="text-secondary">
                                         <i class="bi bi-pencil"></i>
                                         {{ $post->updated_at->diffForHumans() }}
                                     </span>
