@@ -22,18 +22,29 @@
                         <div class="post-masonry-item">
                             <div class="card overflow-hidden border border-0 shadow rounded rounded-4">
                                 <div class="card-body">
-                                    <span title="{{ $post->created_at->format('M d, Y H:i') }}" class="text-secondary">
-                                        <i class="bi bi-clock"></i>
-                                        {{ $post->created_at->format('M d, Y H:i') }}
-                                    </span>
-                                    @if ($post->created_at != $post->updated_at)
-                                        <br />
-                                        <span title="{{ $post->updated_at->format('M d, Y H:i') }}"
-                                            class="text-secondary">
-                                            <i class="bi bi-pencil"></i>
-                                            {{ $post->updated_at->format('M d, Y H:i') }}
-                                        </span>
-                                    @endif
+                                    <div class="d-flex align-items-start justify-content-between gap-2">
+                                        <div>
+                                            <span title="{{ $post->created_at->format('M d, Y H:i') }}"
+                                                class="text-secondary">
+                                                <i class="bi bi-clock"></i>
+                                                {{ $post->created_at->format('M d, Y H:i') }}
+                                            </span>
+                                            @if ($post->created_at != $post->updated_at)
+                                                <br />
+                                                <span title="{{ $post->updated_at->format('M d, Y H:i') }}"
+                                                    class="text-secondary">
+                                                    <i class="bi bi-pencil"></i>
+                                                    {{ $post->updated_at->format('M d, Y H:i') }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <button type="button" wire:click="loadEditPost({{ $post->id }})"
+                                            title="Edit post"
+                                            class="btn btn-sm btn-outline-secondary rounded-pill flex-shrink-0">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+
                                     <p>
                                         {!! $post->caption !!}
                                     </p>
@@ -71,10 +82,8 @@
                                             </button>
                                             <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                                                 <li>
-                                                    <button type="button"
-                                                        wire:click="loadEditPost({{ $post->id }})" title="Edit post"
-                                                        class="btn btn-sm dropdown-item">
-                                                        <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Edit
+                                                    <button type="button" class="btn btn-sm dropdown-item">
+                                                        <i class="bi bi-graph-up me-2" aria-hidden="true"></i>Analytics
                                                     </button>
                                                 </li>
                                                 <li>
