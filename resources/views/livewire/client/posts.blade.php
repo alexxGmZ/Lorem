@@ -26,6 +26,14 @@
                                         <i class="bi bi-clock"></i>
                                         {{ $post->created_at->format('M d, Y H:i') }}
                                     </span>
+                                    @if ($post->created_at != $post->updated_at)
+                                        <br />
+                                        <span title="{{ $post->updated_at->format('M d, Y H:i') }}"
+                                            class="text-secondary">
+                                            <i class="bi bi-pencil"></i>
+                                            {{ $post->updated_at->format('M d, Y H:i') }}
+                                        </span>
+                                    @endif
                                     <p>
                                         {!! $post->caption !!}
                                     </p>
