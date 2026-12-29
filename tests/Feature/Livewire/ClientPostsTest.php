@@ -1,0 +1,212 @@
+<?php
+
+use App\Livewire\Client\Posts;
+use App\Models\Post;
+use App\Models\User;
+use App\Models\UserRole;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
+
+/**
+ * Create the three roles and return them keyed by name.
+ *
+ * @return array{Admin: UserRole, Staff: UserRole, Client: UserRole}
+ */
+function createClientPostsRoles(): array
+{
+    return [
+        'Admin'  => UserRole::create(['role' => 'Admin']),
+        'Staff'  => UserRole::create(['role' => 'Staff']),
+        'Client' => UserRole::create(['role' => 'Client']),
+    ];
+}
+
+/**
+ * Create a user with the given role.
+ */
+function createClientPostsUser(string $role): User
+{
+    $roles = createClientPostsRoles();
+
+    return User::factory()->create(['role_id' => $roles[$role]->id]);
+}
+
+/**
+ * Create a post attributed to the given user.
+ */
+function createClientPostsPost(User $poster, string $caption): Post
+{
+    return Post::create([
+        'poster_id' => $poster->id,
+        'caption'   => $caption,
+    ]);
+}
+
+test('a client post can be loaded into the edit modal', function () {
+    $client = createClientPostsUser('Client');
+    $post = createClientPostsPost($client, 'Original caption');
+    $post->update(['image' => "posts/{$post->id}/old.png"]);
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->assertHasNoErrors()
+        ->assertSet('editingPostId', $post->id)
+        ->assertSet('editingPostImagePath', $post->image)
+        ->assertSet('postCaption', 'Original caption')
+        ->assertSet('postImage', null)
+        ->assertDispatched('open-client-post-modal');
+});
+
+test('the edit modal shows edit mode and save action', function () {
+    $client = createClientPostsUser('Client');
+    $post = createClientPostsPost($client, 'Post to edit');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->assertSeeHtml("wire:click=\"loadEditPost({$post->id})\"");
+
+    $component->call('loadEditPost', $post->id)
+        ->assertSee('Edit Post')
+        ->assertSee('Save')
+        ->assertSeeHtml('wire:click="updatePost"');
+});
+
+test('a client can update their own post caption and keep the existing image', function () {
+    $client = createClientPostsUser('Client');
+    $post = createClientPostsPost($client, 'Original caption');
+    $post->update(['image' => "posts/{$post->id}/existing.png"]);
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('postCaption', '  Updated caption  ')
+        ->call('updatePost')
+        ->assertHasNoErrors()
+        ->assertSet('editingPostId', null)
+        ->assertSet('editingPostImagePath', null)
+        ->assertSet('postCaption', '')
+        ->assertSet('postImage', null)
+        ->assertDispatched('post-saved');
+
+    $post->refresh();
+
+    expect($post->caption)->toBe('Updated caption')
+        ->and($post->image)->toBe("posts/{$post->id}/existing.png");
+});
+
+test('replacing a client post image stores the new image and keeps the old file', function () {
+    Storage::fake('public');
+
+    $client = createClientPostsUser('Client');
+    $post = createClientPostsPost($client, 'Post with image');
+    $oldPath = "posts/{$post->id}/old.png";
+
+    Storage::disk('public')->put($oldPath, 'old-image-bytes');
+    $post->update(['image' => $oldPath]);
+
+    $newImage = UploadedFile::fake()->image('new.png', 40, 30);
+    $newBytes = file_get_contents($newImage->getRealPath());
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('postCaption', 'Post with new image')
+        ->set('postImage', $newImage)
+        ->call('updatePost')
+        ->assertHasNoErrors()
+        ->assertDispatched('post-saved');
+
+    $post->refresh();
+
+    expect($post->caption)->toBe('Post with new image')
+        ->and($post->image)->not->toBe($oldPath)
+        ->and($post->image)->toStartWith("posts/{$post->id}/")
+        ->and($post->image)->toEndWith('.png');
+
+    Storage::disk('public')->assertExists($post->image);
+    expect(Storage::disk('public')->get($post->image))->toBe($newBytes)
+        ->and(Storage::disk('public')->get($oldPath))->toBe('old-image-bytes');
+});
+
+test('updating a client post validates the caption and image', function () {
+    $client = createClientPostsUser('Client');
+    $post = createClientPostsPost($client, 'Original caption');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('postCaption', '   ')
+        ->call('updatePost')
+        ->assertHasErrors(['postCaption' => 'required']);
+
+    $component->set('postCaption', 'Updated caption')
+        ->set('postImage', UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'))
+        ->call('updatePost')
+        ->assertHasErrors('postImage');
+
+    $component->set('postImage', UploadedFile::fake()->image('large.jpg')->size(2049))
+        ->call('updatePost')
+        ->assertHasErrors(['postImage' => 'max']);
+
+    expect($post->fresh()->caption)->toBe('Original caption')
+        ->and($post->fresh()->image)->toBeNull();
+});
+
+test('clients cannot load or update posts they do not own', function () {
+    $client = createClientPostsUser('Client');
+    $otherClient = User::factory()->create(['role_id' => $client->role_id]);
+    $admin = User::factory()->create(['role_id' => UserRole::where('role', 'Admin')->value('id')]);
+
+    $otherClientPost = createClientPostsPost($otherClient, 'Other client caption');
+    $adminPost = createClientPostsPost($admin, 'Admin caption');
+
+    foreach ([$otherClientPost, $adminPost] as $post) {
+        Livewire::actingAs($client)
+            ->test(Posts::class)
+            ->call('loadEditPost', $post->id)
+            ->assertNotFound();
+
+        Livewire::actingAs($client)
+            ->test(Posts::class)
+            ->set('editingPostId', $post->id)
+            ->set('postCaption', 'Hacked caption')
+            ->call('updatePost')
+            ->assertNotFound();
+
+        expect($post->fresh()->caption)->toBe($post->caption);
+    }
+});
+
+test('client post captions are sanitized when updated', function () {
+    $client = createClientPostsUser('Client');
+    $post = createClientPostsPost($client, 'Original caption');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('postCaption', '<p>Updated <em>caption</em></p><img src="x" onerror="alert(1)">')
+        ->call('updatePost')
+        ->assertHasNoErrors();
+
+    $caption = $post->fresh()->caption;
+
+    expect($caption)->toBe('<p>Updated <em>caption</em></p>')
+        ->and($caption)->not->toContain('<img')
+        ->and($caption)->not->toContain('onerror');
+});
+
+test('client captions with no visible text are rejected when updating', function () {
+    $client = createClientPostsUser('Client');
+    $post = createClientPostsPost($client, 'Original caption');
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+
+    $component->call('loadEditPost', $post->id)
+        ->set('postCaption', '<p>&nbsp;</p>')
+        ->call('updatePost')
+        ->assertHasErrors('postCaption');
+
+    expect($post->fresh()->caption)->toBe('Original caption');
+});
