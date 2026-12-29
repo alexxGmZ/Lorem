@@ -1,7 +1,8 @@
 <div>
     <h1 class="fw-bold mb-3">My Posts</h1>
 
-    <button type="button" class="btn btn-outline-success btn-sm rounded rounded-pill mb-4">
+    <button type="button" wire:click="resetPostForm" data-bs-toggle="modal"
+        data-bs-target="#postCreateEditModal"class="btn btn-outline-success btn-sm rounded rounded-pill mb-4">
         <i class="bi bi-plus-lg"></i>
         Create Post
     </button>
@@ -62,7 +63,9 @@
                                             </button>
                                             <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                                                 <li>
-                                                    <button type="button" class="btn btn-sm dropdown-item">
+                                                    <button type="button"
+                                                        wire:click="loadEditPost({{ $post->id }})" title="Edit post"
+                                                        class="btn btn-sm dropdown-item">
                                                         <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Edit
                                                     </button>
                                                 </li>
@@ -80,6 +83,77 @@
                     @endforeach
                 </div>
             @endif
+        </div>
+    </div>
+
+    <div id="postCreateEditModal" wire:ignore.self
+        x-on:post-saved.window="bootstrap.Modal.getOrCreateInstance($el).hide()"
+        x-on:open-client-post-modal.window="bootstrap.Modal.getOrCreateInstance($el).show()" class="modal fade">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4">
+                <div class="modal-header">
+                    <h2 class="modal-title h4 fw-bold">
+                        {{ $editingPostId ? 'Edit Post' : 'Create Post' }}
+                    </h2>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="fw-bold">Caption</label>
+                        <div class="rounded-3 border @error('postCaption') border-danger @enderror">
+                            <div id="postCaptionToolbar" class="d-flex gap-1 border-bottom p-1">
+                                <button type="button" aria-label="Bold" class="btn btn-sm ql-bold">
+                                    <i class="bi bi-type-bold" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" aria-label="Italic" class="btn btn-sm ql-italic">
+                                    <i class="bi bi-type-italic" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" aria-label="Bullet list" value="bullet"
+                                    class="btn btn-sm ql-list">
+                                    <i class="bi bi-list-ul" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" aria-label="Numbered list" value="ordered"
+                                    class="btn btn-sm ql-list">
+                                    <i class="bi bi-list-ol" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" aria-label="Link" class="btn btn-sm ql-link">
+                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div id="adminPostCaption" wire:ignore x-data="quillEditor"
+                                data-property="postCaption" data-toolbar="postCaptionToolbar"
+                                data-placeholder="Write a caption…"
+                                x-on:open-client-post-modal.window="setContent($wire.postCaption)"
+                                x-on:post-form-reset.window="clear()" aria-label="Caption" style="min-height: 8rem"
+                                class="border-0"></div>
+                        </div>
+                        @error('postCaption')
+                            <div class="invalid-feedback d-block" id="postCaption-error">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="mb-3">
+                        <label for="postImage" class="fw-bold">Image</label>
+                        <input id="postImage" name="postImage" wire:model="postImage" type="file"
+                            x-on:post-form-reset.window="$el.value = ''" accept="image/jpeg,image/png,image/webp"
+                            class="form-control border border-2 @error('postImage') is-invalid @enderror"
+                            @error('postImage') aria-invalid="true" aria-describedby="adminPostImage-error" @enderror>
+                        @error('postImage')
+                            <div class="invalid-feedback d-block" id="postImage-error">{{ $message }}</div>
+                        @enderror
+                        @if ($postImage && in_array(strtolower($postImage->getClientOriginalExtension()), ['jpg', 'jpeg', 'png', 'webp']))
+                            <img src="{{ $postImage->temporaryUrl() }}" alt="Post image preview"
+                                class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;" />
+                        @elseif ($editingPostImagePath)
+                            <img src="{{ asset('storage/' . $editingPostImagePath) }}" alt="Current post image"
+                                class="rounded-3 border mt-3 d-block" style="max-width: 100%; height: auto;" />
+                        @endif
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" wire:click="" wire:loading.attr="disabled" wire:target="createPost"
+                        class="btn btn-primary">{{ $editingPostId ? 'Save' : 'Post' }}</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
