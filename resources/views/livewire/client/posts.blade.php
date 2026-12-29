@@ -119,7 +119,7 @@
                                     <i class="bi bi-link-45deg" aria-hidden="true"></i>
                                 </button>
                             </div>
-                            <div id="adminPostCaption" wire:ignore x-data="quillEditor"
+                            <div id="postCaption" wire:ignore x-data="quillEditor"
                                 data-property="postCaption" data-toolbar="postCaptionToolbar"
                                 data-placeholder="Write a caption…"
                                 x-on:open-client-post-modal.window="setContent($wire.postCaption)"
