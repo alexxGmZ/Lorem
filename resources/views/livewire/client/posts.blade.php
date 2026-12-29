@@ -2,7 +2,7 @@
     <h1 class="fw-bold mb-3">My Posts</h1>
 
     <button type="button" wire:click="resetPostForm" data-bs-toggle="modal"
-        data-bs-target="#postCreateEditModal"class="btn btn-outline-success btn-sm rounded rounded-pill mb-4">
+        data-bs-target="#postCreateEditModal" class="btn btn-outline-success btn-sm rounded rounded-pill mb-4">
         <i class="bi bi-plus-lg"></i>
         Create Post
     </button>

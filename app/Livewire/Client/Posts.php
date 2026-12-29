@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Client;
 
+use App\Models\Post;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Livewire\Component;
@@ -44,6 +45,32 @@ class Posts extends Component
         $this->resetValidation();
 
         $this->dispatch('open-client-post-modal');
+    }
+
+    /**
+     * Validate and create a client post from the modal form.
+     */
+    public function createPost(): void
+    {
+        $this->validateClientPost();
+
+        $post = Post::create([
+            'poster_id' => Auth::id(),
+            'caption'   => $this->postCaption,
+        ]);
+
+        if ($this->postImage) {
+            $filename = hash('sha256', Str::uuid()->toString() . microtime(true)) . '.' . $this->postImage->extension();
+            $path     = $this->postImage->storeAs("posts/{$post->id}", $filename, 'public');
+
+            $post->update(['image' => $path]);
+        }
+
+        $this->resetPostForm();
+
+        $this->dispatch('post-saved');
+
+        flash()->success('Post created.');
     }
 
     /**
