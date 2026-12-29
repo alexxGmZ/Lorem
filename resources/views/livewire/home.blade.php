@@ -31,19 +31,25 @@
                                 class="d-block w-100 border" />
                         @endif
                         <div class="card-footer d-flex align-items-center justify-content-between">
-                            <div class="d-flex gap-3">
-                                <span class="text-primary"> 0
-                                    <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
-                                    <span class="visually-hidden">likes</span>
-                                </span>
-                                <span class="text-danger"> 0
-                                    <i class="bi bi-hand-thumbs-down" aria-hidden="true"></i>
-                                    <span class="visually-hidden">dislikes</span>
-                                </span>
-                                <span class="text-secondary"> 0
-                                    <i class="bi bi-chat-dots" aria-hidden="true"></i>
-                                    <span class="visually-hidden">comments</span>
-                                </span>
+                            <div class="d-flex">
+                                <div class="btn btn-sm rounded-4">
+                                    <span class="text-primary"> 0
+                                        <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                                        <span class="visually-hidden">likes</span>
+                                    </span>
+                                </div>
+                                <div class="btn btn-sm rounded-4">
+                                    <span class="text-danger"> 0
+                                        <i class="bi bi-hand-thumbs-down" aria-hidden="true"></i>
+                                        <span class="visually-hidden">dislikes</span>
+                                    </span>
+                                </div>
+                                <div class="btn btn-sm rounded-4">
+                                    <span class="text-secondary"> 0
+                                        <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                                        <span class="visually-hidden">comments</span>
+                                    </span>
+                                </div>
                             </div>
                             <div class="d-flex justify-content-end align-items-center">
                                 <span class="text-danger"> 0
@@ -58,12 +64,14 @@
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                                         <li>
                                             <button type="button" class="btn btn-sm dropdown-item">
-                                                <i class="bi bi-bookmark me-2" aria-hidden="true"></i>Save
+                                                <i class="bi bi-bookmark me-2" aria-hidden="true"></i>
+                                                Save
                                             </button>
                                         </li>
                                         <li>
                                             <button type="button" class="btn btn-sm dropdown-item text-danger">
-                                                <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>Report
+                                                <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+                                                Report this post
                                             </button>
                                         </li>
                                     </ul>
