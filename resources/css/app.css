@@ -71,6 +71,10 @@ body {
     border: 0;
 }
 
+.app-mobile-sidebar {
+    --bs-offcanvas-width: min(18rem, 85vw);
+}
+
 .staff-avatar-crop-mask {
     position: absolute;
     inset: 0;
