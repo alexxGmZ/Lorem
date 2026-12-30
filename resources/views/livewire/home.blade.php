@@ -1,5 +1,5 @@
 <div class="bg-body-tertiary pb-5">
-    <div class="container py-4">
+    <div class="py-4">
         <div class="row justify-content-center g-3">
             @forelse ($posts as $post)
                 <div wire:key="post-{{ $post->id }}" class="col-12">
