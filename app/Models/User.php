@@ -129,6 +129,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the post votes cast by the user.
+     */
+    public function postVotes(): HasMany
+    {
+        return $this->hasMany(PostVote::class);
+    }
+
+    /**
      * Get the most recent successful login recorded for the user.
      *
      * `latestOfMany()` cannot be combined with these constraints: its aggregate

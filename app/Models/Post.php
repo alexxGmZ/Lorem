@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Mews\Purifier\Facades\Purifier;
 use Spatie\Activitylog\LogOptions;
@@ -82,5 +83,13 @@ class Post extends Model
     public function poster(): BelongsTo
     {
         return $this->belongsTo(User::class, 'poster_id');
+    }
+
+    /**
+     * Get the votes cast on the post.
+     */
+    public function votes(): HasMany
+    {
+        return $this->hasMany(PostVote::class);
     }
 }
