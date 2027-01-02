@@ -57,11 +57,11 @@
 
                                 <div class="card-footer d-flex align-items-center justify-content-between">
                                     <div class="d-flex gap-3">
-                                        <span class="text-primary"> 0
+                                        <span class="text-primary"> {{ $post->upvotes_count }}
                                             <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
                                             <span class="visually-hidden">likes</span>
                                         </span>
-                                        <span class="text-danger"> 0
+                                        <span class="text-danger"> {{ $post->downvotes_count }}
                                             <i class="bi bi-hand-thumbs-down" aria-hidden="true"></i>
                                             <span class="visually-hidden">dislikes</span>
                                         </span>
