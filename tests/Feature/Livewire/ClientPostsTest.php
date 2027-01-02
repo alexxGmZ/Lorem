@@ -2,6 +2,7 @@
 
 use App\Livewire\Client\Posts;
 use App\Models\Post;
+use App\Models\PostVote;
 use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Http\UploadedFile;
@@ -305,4 +306,34 @@ test('client captions with no visible text are rejected when creating', function
         ->assertHasErrors('postCaption');
 
     expect(Post::count())->toBe(0);
+});
+
+test('my posts show separate upvote and downvote counts', function () {
+    $client = createClientPostsUser('Client');
+    $post = createClientPostsPost($client, 'Post with votes');
+
+    foreach (range(1, 3) as $i) {
+        PostVote::create([
+            'post_id' => $post->id,
+            'user_id' => User::factory()->create(['role_id' => $client->role_id])->id,
+            'value'   => PostVote::UPVOTE,
+        ]);
+    }
+
+    foreach (range(1, 2) as $i) {
+        PostVote::create([
+            'post_id' => $post->id,
+            'user_id' => User::factory()->create(['role_id' => $client->role_id])->id,
+            'value'   => PostVote::DOWNVOTE,
+        ]);
+    }
+
+    $component = Livewire::actingAs($client)->test(Posts::class);
+    $loadedPost = $component->viewData('posts')->firstWhere('id', $post->id);
+
+    expect($loadedPost->upvotes_count)->toBe(3)
+        ->and($loadedPost->downvotes_count)->toBe(2);
+
+    $component->assertSeeHtml('3')
+        ->assertSeeHtml('2');
 });
