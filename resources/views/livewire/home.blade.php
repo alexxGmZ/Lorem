@@ -40,24 +40,30 @@
                         @endif
                         <div class="card-footer d-flex align-items-center justify-content-between">
                             <div class="d-flex">
-                                <div class="btn btn-sm rounded-4">
-                                    <span class="text-primary"> 0
-                                        <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                                <button type="button" wire:click="upvotePost({{ $post->id }})"
+                                    aria-pressed="{{ $post->upvoted_by_me ? 'true' : 'false' }}"
+                                    class="btn btn-sm rounded-4">
+                                    <span class="text-primary"> {{ $post->upvotes_count }}
+                                        <i class="bi {{ $post->upvoted_by_me ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up' }}"
+                                            aria-hidden="true"></i>
                                         <span class="visually-hidden">likes</span>
                                     </span>
-                                </div>
-                                <div class="btn btn-sm rounded-4">
-                                    <span class="text-danger"> 0
-                                        <i class="bi bi-hand-thumbs-down" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" wire:click="downvotePost({{ $post->id }})"
+                                    aria-pressed="{{ $post->downvoted_by_me ? 'true' : 'false' }}"
+                                    class="btn btn-sm rounded-4">
+                                    <span class="text-danger"> {{ $post->downvotes_count }}
+                                        <i class="bi {{ $post->downvoted_by_me ? 'bi-hand-thumbs-down-fill' : 'bi-hand-thumbs-down' }}"
+                                            aria-hidden="true"></i>
                                         <span class="visually-hidden">dislikes</span>
                                     </span>
-                                </div>
-                                <div class="btn btn-sm rounded-4">
+                                </button>
+                                <button class="btn btn-sm rounded-4">
                                     <span class="text-secondary"> 0
                                         <i class="bi bi-chat-dots" aria-hidden="true"></i>
                                         <span class="visually-hidden">comments</span>
                                     </span>
-                                </div>
+                                </button>
                             </div>
                             <div class="d-flex justify-content-end align-items-center">
                                 <span class="text-danger"> 0
