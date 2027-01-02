@@ -3,6 +3,8 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Post;
+use App\Models\PostVote;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -40,6 +42,10 @@ class Posts extends Component
         $clientSearch = trim($this->clientPostsSearch);
 
         $clientPosts = Post::query()
+            ->withCount([
+                'votes as upvotes_count'   => fn(Builder $query) => $query->where('value', PostVote::UPVOTE),
+                'votes as downvotes_count' => fn(Builder $query) => $query->where('value', PostVote::DOWNVOTE),
+            ])
             ->whereHas('poster.userRole', fn($query) => $query->where('role', 'Client'))
             ->when($clientSearch !== '', fn($query) => $query->where(
                 fn($query) => $query
@@ -50,6 +56,10 @@ class Posts extends Component
             ->paginate($this->clientPostsPaginationCount, ['*'], 'clientPage');
 
         $adminPosts = Post::query()
+            ->withCount([
+                'votes as upvotes_count'   => fn(Builder $query) => $query->where('value', PostVote::UPVOTE),
+                'votes as downvotes_count' => fn(Builder $query) => $query->where('value', PostVote::DOWNVOTE),
+            ])
             ->whereHas('poster.userRole', fn($query) => $query->whereIn('role', ['Admin', 'Staff']))
             ->when($adminSearch !== '', fn($query) => $query->where(
                 fn($query) => $query
@@ -106,7 +116,7 @@ class Posts extends Component
             ->selectRaw('DATE(created_at) as day, COUNT(*) as posts, COUNT(DISTINCT poster_id) as posters')
             ->groupByRaw('DATE(created_at)')
             ->get()
-            ->keyBy(fn ($row) => (string) $row->day);
+            ->keyBy(fn($row) => (string) $row->day);
 
         $labels = [];
         $posts = [];
