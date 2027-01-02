@@ -15,6 +15,11 @@
                                         style="font-size: 38px; line-height: 1;"></i>
                                 @endif
                                 <span class="fw-bold"> {{ $post->poster->name }} </span>
+                                @if (in_array($post->poster->userRole?->role, ['Admin', 'Staff'], true))
+                                    <span class="badge rounded-pill text-bg-warning">
+                                        Administrator
+                                    </span>
+                                @endif
                                 <span title="Posted {{ $post->created_at->format('M d, Y H:i') }}"
                                     class="text-secondary">
                                     <i class="bi bi-clock"></i>
