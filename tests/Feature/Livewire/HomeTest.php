@@ -2,6 +2,7 @@
 
 use App\Livewire\Home;
 use App\Models\Post;
+use App\Models\PostVote;
 use App\Models\User;
 use App\Models\UserRole;
 use Livewire\Livewire;
@@ -106,12 +107,10 @@ test('the home feed renders the scroll sentinel only while more posts exist', fu
     $roles  = createHomeRoles();
     $client = User::factory()->create(['role_id' => $roles['Client']->id]);
 
-    foreach (range(1, 11) as $i) {
-        $post = createHomePost($client, "Post {$i}", $i);
+    $newestPost = createHomePost($client, 'Post 1', 1);
 
-        if ($i === 1) {
-            $newestPost = $post;
-        }
+    foreach (range(2, 11) as $i) {
+        createHomePost($client, "Post {$i}", $i);
     }
 
     $component = Livewire::test(Home::class);
@@ -139,4 +138,125 @@ test('the home feed includes posts from every role', function () {
     expect($component->get('posts')->pluck('caption')->all())->toBe([
         'Client post', 'Staff post', 'Admin post',
     ]);
+});
+
+test('a user can upvote a post and toggle the vote off', function () {
+    $roles = createHomeRoles();
+    $poster = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $post = createHomePost($poster, 'Votable post', 1);
+
+    $component = Livewire::actingAs($client)->test(Home::class);
+
+    expect($component->get('posts')->firstWhere('id', $post->id)->upvotes_count)->toBe(0)
+        ->and($component->get('posts')->firstWhere('id', $post->id)->downvotes_count)->toBe(0);
+
+    $component->call('upvotePost', $post->id);
+
+    $loadedPost = $component->get('posts')->firstWhere('id', $post->id);
+
+    expect(PostVote::where('post_id', $post->id)->where('user_id', $client->id)->value('value'))->toBe(PostVote::UPVOTE)
+        ->and($loadedPost->upvotes_count)->toBe(1)
+        ->and($loadedPost->downvotes_count)->toBe(0)
+        ->and($loadedPost->upvoted_by_me)->toBeTrue()
+        ->and($loadedPost->downvoted_by_me)->toBeFalse();
+
+    $component->call('upvotePost', $post->id);
+
+    $loadedPost = $component->get('posts')->firstWhere('id', $post->id);
+
+    expect(PostVote::where('post_id', $post->id)->where('user_id', $client->id)->exists())->toBeFalse()
+        ->and($loadedPost->upvotes_count)->toBe(0)
+        ->and($loadedPost->upvoted_by_me)->toBeFalse();
+});
+
+test('downvoting switches an upvote to a single downvote', function () {
+    $roles = createHomeRoles();
+    $poster = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $post = createHomePost($poster, 'Switch vote post', 1);
+
+    $component = Livewire::actingAs($client)->test(Home::class);
+
+    $component->call('upvotePost', $post->id)
+        ->call('downvotePost', $post->id);
+
+    $loadedPost = $component->get('posts')->firstWhere('id', $post->id);
+
+    expect(PostVote::where('post_id', $post->id)->where('user_id', $client->id)->count())->toBe(1)
+        ->and(PostVote::where('post_id', $post->id)->where('user_id', $client->id)->value('value'))->toBe(PostVote::DOWNVOTE)
+        ->and($loadedPost->upvotes_count)->toBe(0)
+        ->and($loadedPost->downvotes_count)->toBe(1)
+        ->and($loadedPost->upvoted_by_me)->toBeFalse()
+        ->and($loadedPost->downvoted_by_me)->toBeTrue();
+
+    $component->call('downvotePost', $post->id);
+
+    $loadedPost = $component->get('posts')->firstWhere('id', $post->id);
+
+    expect(PostVote::where('post_id', $post->id)->exists())->toBeFalse()
+        ->and($loadedPost->downvotes_count)->toBe(0)
+        ->and($loadedPost->downvoted_by_me)->toBeFalse();
+});
+
+test('upvotes and downvotes are counted separately per post', function () {
+    $roles = createHomeRoles();
+    $poster = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $post = createHomePost($poster, 'Popular post', 1);
+    $viewer = User::factory()->create(['role_id' => $roles['Client']->id]);
+
+    foreach (range(1, 10) as $i) {
+        PostVote::create([
+            'post_id' => $post->id,
+            'user_id' => User::factory()->create(['role_id' => $roles['Client']->id])->id,
+            'value'   => PostVote::UPVOTE,
+        ]);
+    }
+
+    foreach (range(1, 5) as $i) {
+        PostVote::create([
+            'post_id' => $post->id,
+            'user_id' => User::factory()->create(['role_id' => $roles['Client']->id])->id,
+            'value'   => PostVote::DOWNVOTE,
+        ]);
+    }
+
+    $component = Livewire::actingAs($viewer)->test(Home::class);
+    $loadedPost = $component->get('posts')->firstWhere('id', $post->id);
+
+    expect($loadedPost->upvotes_count)->toBe(10)
+        ->and($loadedPost->downvotes_count)->toBe(5)
+        ->and($loadedPost->upvoted_by_me)->toBeFalse()
+        ->and($loadedPost->downvoted_by_me)->toBeFalse();
+});
+
+test('guests are prompted to log in when voting', function () {
+    $roles = createHomeRoles();
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $post = createHomePost($client, 'Guest vote attempt', 1);
+
+    Livewire::test(Home::class)
+        ->call('upvotePost', $post->id)
+        ->assertNoRedirect();
+
+    expect(PostVote::count())->toBe(0);
+});
+
+test('a user cannot vote on their own post', function () {
+    $roles = createHomeRoles();
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+    $post = createHomePost($client, 'Own post', 1);
+
+    $component = Livewire::actingAs($client)->test(Home::class);
+
+    $component->call('upvotePost', $post->id)
+        ->call('downvotePost', $post->id);
+
+    $loadedPost = $component->get('posts')->firstWhere('id', $post->id);
+
+    expect(PostVote::count())->toBe(0)
+        ->and($loadedPost->upvotes_count)->toBe(0)
+        ->and($loadedPost->downvotes_count)->toBe(0)
+        ->and($loadedPost->upvoted_by_me)->toBeFalse()
+        ->and($loadedPost->downvoted_by_me)->toBeFalse();
 });
