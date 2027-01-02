@@ -2,6 +2,7 @@
 
 use App\Livewire\Admin\Posts;
 use App\Models\Post;
+use App\Models\PostVote;
 use App\Models\User;
 use App\Models\UserRole;
 use Illuminate\Http\UploadedFile;
@@ -660,4 +661,38 @@ test('changing the post metrics day range resizes the chart and dispatches an up
     expect($chart['labels'])->toHaveCount(30)
         ->and($chart['datasets'][0]['data'][29])->toBe(1)
         ->and($chart['datasets'][1]['data'][29])->toBe(1);
+});
+
+test('the admin posts tables load separate vote counts', function () {
+    $roles = createPostsRoles();
+    $admin = User::factory()->create(['role_id' => $roles['Admin']->id]);
+    $client = User::factory()->create(['role_id' => $roles['Client']->id]);
+
+    $adminPost = createPostsPost($admin, 'Admin post');
+    $clientPost = createPostsPost($client, 'Client post');
+
+    foreach ([
+        [$adminPost, PostVote::UPVOTE, 2],
+        [$adminPost, PostVote::DOWNVOTE, 1],
+        [$clientPost, PostVote::UPVOTE, 4],
+        [$clientPost, PostVote::DOWNVOTE, 3],
+    ] as [$post, $value, $count]) {
+        for ($i = 1; $i <= $count; $i++) {
+            PostVote::create([
+                'post_id' => $post->id,
+                'user_id' => User::factory()->create(['role_id' => $roles['Client']->id])->id,
+                'value'   => $value,
+            ]);
+        }
+    }
+
+    $component = Livewire::actingAs($admin)->test(Posts::class);
+
+    $loadedAdminPost = $component->viewData('adminPosts')->firstWhere('id', $adminPost->id);
+    $loadedClientPost = $component->viewData('clientPosts')->firstWhere('id', $clientPost->id);
+
+    expect($loadedAdminPost->upvotes_count)->toBe(2)
+        ->and($loadedAdminPost->downvotes_count)->toBe(1)
+        ->and($loadedClientPost->upvotes_count)->toBe(4)
+        ->and($loadedClientPost->downvotes_count)->toBe(3);
 });
