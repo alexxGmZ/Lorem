@@ -3,6 +3,8 @@
 namespace App\Livewire\Client;
 
 use App\Models\Post;
+use App\Models\PostVote;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Livewire\Component;
@@ -21,7 +23,13 @@ class Posts extends Component
 
     public function render()
     {
-        $posts = Auth::user()->posts()->latest()->paginate(10);
+        $posts = Auth::user()->posts()
+            ->withCount([
+                'votes as upvotes_count'   => fn(Builder $query) => $query->where('value', PostVote::UPVOTE),
+                'votes as downvotes_count' => fn(Builder $query) => $query->where('value', PostVote::DOWNVOTE),
+            ])
+            ->latest()
+            ->paginate(10);
 
         return view('livewire.client.posts', [
             'posts' => $posts
